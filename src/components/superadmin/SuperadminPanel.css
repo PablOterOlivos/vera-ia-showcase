@@ -1,0 +1,230 @@
+/* ── Vera.ia · SuperadminPanel ─────────────────────────────────────────────
+   Layout de escritorio (paridad con AdminLayout) — el superadmin trabaja
+   desde notebook, no celular. Sidebar lateral fijo + main scrollable.
+*/
+
+.sa-root {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--bg-app);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+.sa-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-right: 0.5px solid var(--border-200);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+
+.sa-sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px 16px;
+  border-bottom: 0.5px solid var(--border-200);
+  margin-bottom: 14px;
+}
+.sa-sidebar-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--vera-orange);
+  background: rgba(255, 100, 40, 0.12);
+  border: 0.5px solid rgba(255, 100, 40, 0.25);
+  padding: 2px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+.sa-sidebar-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.sa-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.sa-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+.sa-nav-item:hover {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+}
+.sa-nav-item.active {
+  background: rgba(255, 100, 40, 0.12);
+  color: var(--vera-orange);
+  font-weight: 600;
+}
+.sa-nav-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+.sa-nav-label {
+  flex: 1;
+}
+
+.sa-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px 4px;
+  border-top: 0.5px solid var(--border-hairline);
+}
+.sa-owner-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.sa-owner-nombre {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ── Main ───────────────────────────────────────────────────────────── */
+.sa-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.sa-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sa-header-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.sa-header-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.sa-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sa-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.sa-loading-module {
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+/* ── Stubs "Próximamente" ───────────────────────────────────────────── */
+.sa-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 0.5px dashed var(--border-200);
+  border-radius: 12px;
+}
+.sa-stub-icon { font-size: 44px; line-height: 1; }
+.sa-stub-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.sa-stub-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.5;
+}
+.sa-stub-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  max-width: 540px;
+}
+.sa-stub-list li {
+  font-size: 13px;
+  color: var(--text-soft);
+  padding-left: 18px;
+  position: relative;
+}
+.sa-stub-list li::before {
+  content: '·';
+  position: absolute;
+  left: 6px;
+  color: var(--vera-orange);
+  font-weight: 700;
+}
+.sa-stub-badge {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vera-orange);
+  padding: 4px 10px;
+  border: 0.5px solid var(--vera-orange);
+  border-radius: 999px;
+}
+
+/* ── Tablet/mobile: sidebar colapsada a iconos ──────────────────────── */
+@media (max-width: 900px) {
+  .sa-sidebar { width: 60px; padding: 14px 6px; }
+  .sa-sidebar-title, .sa-sidebar-badge, .sa-nav-label, .sa-sidebar-footer { display: none; }
+  .sa-nav-item { justify-content: center; padding: 10px; }
+  .sa-content { padding: 16px; }
+}

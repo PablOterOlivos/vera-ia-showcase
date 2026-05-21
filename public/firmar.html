@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Firmar documento · Vera.ia</title>
+<link rel="icon" href="/vera.png" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #FF6428;
+    --orange-soft: #FFF0EA;
+    --cream: #F5EDE0;
+    --ink: #1A1814;
+    --ink-soft: #3a3530;
+    --ink-muted: #6B6560;
+    --border: rgba(26,24,20,0.10);
+    --green: #16a34a;
+    --green-soft: rgba(22,163,74,0.10);
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fafaf7; color: var(--ink);
+    line-height: 1.65; min-height: 100vh; padding-bottom: 60px;
+  }
+  header.cover {
+    background: var(--orange); color: #fff;
+    padding: 36px 48px;
+  }
+  .cover-inner { max-width: 880px; margin: 0 auto; }
+  .cover h1 { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .cover-sub { font-size: 13px; color: rgba(255,255,255,0.92); margin-top: 4px; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 28px 28px 0; }
+
+  .doc-preview {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 44px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    max-height: 560px;
+    overflow-y: auto;
+  }
+  .doc-preview h2 {
+    font-size: 18px; font-weight: 800; margin: 0 0 6px;
+  }
+  .doc-preview h3 {
+    font-size: 14px; font-weight: 700; margin: 20px 0 6px;
+    color: var(--ink-soft);
+  }
+  .doc-preview p { margin: 6px 0; }
+  .doc-preview ol, .doc-preview ul { margin: 6px 0 6px 22px; }
+  .doc-preview .meta {
+    background: var(--cream);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+  }
+  .doc-preview .meta strong { font-weight: 700; }
+
+  .panel-firma {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .panel-firma h2 {
+    font-size: 16px; font-weight: 800; margin-bottom: 12px;
+  }
+  .checkbox-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--orange-soft);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    cursor: pointer;
+  }
+  .checkbox-row input { margin-top: 3px; }
+  .checkbox-row .txt { font-size: 13px; line-height: 1.55; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  label.field {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  label.field span {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  }
+  label.field input {
+    padding: 9px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+    background: #fff;
+  }
+  label.field input:focus {
+    outline: none; border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,100,40,0.15);
+  }
+  label.field.full { grid-column: 1 / -1; }
+  label.field.requerido span::after { content: ' *'; color: var(--orange); }
+
+  .acciones {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+  }
+  .btn-firmar {
+    background: var(--orange); color: #fff; border: 0;
+    padding: 14px 28px; font-size: 14px; font-weight: 800;
+    border-radius: 10px; cursor: pointer; font-family: inherit;
+  }
+  .btn-firmar:hover { background: #e0551f; }
+  .btn-firmar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-volver {
+    font-size: 13px; color: var(--ink-muted); text-decoration: none;
+  }
+  .btn-volver:hover { color: var(--orange); }
+
+  .estado-screen {
+    text-align: center; padding: 70px 32px; color: var(--ink-muted);
+  }
+  .estado-screen .spinner {
+    width: 36px; height: 36px; margin: 0 auto 18px;
+    border: 3px solid var(--cream); border-top-color: var(--orange);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .firmado-screen {
+    text-align: center; padding: 60px 32px;
+    background: #fff; border-radius: 12px; border: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .firmado-icon {
+    font-size: 56px; margin-bottom: 12px;
+  }
+
+  .error-msg {
+    background: #fef2f2; color: #b91c1c; border-left: 3px solid #b91c1c;
+    padding: 10px 14px; border-radius: 6px; margin-top: 12px;
+    font-size: 13px;
+  }
+
+  /* Opciones de firma (digital vs manual) */
+  .opciones-firma {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .opcion-firma {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--cream);
+    border: 1.5px solid rgba(26,24,20,0.10);
+    border-radius: 12px;
+    padding: 22px 20px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .opcion-firma:hover {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    transform: translateY(-1px);
+  }
+  .opcion-icono {
+    font-size: 36px; margin-bottom: 4px;
+  }
+  .opcion-titulo {
+    font-size: 15px; font-weight: 800; color: var(--ink);
+  }
+  .opcion-desc {
+    font-size: 12.5px; color: var(--ink-muted); line-height: 1.5;
+  }
+
+  /* Pasos firma manual */
+  .pasos {
+    list-style: none; padding: 0; counter-reset: paso;
+  }
+  .pasos li {
+    counter-increment: paso;
+    padding-left: 36px; position: relative;
+    margin-bottom: 18px;
+  }
+  .pasos li::before {
+    content: counter(paso);
+    position: absolute; left: 0; top: 0;
+    width: 26px; height: 26px;
+    background: var(--orange); color: #fff;
+    border-radius: 50%; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .pasos li strong {
+    display: block; font-size: 14px; margin-bottom: 6px;
+  }
+  .paso-hint {
+    font-size: 12px; color: var(--ink-muted); margin: 6px 0 0;
+  }
+
+  .btn-secundario {
+    background: #fff; color: var(--orange);
+    border: 1.5px solid var(--orange);
+    padding: 10px 18px; font-size: 13px; font-weight: 700;
+    border-radius: 8px; cursor: pointer; font-family: inherit;
+    margin-top: 4px;
+  }
+  .btn-secundario:hover { background: var(--orange-soft); }
+
+  .upload-zone {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px; margin-top: 10px;
+    padding: 28px 20px;
+    background: var(--cream);
+    border: 1.5px dashed rgba(26,24,20,0.20);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .upload-zone:hover {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+  }
+  .upload-icon-big { font-size: 32px; }
+  .upload-text { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .upload-hint-text { font-size: 11.5px; color: var(--ink-muted); }
+
+  @media (max-width: 700px) {
+    header.cover { padding: 28px 22px; }
+    main { padding: 18px 18px 0; }
+    .doc-preview { padding: 24px 22px; }
+    .panel-firma { padding: 20px 22px; }
+    .grid { grid-template-columns: 1fr; }
+    .opciones-firma { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <h1 id="head-title">Cargando documento…</h1>
+    <p class="cover-sub" id="head-sub">Vera.ia · Firma electrónica simple (Ley 19.799)</p>
+  </div>
+</header>
+
+<main>
+  <div id="loading" class="estado-screen">
+    <div class="spinner"></div>
+    <p>Generando documento personalizado…</p>
+  </div>
+
+  <div id="firmado" class="firmado-screen" style="display:none;">
+    <div class="firmado-icon">✓</div>
+    <h2 id="firmado-title">Documento firmado</h2>
+    <p id="firmado-msg" style="margin: 10px 0 22px; color: var(--ink-muted);"></p>
+    <a id="firmado-link" href="#" style="color: var(--orange); font-weight: 700;">Volver al portal</a>
+  </div>
+
+  <div id="contenido" style="display:none;">
+    <div class="doc-preview" id="doc-preview"></div>
+
+    <!-- Panel DPA: solo checkbox de aceptación -->
+    <div class="panel-firma" id="panel-aceptacion" style="display:none;">
+      <h2>Aceptar los términos</h2>
+      <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">
+        Este documento se acepta marcando la casilla y registrando tu identidad.
+        Queda constancia con timestamp, IP y hash de integridad para auditoría.
+      </p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-acepto"/>
+        <span class="txt">
+          <strong>He leído y acepto los términos del documento.</strong> Entiendo que
+          esta aceptación queda registrada con mi identidad, fecha, IP y un hash
+          SHA-256 que garantiza la integridad del documento aceptado.
+        </span>
+      </label>
+
+      <div class="grid">
+        <label class="field requerido full">
+          <span>Nombre completo</span>
+          <input id="firma-nombre" type="text" placeholder="Tal como aparece en tu cédula"/>
+        </label>
+        <label class="field requerido">
+          <span>RUT</span>
+          <input id="firma-rut" type="text" placeholder="12.345.678-9"/>
+        </label>
+        <label class="field">
+          <span>Cargo</span>
+          <input id="firma-cargo" type="text" placeholder="Gerente General"/>
+        </label>
+        <label class="field requerido full">
+          <span>Email</span>
+          <input id="firma-email" type="email" placeholder="gerente@empresa.cl"/>
+        </label>
+      </div>
+
+      <div id="error-firma" class="error-msg" style="display:none;"></div>
+
+      <div class="acciones">
+        <a class="btn-volver" id="btn-volver" href="#">← Volver al portal</a>
+        <button type="button" class="btn-firmar" id="btn-aceptar" disabled>✓ He leído y acepto</button>
+      </div>
+    </div>
+
+    <!-- Panel contrato: elegir entre digital o manual -->
+    <div class="panel-firma" id="panel-eleccion" style="display:none;">
+      <h2>¿Cómo quieres firmar?</h2>
+      <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 16px;">
+        Podés firmar electrónicamente en línea (más rápido) o descargar el
+        contrato, firmar a mano y subir el escaneado.
+      </p>
+
+      <div class="opciones-firma">
+        <button type="button" class="opcion-firma" data-modo="electronica">
+          <span class="opcion-icono">✍️</span>
+          <span class="opcion-titulo">Firmar electrónicamente</span>
+          <span class="opcion-desc">Firma electrónica simple (Ley 19.799). Listo en 1 minuto.</span>
+        </button>
+        <button type="button" class="opcion-firma" data-modo="manual">
+          <span class="opcion-icono">🖋️</span>
+          <span class="opcion-titulo">Descargar, firmar a mano y subir</span>
+          <span class="opcion-desc">Descargas el PDF, firmas a mano, escaneas y lo subes aquí.</span>
+        </button>
+      </div>
+
+      <div style="text-align: center; margin-top: 14px;">
+        <a class="btn-volver" id="btn-volver-2" href="#">← Volver al portal</a>
+      </div>
+    </div>
+
+    <!-- Panel firma electrónica: igual que DPA pero con texto firma -->
+    <div class="panel-firma" id="panel-electronica" style="display:none;">
+      <h2>Firma electrónica</h2>
+      <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">
+        Completa tus datos y firma. Generamos un PDF con el bloque de firma
+        electrónica simple (válido bajo Ley 19.799 chilena).
+      </p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-acepto-e"/>
+        <span class="txt">
+          <strong>Firmo electrónicamente este documento.</strong> Entiendo que esta
+          firma electrónica simple tiene validez legal en Chile bajo la Ley 19.799
+          sobre Documentos Electrónicos, Firma Electrónica y Servicios de
+          Certificación.
+        </span>
+      </label>
+
+      <div class="grid">
+        <label class="field requerido full">
+          <span>Nombre completo del firmante</span>
+          <input id="firma-nombre-e" type="text" placeholder="Tal como aparece en tu cédula"/>
+        </label>
+        <label class="field requerido">
+          <span>RUT del firmante</span>
+          <input id="firma-rut-e" type="text" placeholder="12.345.678-9"/>
+        </label>
+        <label class="field">
+          <span>Cargo</span>
+          <input id="firma-cargo-e" type="text" placeholder="Gerente General"/>
+        </label>
+        <label class="field requerido full">
+          <span>Email del firmante</span>
+          <input id="firma-email-e" type="email" placeholder="gerente@empresa.cl"/>
+        </label>
+      </div>
+
+      <div id="error-firma-e" class="error-msg" style="display:none;"></div>
+
+      <div class="acciones">
+        <button type="button" class="btn-volver" data-volver="eleccion">← Cambiar método</button>
+        <button type="button" class="btn-firmar" id="btn-firmar-e" disabled>Firmar electrónicamente</button>
+      </div>
+    </div>
+
+    <!-- Panel manual: descargar + subir -->
+    <div class="panel-firma" id="panel-manual" style="display:none;">
+      <h2>Firmar a mano</h2>
+      <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">
+        Tres pasos: descarga el contrato sin firmar, fírmalo a mano y escanéalo,
+        y sube el PDF/imagen escaneada.
+      </p>
+
+      <ol class="pasos">
+        <li>
+          <strong>Descarga el contrato</strong>
+          <button type="button" class="btn-secundario" id="btn-descargar-pdf">
+            📥 Descargar PDF para firmar
+          </button>
+        </li>
+        <li>
+          <strong>Firmalo a mano y escanéalo</strong>
+          <p class="paso-hint">Imprime, firma y vuelve a digitalizar (escáner, foto desde el celular, etc.). Aceptamos PDF, PNG o JPG hasta 20 MB.</p>
+        </li>
+        <li>
+          <strong>Sube el documento firmado</strong>
+          <div class="grid">
+            <label class="field requerido">
+              <span>Nombre del firmante</span>
+              <input id="manual-nombre" type="text" placeholder="Tal como firmaste"/>
+            </label>
+            <label class="field requerido">
+              <span>RUT</span>
+              <input id="manual-rut" type="text" placeholder="12.345.678-9"/>
+            </label>
+            <label class="field full">
+              <span>Email</span>
+              <input id="manual-email" type="email"/>
+            </label>
+          </div>
+          <label class="upload-zone" id="manual-upload-zone">
+            <span class="upload-icon-big">📤</span>
+            <span class="upload-text">Click para seleccionar el archivo firmado escaneado</span>
+            <span class="upload-hint-text">PDF, PNG o JPG · máx. 20 MB</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg" hidden id="manual-file"/>
+          </label>
+          <div id="manual-archivo" style="display:none; margin-top:10px; padding: 8px 12px; background: var(--cream); border-radius: 6px; font-size: 13px;"></div>
+        </li>
+      </ol>
+
+      <div id="error-firma-m" class="error-msg" style="display:none;"></div>
+
+      <div class="acciones">
+        <button type="button" class="btn-volver" data-volver="eleccion">← Cambiar método</button>
+        <button type="button" class="btn-firmar" id="btn-subir-manual" disabled>Subir contrato firmado</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="error-screen" class="estado-screen" style="display:none;">
+    <div style="font-size: 48px; margin-bottom: 12px;">⚠️</div>
+    <h2 id="error-title">Enlace inválido</h2>
+    <p id="error-msg"></p>
+  </div>
+</main>
+
+<script type="module">
+import { jsPDF } from 'https://cdn.skypack.dev/jspdf@2.5.1';
+
+const SUPABASE_URL  = 'https://jhexfffdhktpgtaheehp.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoZXhmZmZkaGt0cGd0YWhlZWhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5NTA3MjIsImV4cCI6MjA5MTUyNjcyMn0.pzsmVl8VIji_hv6SU5LPR3WF2C00UwBY9m7RSkUs8b4';
+
+const params = new URLSearchParams(window.location.search);
+const token = params.get('t') || params.get('token');
+const doc   = params.get('doc') || 'dpa';
+
+const TIPO_INFO = {
+  dpa: {
+    titulo: 'Acuerdo de Tratamiento de Datos (DPA)',
+    sub: 'Documento obligatorio según Ley 19.628 sobre Protección de Datos',
+  },
+  contrato_piloto: {
+    titulo: 'Contrato de servicio · Piloto',
+    sub: 'Define el alcance, plazos y honorarios del piloto Vera',
+  },
+  contrato_servicio: {
+    titulo: 'Contrato de servicio',
+    sub: 'Términos y condiciones del servicio Vera',
+  },
+  politica_brechas: {
+    titulo: 'Política de notificación de brechas (72h)',
+    sub: 'Protocolo de incidentes de seguridad — Vera.ia',
+  },
+  politica_privacidad: {
+    titulo: 'Política de privacidad pública',
+    sub: 'Términos generales de tratamiento de datos por Vera.ia',
+  },
+};
+
+// Documentos que se aceptan con checkbox simple (sin firma electrónica
+// con PDF generado). El DPA y las 2 políticas usan este flujo.
+const TIPOS_ACEPTACION = new Set(['dpa', 'politica_brechas', 'politica_privacidad']);
+const ES_ACEPTACION = TIPOS_ACEPTACION.has(doc);
+const ES_DPA = doc === 'dpa'; // legacy alias para no romper plantilla
+const ES_CONTRATO = doc === 'contrato_piloto' || doc === 'contrato_servicio';
+
+if (!token || !TIPO_INFO[doc]) {
+  mostrarError('Enlace inválido', 'El enlace está incompleto. Pídele al equipo de Vera un nuevo enlace.');
+} else {
+  document.getElementById('head-title').textContent = TIPO_INFO[doc].titulo;
+  document.getElementById('head-sub').textContent = ES_ACEPTACION
+    ? 'Vera.ia · Aceptación electrónica (Ley 19.628 / Ley 19.799)'
+    : 'Vera.ia · Firma electrónica (Ley 19.799)';
+  // Sprint 15.17: el "Volver al portal" desde un documento de firma debe
+  // llevar al cliente DEVUELTA a la vista "Firmar documentos" — no a la
+  // raíz del portal ni a la vista de datos.
+  const portalFirmarUrl = `/datos-cliente?t=${encodeURIComponent(token)}&vista=firmar`;
+  document.getElementById('btn-volver').href   = portalFirmarUrl;
+  document.getElementById('btn-volver-2').href = portalFirmarUrl;
+  cargar();
+}
+
+let INM = null;
+let DESTINATARIO_EMAIL = '';
+let MANUAL_FILE = null;
+
+async function cargar() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/obtener_materiales_envio`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token }),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      mostrarError(
+        data.razon === 'expirado' ? 'Enlace expirado' : 'Enlace inválido',
+        'Pídele al equipo de Vera un nuevo enlace.'
+      );
+      return;
+    }
+    INM = data.inmobiliaria || {};
+    DESTINATARIO_EMAIL = data.destinatario_email || '';
+    renderDoc();
+
+    // Mostrar el panel correspondiente
+    if (ES_ACEPTACION) {
+      mostrarPanel('aceptacion');
+      prellenar(['firma-nombre','firma-rut','firma-cargo','firma-email']);
+    } else if (ES_CONTRATO) {
+      mostrarPanel('eleccion');
+      conectarEleccion();
+    }
+  } catch (e) {
+    mostrarError('Error de conexión', e.message);
+  }
+}
+
+function prellenar(ids) {
+  const map = {
+    'firma-nombre': INM.rep_legal_nombre,
+    'firma-rut': INM.rep_legal_rut,
+    'firma-cargo': INM.rep_legal_cargo,
+    'firma-email': DESTINATARIO_EMAIL || INM.rep_legal_email,
+    'firma-nombre-e': INM.rep_legal_nombre,
+    'firma-rut-e': INM.rep_legal_rut,
+    'firma-cargo-e': INM.rep_legal_cargo,
+    'firma-email-e': DESTINATARIO_EMAIL || INM.rep_legal_email,
+    'manual-nombre': INM.rep_legal_nombre,
+    'manual-rut': INM.rep_legal_rut,
+    'manual-email': DESTINATARIO_EMAIL || INM.rep_legal_email,
+  };
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && map[id]) el.value = map[id];
+  });
+  conectarPanel();
+}
+
+function mostrarPanel(name) {
+  ['aceptacion','eleccion','electronica','manual'].forEach(p => {
+    const el = document.getElementById('panel-' + p);
+    if (el) el.style.display = (p === name) ? 'block' : 'none';
+  });
+  if (name === 'electronica') prellenar(['firma-nombre-e','firma-rut-e','firma-cargo-e','firma-email-e']);
+  if (name === 'manual')      prellenar(['manual-nombre','manual-rut','manual-email']);
+}
+
+function conectarEleccion() {
+  document.querySelectorAll('.opcion-firma').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modo = btn.dataset.modo;
+      if (modo === 'electronica') mostrarPanel('electronica');
+      else if (modo === 'manual') mostrarPanel('manual');
+    });
+  });
+  document.querySelectorAll('[data-volver]').forEach(b => {
+    b.addEventListener('click', () => mostrarPanel(b.dataset.volver));
+  });
+}
+
+function conectarPanel() {
+  // Panel de aceptación con checkbox (DPA + políticas)
+  if (ES_ACEPTACION) {
+    const chk = document.getElementById('chk-acepto');
+    const btn = document.getElementById('btn-aceptar');
+    const inputs = ['firma-nombre','firma-rut','firma-email'].map(id => document.getElementById(id));
+    function check() {
+      btn.disabled = !(chk.checked && inputs.every(i => i.value.trim().length >= 3));
+    }
+    chk.addEventListener('change', check);
+    inputs.forEach(i => i.addEventListener('input', check));
+    btn.addEventListener('click', aceptarDocumento);
+  }
+
+  // Panel electrónica
+  if (ES_CONTRATO) {
+    const chk = document.getElementById('chk-acepto-e');
+    const btn = document.getElementById('btn-firmar-e');
+    const inputs = ['firma-nombre-e','firma-rut-e','firma-email-e'].map(id => document.getElementById(id));
+    function checkE() {
+      btn.disabled = !(chk.checked && inputs.every(i => i.value.trim().length >= 3));
+    }
+    chk.addEventListener('change', checkE);
+    inputs.forEach(i => i.addEventListener('input', checkE));
+    btn.addEventListener('click', firmarElectronica);
+
+    // Panel manual
+    document.getElementById('btn-descargar-pdf').addEventListener('click', descargarPDFsinFirma);
+    const fileInput = document.getElementById('manual-file');
+    fileInput.addEventListener('change', () => {
+      MANUAL_FILE = fileInput.files[0];
+      if (!MANUAL_FILE) return;
+      const info = document.getElementById('manual-archivo');
+      info.style.display = 'block';
+      const kb = MANUAL_FILE.size < 1024*1024
+        ? Math.round(MANUAL_FILE.size/1024)+' KB'
+        : (MANUAL_FILE.size/1024/1024).toFixed(1)+' MB';
+      info.innerHTML = `📄 <strong>${MANUAL_FILE.name}</strong> · ${kb}`;
+      checkM();
+    });
+    const inputsM = ['manual-nombre','manual-rut','manual-email'].map(id => document.getElementById(id));
+    function checkM() {
+      const btnM = document.getElementById('btn-subir-manual');
+      btnM.disabled = !(MANUAL_FILE && inputsM.every(i => i.value.trim().length >= 3));
+    }
+    inputsM.forEach(i => i.addEventListener('input', checkM));
+    document.getElementById('btn-subir-manual').addEventListener('click', subirManual);
+  }
+}
+
+function renderDoc() {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('contenido').style.display = 'block';
+  const cont = document.getElementById('doc-preview');
+  if (doc === 'dpa') {
+    cont.innerHTML = plantillaDPA(INM);
+  } else if (doc === 'politica_brechas') {
+    cont.innerHTML = plantillaPoliticaBrechas(INM);
+  } else if (doc === 'politica_privacidad') {
+    cont.innerHTML = plantillaPoliticaPrivacidad(INM);
+  } else {
+    cont.innerHTML = plantillaContrato(INM, doc);
+  }
+}
+
+function plantillaDPA(inm) {
+  const datosFaltantes = !inm.nombre_empresa || !inm.rut_empresa;
+  const hoy = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `
+    ${datosFaltantes ? `<div class="meta" style="background:#fef2f2;color:#b91c1c;">
+      <strong>⚠ Faltan datos.</strong> Completa la razón social y RUT en
+      <a href="/datos-cliente?t=${encodeURIComponent(token)}" style="color:#b91c1c;text-decoration:underline;">el formulario</a> antes de firmar.
+    </div>` : ''}
+
+    <div class="meta">
+      <strong>Responsable del Tratamiento:</strong> ${inm.nombre_empresa || '<em>(pendiente)</em>'}, RUT ${inm.rut_empresa || '<em>(pendiente)</em>'}, domicilio ${inm.direccion || '<em>(pendiente)</em>'}.<br/>
+      <strong>Encargado del Tratamiento:</strong> Vera.ia, Santiago, Chile · contacto@ia-vera.com<br/>
+      <strong>Fecha:</strong> ${hoy}
+    </div>
+
+    <h2>Acuerdo de Tratamiento de Datos Personales</h2>
+    <p>En conformidad a la Ley 19.628 sobre Protección de la Vida Privada y al Reglamento (UE) 2016/679 (GDPR) en lo aplicable, las partes acuerdan:</p>
+
+    <h3>1. Objeto</h3>
+    <p>El Encargado tratará Datos Personales en nombre del Responsable únicamente con la finalidad de prestar los servicios de gestión de postventa inmobiliaria contratados.</p>
+
+    <h3>2. Categorías de datos</h3>
+    <p>Identidad de propietarios y compradores (nombre, RUT, contacto), datos de viviendas, registros de comunicaciones y casos de postventa.</p>
+
+    <h3>3. Obligaciones del Encargado</h3>
+    <ol>
+      <li>Tratar los datos exclusivamente bajo instrucciones del Responsable.</li>
+      <li>Garantizar confidencialidad mediante acuerdos con su personal.</li>
+      <li>Adoptar medidas técnicas y organizativas apropiadas (cifrado en tránsito y en reposo, control de accesos por rol, registros de auditoría).</li>
+      <li>Notificar al Responsable de cualquier brecha de seguridad sin demora, y a más tardar dentro de las 72 horas de conocida.</li>
+      <li>Permitir auditorías y proporcionar la información necesaria para demostrar el cumplimiento.</li>
+      <li>Devolver o eliminar los datos al terminar el servicio, según indique el Responsable.</li>
+    </ol>
+
+    <h3>4. Subencargados</h3>
+    <p>El Encargado podrá recurrir a subencargados (proveedores cloud) siempre que estos ofrezcan garantías equivalentes. Listado actual: Supabase Inc. (PostgreSQL), Vercel Inc. (hosting), Anthropic PBC y OpenAI Inc. (procesamiento IA), Resend Inc. (email transaccional). Cualquier cambio se notificará con al menos 30 días de anticipación.</p>
+
+    <h3>5. Derechos de los titulares</h3>
+    <p>El Encargado asistirá al Responsable para responder solicitudes de acceso, rectificación, cancelación, oposición y portabilidad (arts. 12, 16 y ss. Ley 19.628; arts. 15-22 GDPR).</p>
+
+    <h3>6. Plazos y término</h3>
+    <p>Este Acuerdo está vigente mientras dure la prestación de servicios. Al finalizar, el Encargado eliminará o devolverá los datos en un plazo máximo de 30 días.</p>
+
+    <h3>7. Ley aplicable y jurisdicción</h3>
+    <p>Este Acuerdo se rige por las leyes de la República de Chile. Cualquier controversia se someterá a los tribunales ordinarios de Santiago.</p>
+
+    <p style="margin-top: 22px; font-size: 12px; color: var(--ink-muted);">
+      Documento generado electrónicamente. La firma se registra a continuación con timestamp, IP y hash de integridad SHA-256.
+    </p>
+  `;
+}
+
+function plantillaPoliticaBrechas(inm) {
+  const hoy = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `
+    <div class="meta">
+      <strong>Empresa:</strong> ${inm.nombre_empresa || '<em>(pendiente)</em>'}<br/>
+      <strong>Proveedor:</strong> Vera.ia, Santiago, Chile · contacto@ia-vera.com<br/>
+      <strong>Fecha:</strong> ${hoy}
+    </div>
+
+    <h2>Política de Notificación de Brechas de Seguridad (72 horas)</h2>
+    <p>Esta política establece el protocolo que Vera.ia (el "Encargado") aplicará para notificar al Responsable del Tratamiento cuando ocurra una brecha de seguridad que afecte datos personales tratados en virtud del Acuerdo de Tratamiento de Datos (DPA) suscrito entre las partes.</p>
+
+    <h3>1. Definición de brecha</h3>
+    <p>Toda violación de la seguridad que provoque destrucción, pérdida, alteración accidental o ilícita, o comunicación o acceso no autorizados a Datos Personales transmitidos, conservados o tratados de otra forma. Cubre tanto fugas externas (intrusión, robo de credenciales, ransomware) como internas (acceso indebido por personal o subencargados).</p>
+
+    <h3>2. Plazo de notificación</h3>
+    <p>Vera notificará al Responsable <strong>sin demora indebida y a más tardar 72 horas</strong> después de tener conocimiento efectivo de la brecha. Cuando la notificación inicial no pueda contener toda la información requerida, se complementará en plazos sucesivos hasta cerrar el incidente.</p>
+
+    <h3>3. Contenido de la notificación</h3>
+    <ol>
+      <li>Naturaleza de la violación: tipo, fecha estimada y duración aproximada.</li>
+      <li>Categorías y volumen aproximado de interesados y registros afectados.</li>
+      <li>Posibles consecuencias para los interesados.</li>
+      <li>Medidas adoptadas o propuestas para mitigar la brecha.</li>
+      <li>Contacto del DPO o equivalente para coordinación.</li>
+    </ol>
+
+    <h3>4. Canal de notificación</h3>
+    <p>Email a la dirección de <strong>contacto de privacidad</strong> registrada por el Responsable en el portal Vera, con copia al email general de contacto. Si la dirección no estuviera disponible, Vera contactará al representante legal mediante el último email conocido.</p>
+
+    <h3>5. Comunicación a interesados y autoridades</h3>
+    <p>Cuando la legislación aplicable lo exija, el Responsable es quien decide notificar a la autoridad de protección de datos y a los interesados afectados. Vera proveerá la información técnica y operativa que el Responsable requiera para cumplir con dichas notificaciones.</p>
+
+    <h3>6. Registro y auditoría</h3>
+    <p>Vera mantendrá un registro interno de toda brecha conocida, sus consecuencias y las medidas correctivas adoptadas, disponible para auditoría por parte del Responsable o de las autoridades competentes.</p>
+
+    <h3>7. Mejoras tras incidente</h3>
+    <p>Después de cada brecha, Vera realizará un análisis de causa raíz y aplicará controles preventivos. Los hallazgos relevantes se comunicarán al Responsable como parte del informe post-incidente.</p>
+
+    <p style="margin-top: 22px; font-size: 12px; color: var(--ink-muted);">
+      Esta política forma parte integrante del DPA y del Contrato de Servicio.
+      Aceptarla deja constancia de que conoces el protocolo y los canales de
+      comunicación frente a un incidente.
+    </p>
+  `;
+}
+
+function plantillaPoliticaPrivacidad(inm) {
+  const hoy = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return `
+    <div class="meta">
+      <strong>Empresa:</strong> ${inm.nombre_empresa || '<em>(pendiente)</em>'}<br/>
+      <strong>Plataforma:</strong> Vera.ia · <a href="https://ia-vera.com/privacidad" target="_blank" style="color:var(--orange);">ia-vera.com/privacidad</a><br/>
+      <strong>Fecha:</strong> ${hoy}
+    </div>
+
+    <h2>Política de Privacidad Pública de Vera.ia</h2>
+    <p>Esta política describe cómo Vera.ia recolecta, usa, protege y comparte los datos personales de los usuarios finales (propietarios, ejecutivos de inmobiliarias, maestros, proveedores del marketplace y visitantes) que interactúan con la plataforma. Es la política que aparece publicada en ia-vera.com/privacidad y que se aplica a tus datos como cliente.</p>
+
+    <h3>1. Datos que recolectamos</h3>
+    <ul>
+      <li><strong>Identidad y contacto</strong>: nombre, RUT, email, teléfono y dirección registrada por la inmobiliaria.</li>
+      <li><strong>Datos de la vivienda</strong>: código, dirección, tipología, fechas de entrega y escritura.</li>
+      <li><strong>Casos de postventa</strong>: descripciones, fotos, fechas, evaluaciones.</li>
+      <li><strong>Datos técnicos</strong>: IP, user-agent, timestamps, eventos de uso necesarios para auditoría y seguridad.</li>
+    </ul>
+
+    <h3>2. Finalidades del tratamiento</h3>
+    <p>Prestar el servicio de gestión de postventa: registrar casos, asignar trabajadores, notificar mantenciones, generar reportes, firmar electrónicamente documentos y permitir comunicación entre las partes.</p>
+
+    <h3>3. Base legal</h3>
+    <p>Ejecución del contrato con la inmobiliaria responsable, consentimiento del usuario final, cumplimiento de obligaciones legales (LGUC, Ley 19.628) e interés legítimo en mantener la seguridad operativa de la plataforma.</p>
+
+    <h3>4. Compartir con terceros</h3>
+    <p>Solo subencargados de tratamiento documentados en el DPA (Supabase, Vercel, Anthropic, OpenAI, Resend). No vendemos datos a terceros. No usamos los datos para entrenar modelos generales de IA fuera del contexto de tu caso.</p>
+
+    <h3>5. Derechos del titular</h3>
+    <p>Acceso, rectificación, cancelación, oposición, portabilidad y limitación del tratamiento (Ley 19.628 chilena y GDPR donde aplique). Para ejercer estos derechos: contacto@ia-vera.com con copia al rep legal de tu inmobiliaria.</p>
+
+    <h3>6. Plazos de conservación</h3>
+    <p>Mientras dure la relación con la inmobiliaria + los plazos legales de prescripción de garantías (hasta 10 años desde la entrega para defectos estructurales). Después se anonimiza o elimina según el método solicitado.</p>
+
+    <h3>7. Seguridad</h3>
+    <p>Cifrado en tránsito (TLS 1.2+) y en reposo (Postgres + Storage). Control de accesos por rol. Logs de auditoría. Política de notificación de brechas en 72 horas (documento aparte). Sin compartir credenciales ni claves.</p>
+
+    <h3>8. Cambios a esta política</h3>
+    <p>Cualquier cambio sustancial se notificará por email a los responsables registrados con al menos 30 días de anticipación. El historial de versiones queda disponible en ia-vera.com/privacidad.</p>
+
+    <p style="margin-top: 22px; font-size: 12px; color: var(--ink-muted);">
+      Esta política es la versión vigente al momento de tu aceptación. Aceptarla
+      deja constancia de que conoces los términos generales de tratamiento de
+      datos por parte de Vera.ia.
+    </p>
+  `;
+}
+
+function plantillaContrato(inm, tipo) {
+  const datosFaltantes = !inm.nombre_empresa || !inm.rut_empresa;
+  const hoy = new Date();
+  const dia  = hoy.getDate();
+  const mesNombre = hoy.toLocaleDateString('es-CL', { month: 'long' });
+  const anio = hoy.getFullYear();
+  const domicilio = [inm.direccion, inm.comuna, inm.region].filter(Boolean).join(', ');
+  return `
+    ${datosFaltantes ? `<div class="meta" style="background:#fef2f2;color:#b91c1c;">
+      <strong>⚠ Faltan datos.</strong> Completa la razón social y RUT en
+      <a href="/datos-cliente?t=${encodeURIComponent(token)}" style="color:#b91c1c;text-decoration:underline;">el formulario</a> antes de firmar.
+    </div>` : ''}
+
+    <h2 style="text-align:center;">VERA.IA · Sostenible-Mente SpA</h2>
+    <h2 style="text-align:center;">CONTRATO DE SERVICIO — PROGRAMA PILOTO EARLY ADOPTER</h2>
+
+    <div class="meta" style="background: rgba(217,119,6,0.08); border-left: 3px solid #d97706; padding: 12px 14px;">
+      <strong>⚠ AVISO IMPORTANTE — VERSIÓN BETA.</strong> La plataforma Vera.ia se encuentra
+      actualmente en fase de desarrollo activo (versión Beta). El servicio puede presentar
+      interrupciones, errores o comportamientos no previstos propios de esta etapa. La
+      Inmobiliaria declara conocer y aceptar expresamente esta condición como parte de su
+      participación en el Programa Piloto Early Adopter.
+    </div>
+
+    <h3>I. COMPARECIENTES</h3>
+    <p>En La Serena, Chile, a ${dia} de ${mesNombre} de ${anio}, comparecen:</p>
+
+    <p><strong>PRESTADOR DEL SERVICIO:</strong></p>
+    <div class="meta">
+      <strong>Razón Social:</strong> Sostenible-Mente SpA<br/>
+      <strong>RUT:</strong> 77.642.261-4<br/>
+      <strong>Domicilio:</strong> Av. Juan Cisternas 2283, Of. A20, Edificio Atrium, La Serena, Chile<br/>
+      <strong>Representante Legal:</strong> Claudio Covacevich P.<br/>
+      <strong>Correo electrónico:</strong> hola@ia-vera.com<br/>
+      <em>En adelante "Vera.ia" o "el Prestador"</em>
+    </div>
+
+    <p><strong>CLIENTE / INMOBILIARIA:</strong></p>
+    <div class="meta">
+      <strong>Razón Social:</strong> ${inm.nombre_empresa || '<em>[RAZÓN SOCIAL INMOBILIARIA]</em>'}<br/>
+      <strong>RUT:</strong> ${inm.rut_empresa || '<em>[RUT INMOBILIARIA]</em>'}<br/>
+      <strong>Domicilio:</strong> ${domicilio || '<em>[DOMICILIO INMOBILIARIA]</em>'}<br/>
+      <strong>Representante Legal:</strong> ${inm.rep_legal_nombre || '<em>[NOMBRE REPRESENTANTE LEGAL]</em>'}<br/>
+      <strong>RUT Representante:</strong> ${inm.rep_legal_rut || '<em>[RUT REPRESENTANTE LEGAL]</em>'}<br/>
+      <strong>Correo electrónico:</strong> ${inm.contacto_privacidad_email || inm.email_contacto || '<em>[CORREO CONTACTO]</em>'}<br/>
+      <em>En adelante "la Inmobiliaria" o "el Cliente"</em>
+    </div>
+
+    <p>Ambas partes, debidamente identificadas, suscriben el presente Contrato de Servicio sujeto a las siguientes cláusulas:</p>
+
+    <h3>II. ANTECEDENTES Y OBJETO</h3>
+    <p><strong>2.1.</strong> Vera.ia es una plataforma de gestión de postventa inmobiliaria con
+    inteligencia artificial, desarrollada por Sostenible-Mente SpA, que automatiza la atención
+    al cliente, el registro de reclamos, la coordinación de visitas técnicas y el seguimiento
+    de garantías, operando principalmente a través de WhatsApp Business API.</p>
+    <p><strong>2.2.</strong> La plataforma se encuentra actualmente en fase Beta de desarrollo
+    activo. Ambas partes reconocen y aceptan esta condición como parte esencial del presente
+    Contrato.</p>
+    <p><strong>2.3.</strong> El objeto del presente Contrato es regular la participación de la
+    Inmobiliaria en el Programa Piloto Early Adopter de Vera.ia para los proyectos
+    inmobiliarios que la Inmobiliaria opera (en adelante "el/los Proyecto/s").</p>
+
+    <h3>III. PERÍODO DEL PROGRAMA Y CONDICIONES ECONÓMICAS</h3>
+    <p><strong>3.1.</strong> El programa se estructura en dos etapas gratuitas para la Inmobiliaria:</p>
+    <ul>
+      <li><strong>Piloto Beta:</strong> 6 meses desde activación. Acceso gratuito sin condiciones.</li>
+      <li><strong>Extensión:</strong> 3 años adicionales. Sujeto a validación exitosa del piloto (Cláusula III.3).</li>
+    </ul>
+    <p><strong>3.2.</strong> La Etapa de Piloto Beta se iniciará en la fecha de activación
+    acordada por ambas partes, que quedará registrada en el Anexo de Activación que forma parte
+    de este Contrato.</p>
+    <p><strong>3.3.</strong> Criterios de validación exitosa del piloto: al término de los 6
+    meses, las partes evaluarán de común acuerdo el cumplimiento de los siguientes criterios
+    mínimos para acceder a la Extensión de 3 años:</p>
+    <ul>
+      <li>Uso activo de la plataforma durante al menos 4 de los 6 meses del piloto.</li>
+      <li>Participación en al menos 4 sesiones de feedback durante el período.</li>
+      <li>Entrega de retroalimentación estructurada al término del piloto.</li>
+      <li>Entrega del testimonio en video descrito en la Cláusula VIII.</li>
+    </ul>
+    <p><strong>3.4.</strong> Si las partes no alcanzan acuerdo sobre el cumplimiento de los
+    criterios, o si la Inmobiliaria no desea continuar, el programa concluye sin obligaciones
+    para ninguna de las partes.</p>
+    <p><strong>3.5.</strong> Durante ambas etapas, el acceso al servicio es completamente
+    gratuito. No se cobrarán tarifas de implementación, licencia mensual ni comisiones de
+    ningún tipo.</p>
+    <p><strong>3.6.</strong> Vera.ia se reserva el derecho de presentar a la Inmobiliaria como
+    cliente early adopter en materiales de presentación comercial e inversión, con la
+    autorización expresa regulada en la Cláusula VIII.</p>
+
+    <h3>IV. ALCANCE DEL SERVICIO</h3>
+    <p><strong>4.1.</strong> Durante el programa, Vera.ia entregará acceso al stack completo
+    del PMV (Producto Mínimo Viable), que comprende:</p>
+    <ul>
+      <li><strong>Avatar IA "Vera":</strong> asistente conversacional de postventa que gestiona reclamos, evalúa aplicabilidad de garantía legal (Ley 20.016), coordina visitas técnicas y acompaña al propietario vía WhatsApp.</li>
+      <li><strong>Dashboard de gestión:</strong> panel web para visualizar conversaciones activas, reclamos registrados, agenda de visitas y métricas de atención.</li>
+      <li><strong>Mantención proactiva:</strong> módulo de alertas automáticas al propietario para recordatorios de mantenciones preventivas.</li>
+      <li><strong>Marketplace de proveedores:</strong> acceso al directorio de proveedores certificados integrado en la plataforma.</li>
+    </ul>
+    <p><strong>4.2.</strong> La implementación incluye configuración básica del avatar con
+    datos del Proyecto y acompañamiento de onboarding, sin costo adicional.</p>
+    <p><strong>4.3.</strong> Dado que el servicio se encuentra en versión Beta, las
+    funcionalidades pueden cambiar, mejorarse o ajustarse durante el programa. Vera.ia
+    notificará a la Inmobiliaria con anticipación razonable sobre cambios significativos.</p>
+
+    <h3>V. OBLIGACIONES DE LAS PARTES</h3>
+    <p><strong>5.1 Obligaciones de Vera.ia:</strong></p>
+    <ul>
+      <li>Poner a disposición el stack descrito en la Cláusula IV durante todo el programa.</li>
+      <li>Mantener y corregir errores con la mayor diligencia posible dentro de los plazos de la Cláusula VI.</li>
+      <li>Informar con al menos 24 horas de anticipación sobre interrupciones programadas.</li>
+      <li>Mantener la confidencialidad de la información recibida, conforme a la Cláusula VII.</li>
+      <li>Entregar un informe de resultados al finalizar la Etapa de Piloto Beta.</li>
+      <li>Gestionar la producción del testimonio en video descrito en la Cláusula VIII.</li>
+    </ul>
+    <p><strong>5.2 Obligaciones de la Inmobiliaria:</strong></p>
+    <ul>
+      <li>Designar un interlocutor interno responsable de la implementación.</li>
+      <li>Colaborar activamente en la validación del producto entregando retroalimentación periódica.</li>
+      <li>Participar en al menos una sesión de feedback mensual con el equipo de Vera.ia.</li>
+      <li>Completar las encuestas de satisfacción durante el piloto.</li>
+      <li>Notificar fallas o comportamientos anómalos dentro de las 24 horas siguientes.</li>
+      <li>Facilitar la participación de un ejecutivo para la grabación del testimonio en video (Cláusula VIII).</li>
+      <li>Autorizar el uso de su nombre y logotipo como cliente early adopter (Cláusula VIII).</li>
+    </ul>
+
+    <h3>VI. RESPONSABILIDAD DE LAS PARTES Y NIVEL DE SERVICIO</h3>
+    <p><strong>6.1.</strong> Las partes reconocen expresamente que Vera.ia se encuentra en
+    fase Beta. En consecuencia, el servicio puede presentar interrupciones, errores o
+    comportamientos no esperados propios de esta etapa, sin que ello constituya incumplimiento
+    contractual.</p>
+    <p><strong>6.2.</strong> Vera.ia se compromete a los siguientes tiempos de respuesta ante incidencias:</p>
+    <ul>
+      <li><strong>Criticidad Alta:</strong> Sistema completamente inoperativo → respuesta en máx. 4 horas hábiles.</li>
+      <li><strong>Criticidad Media:</strong> Funcionalidad degradada → respuesta en máx. 24 horas hábiles.</li>
+      <li><strong>Criticidad Baja:</strong> Errores menores o cosméticos → respuesta en máx. 5 días hábiles.</li>
+    </ul>
+    <p><strong>6.3.</strong> Vera.ia no será responsable por daños directos, indirectos, lucro
+    cesante ni perjuicios derivados de interrupciones del servicio durante el programa, dado
+    su carácter Beta y gratuito.</p>
+    <p><strong>6.4.</strong> La Inmobiliaria mantiene la responsabilidad exclusiva sobre las
+    decisiones que adopte respecto de sus clientes y propietarios. Vera.ia actúa como
+    herramienta de soporte y no reemplaza la responsabilidad profesional del equipo de
+    postventa.</p>
+    <p><strong>6.5.</strong> Ninguna de las partes será responsable por incumplimientos
+    causados por fuerza mayor o caso fortuito debidamente acreditados.</p>
+
+    <h3>VII. CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS</h3>
+    <p><strong>7.1.</strong> Ambas partes se obligan a mantener estricta confidencialidad
+    respecto de toda información recibida con ocasión de este Contrato, incluyendo datos de
+    clientes, estrategia comercial, metodologías, código fuente y cualquier información
+    técnica o de negocio.</p>
+    <p><strong>7.2.</strong> La obligación no aplica respecto de información: (i) de dominio
+    público sin responsabilidad de las partes; (ii) conocida por la parte receptora con
+    anterioridad; (iii) requerida por autoridad competente.</p>
+    <p><strong>7.3.</strong> Vera.ia tratará los datos personales de los propietarios conforme
+    a la Ley 19.628 y sus modificaciones. Los datos serán utilizados exclusivamente para la
+    prestación del servicio.</p>
+    <p><strong>7.4.</strong> La Inmobiliaria garantiza haber obtenido las autorizaciones
+    necesarias de sus clientes para el tratamiento de sus datos personales en el contexto de
+    este servicio.</p>
+    <p><strong>7.5.</strong> La obligación de confidencialidad subsistirá por dos (2) años
+    desde la terminación del Contrato.</p>
+
+    <h3>VIII. PROPIEDAD INTELECTUAL, USO DE IMAGEN Y TESTIMONIO</h3>
+    <p><strong>8.1.</strong> Vera.ia es titular exclusivo de todos los derechos de propiedad
+    intelectual sobre la plataforma. Este Contrato no transfiere ningún derecho de propiedad
+    intelectual a la Inmobiliaria.</p>
+    <p><strong>8.2.</strong> La Inmobiliaria autoriza expresamente a Vera.ia y a
+    Sostenible-Mente SpA a utilizar su nombre comercial y logotipo para:</p>
+    <ul>
+      <li>Presentaciones ante inversionistas y fondos de capital.</li>
+      <li>Postulaciones a programas de fomento, aceleración e incubación.</li>
+      <li>Material de marketing y pitch deck de Vera.ia.</li>
+      <li>Comunicaciones en redes sociales y sitio web de Vera.ia.</li>
+    </ul>
+    <p><strong>8.3.</strong> <strong>Testimonio en video:</strong> la Inmobiliaria se compromete
+    a facilitar la participación de un ejecutivo o directivo de la empresa para la grabación
+    de un testimonio en formato video. Duración entre 1 y 3 minutos; formato grabado
+    (presencial o videollamada), editado por Vera.ia; contenido sobre experiencia de uso y
+    valoración del programa; uso autorizado para redes sociales, sitio web, presentaciones a
+    inversionistas y material comercial; plazo de entrega 30 días corridos siguientes al
+    término de la Etapa de Piloto Beta; la Inmobiliaria revisará y aprobará el video antes de
+    su publicación.</p>
+    <p><strong>8.4.</strong> La Inmobiliaria podrá revocar la autorización de uso de imagen
+    con aviso escrito de 15 días corridos. La revocación no aplica retroactivamente a material
+    ya publicado.</p>
+    <p><strong>8.5.</strong> Vera.ia no podrá hacer declaraciones en nombre de la Inmobiliaria
+    ni atribuirle opiniones distintas a las expresamente contenidas en el testimonio aprobado.</p>
+
+    <h3>IX. VIGENCIA Y TÉRMINO DEL CONTRATO</h3>
+    <p><strong>9.1.</strong> El presente Contrato entra en vigor en la fecha de su suscripción.
+    La duración total máxima del programa es de 3 años y 6 meses, condicionada al cumplimiento
+    de los criterios de validación de la Cláusula III.3.</p>
+    <p><strong>9.2.</strong> Cualquiera de las partes podrá poner término anticipado con aviso
+    escrito de 15 días corridos, sin expresión de causa y sin derecho a indemnización, dado el
+    carácter gratuito del programa.</p>
+    <p><strong>9.3.</strong> El término no afecta las obligaciones de confidencialidad
+    (Cláusula VII) ni los derechos de uso de imagen ya autorizados (Cláusula VIII), salvo
+    revocación expresa.</p>
+
+    <h3>X. LEGISLACIÓN APLICABLE Y RESOLUCIÓN DE CONFLICTOS</h3>
+    <p><strong>10.1.</strong> El presente Contrato se rige por la legislación de la República de Chile.</p>
+    <p><strong>10.2.</strong> Ante cualquier controversia, las partes se comprometen a agotar
+    primero una instancia de negociación directa de buena fe con plazo máximo de 15 días hábiles.</p>
+    <p><strong>10.3.</strong> Si no se alcanza acuerdo, las partes se someten a los Tribunales
+    Ordinarios de Justicia de La Serena, renunciando a cualquier otro fuero.</p>
+
+    <h3>XI. DISPOSICIONES GENERALES</h3>
+    <p><strong>11.1.</strong> Cualquier modificación deberá constar por escrito y ser suscrita por ambas partes.</p>
+    <p><strong>11.2.</strong> Las comunicaciones formales se realizarán por correo electrónico a las direcciones indicadas en la Cláusula I.</p>
+    <p><strong>11.3.</strong> La nulidad de cualquier cláusula no afectará la vigencia del resto del Contrato.</p>
+    <p><strong>11.4.</strong> Este instrumento da cuenta del acuerdo completo entre las partes y deja sin efecto cualquier entendimiento previo sobre la misma materia.</p>
+
+    <p style="margin-top: 22px; font-size: 12px; color: var(--ink-muted);">
+      En conformidad, las partes suscriben el presente Contrato en dos ejemplares de un mismo tenor y fecha.
+      La firma se registra a continuación con timestamp, IP y hash de integridad SHA-256.
+    </p>
+  `;
+}
+
+// ====================== Camino 1: Aceptación con checkbox (DPA) ======================
+async function aceptarDocumento() {
+  const btn = document.getElementById('btn-aceptar');
+  const errorBox = document.getElementById('error-firma');
+  errorBox.style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Registrando aceptación…';
+
+  const datos = {
+    nombre: document.getElementById('firma-nombre').value.trim(),
+    rut: document.getElementById('firma-rut').value.trim(),
+    cargo: document.getElementById('firma-cargo').value.trim(),
+    email: document.getElementById('firma-email').value.trim(),
+  };
+
+  try {
+    // 1) Generar PDF de constancia con el contenido del documento + bloque
+    //    de aceptación al final (Sprint 15.18). Antes el flujo checkbox no
+    //    dejaba archivo descargable; ahora produce la misma evidencia que
+    //    la firma electrónica pero con bloque "ACEPTACIÓN ELECTRÓNICA".
+    const pdf = generarPDF(datos, 'aceptacion_checkbox');
+    const pdfBlob = pdf.output('blob');
+    const pdfBuf = await pdfBlob.arrayBuffer();
+    const hashHex = await sha256Buf(pdfBuf);
+
+    // 2) Subir al Storage
+    const tipoStoragePath = doc === 'dpa' ? 'dpa_firmado' : 'otro';
+    const fileName = `${doc}-aceptado-${Date.now()}.pdf`;
+    const path = `${token}/${tipoStoragePath}/${fileName}`;
+    const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/cliente-documentos/${encodeURI(path)}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON,
+        'Authorization': `Bearer ${SUPABASE_ANON}`,
+        'Content-Type': 'application/pdf',
+      },
+      body: pdfBlob,
+    });
+    if (!upRes.ok) {
+      const txt = await upRes.text();
+      throw new Error('No se pudo subir el PDF: ' + txt);
+    }
+
+    // 3) Registrar la aceptación con el path del PDF
+    const firmRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_firma_electronica`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_token: token,
+        p_tipo_documento: doc,
+        p_firmado_por_email: datos.email,
+        p_firmado_por_nombre: datos.nombre,
+        p_firmado_por_rut: datos.rut,
+        p_firmado_por_cargo: datos.cargo,
+        p_texto_aceptacion: 'He leído y acepto los términos del documento (aceptación con casilla de verificación).',
+        p_user_agent: navigator.userAgent,
+        p_hash_sha256: hashHex,
+        p_storage_path: path,
+        p_nombre_archivo: fileName,
+        p_tamano_bytes: pdfBlob.size,
+        p_metodo_firma: 'aceptacion_checkbox',
+      }),
+    });
+    if (!firmRes.ok) {
+      const txt = await firmRes.text();
+      throw new Error('No se pudo registrar la aceptación: ' + txt);
+    }
+
+    mostrarExito(`${TIPO_INFO[doc].titulo} aceptado`, hashHex, 'Aceptación registrada');
+    // 4) Descargar copia local automáticamente
+    pdf.save(fileName);
+  } catch (err) {
+    errorBox.textContent = '⚠ ' + err.message;
+    errorBox.style.display = 'block';
+    btn.disabled = false; btn.textContent = '✓ He leído y acepto';
+  }
+}
+
+// ====================== Camino 2: Firma electrónica con PDF ======================
+async function firmarElectronica() {
+  const btn = document.getElementById('btn-firmar-e');
+  const errorBox = document.getElementById('error-firma-e');
+  errorBox.style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Firmando…';
+
+  const datos = {
+    nombre: document.getElementById('firma-nombre-e').value.trim(),
+    rut: document.getElementById('firma-rut-e').value.trim(),
+    cargo: document.getElementById('firma-cargo-e').value.trim(),
+    email: document.getElementById('firma-email-e').value.trim(),
+  };
+
+  try {
+    const pdf = generarPDF(datos);
+    const pdfBlob = pdf.output('blob');
+    const pdfBuf = await pdfBlob.arrayBuffer();
+    const hashHex = await sha256Buf(pdfBuf);
+
+    const fileName = `${doc}-firmado-${Date.now()}.pdf`;
+    const path = `${token}/contrato_firmado/${fileName}`;
+    const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/cliente-documentos/${encodeURI(path)}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON, 'Authorization': `Bearer ${SUPABASE_ANON}`,
+        'Content-Type': 'application/pdf',
+      },
+      body: pdfBlob,
+    });
+    if (!upRes.ok) throw new Error('No se pudo subir el PDF: ' + (await upRes.text()));
+
+    const firmRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_firma_electronica`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_token: token, p_tipo_documento: doc,
+        p_firmado_por_email: datos.email, p_firmado_por_nombre: datos.nombre,
+        p_firmado_por_rut: datos.rut, p_firmado_por_cargo: datos.cargo,
+        p_texto_aceptacion: 'Firmo electrónicamente este documento. Firma electrónica simple (Ley 19.799).',
+        p_user_agent: navigator.userAgent, p_hash_sha256: hashHex,
+        p_storage_path: path, p_nombre_archivo: fileName, p_tamano_bytes: pdfBlob.size,
+        p_metodo_firma: 'firma_electronica',
+      }),
+    });
+    if (!firmRes.ok) throw new Error('No se pudo registrar la firma: ' + (await firmRes.text()));
+
+    mostrarExito(`${TIPO_INFO[doc].titulo} firmado`, hashHex, 'Firma electrónica registrada');
+    pdf.save(fileName);
+  } catch (err) {
+    errorBox.textContent = '⚠ ' + err.message;
+    errorBox.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Firmar electrónicamente';
+  }
+}
+
+// ====================== Camino 3: Descargar para firmar a mano ======================
+function descargarPDFsinFirma() {
+  // PDF sin bloque de firma — solo el contrato vacío para imprimir
+  const pdf = generarPDF(null);
+  pdf.save(`${doc}-para-firmar.pdf`);
+}
+
+async function subirManual() {
+  const btn = document.getElementById('btn-subir-manual');
+  const errorBox = document.getElementById('error-firma-m');
+  errorBox.style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Subiendo…';
+
+  const datos = {
+    nombre: document.getElementById('manual-nombre').value.trim(),
+    rut: document.getElementById('manual-rut').value.trim(),
+    email: document.getElementById('manual-email').value.trim(),
+  };
+
+  try {
+    if (MANUAL_FILE.size > 20 * 1024 * 1024) {
+      throw new Error('El archivo supera los 20 MB. Comprimí el PDF o reducí la resolución del escaneo.');
+    }
+    const buf = await MANUAL_FILE.arrayBuffer();
+    const hashHex = await sha256Buf(buf);
+
+    const safeName = MANUAL_FILE.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const fileName = `${doc}-firmado-manual-${Date.now()}-${safeName}`;
+    const path = `${token}/contrato_firmado/${fileName}`;
+
+    const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/cliente-documentos/${encodeURI(path)}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON, 'Authorization': `Bearer ${SUPABASE_ANON}`,
+        'Content-Type': MANUAL_FILE.type || 'application/pdf',
+      },
+      body: MANUAL_FILE,
+    });
+    if (!upRes.ok) throw new Error('No se pudo subir: ' + (await upRes.text()));
+
+    const firmRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_firma_electronica`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_token: token, p_tipo_documento: doc,
+        p_firmado_por_email: datos.email, p_firmado_por_nombre: datos.nombre,
+        p_firmado_por_rut: datos.rut, p_firmado_por_cargo: '',
+        p_texto_aceptacion: 'Documento firmado a mano por el cliente y subido escaneado.',
+        p_user_agent: navigator.userAgent, p_hash_sha256: hashHex,
+        p_storage_path: path, p_nombre_archivo: MANUAL_FILE.name, p_tamano_bytes: MANUAL_FILE.size,
+        p_metodo_firma: 'firma_manual_escaneada',
+      }),
+    });
+    if (!firmRes.ok) throw new Error('No se pudo registrar: ' + (await firmRes.text()));
+
+    mostrarExito(`${TIPO_INFO[doc].titulo} subido`, hashHex, 'Documento firmado a mano recibido');
+  } catch (err) {
+    errorBox.textContent = '⚠ ' + err.message;
+    errorBox.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Subir contrato firmado';
+  }
+}
+
+// ====================== Utils ======================
+function mostrarExito(titulo, hashHex, subtitulo) {
+  document.getElementById('contenido').style.display = 'none';
+  const ok = document.getElementById('firmado');
+  ok.style.display = 'block';
+  document.getElementById('firmado-title').textContent = titulo;
+  document.getElementById('firmado-msg').innerHTML = `
+    ${subtitulo} el ${new Date().toLocaleString('es-CL')}<br/>
+    Hash SHA-256: <code style="font-size:11px;">${hashHex.substring(0,16)}…</code>
+  `;
+  document.getElementById('firmado-link').href = `/datos-cliente?t=${encodeURIComponent(token)}&vista=firmar`;
+}
+
+async function sha256(text) {
+  const buf = new TextEncoder().encode(text);
+  return sha256Buf(buf);
+}
+async function sha256Buf(buf) {
+  const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function generarPDF(datos, modo) {
+  // modo: 'firma_electronica' (default si hay datos) | 'aceptacion_checkbox' | undefined (firma manual sin datos)
+  if (!modo) modo = datos ? 'firma_electronica' : 'firma_manual';
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+  const marginX = 18;
+  let y = 18;
+  const lineHeight = 5.5;
+  const pageWidth = 210, pageHeight = 297;
+  const maxY = pageHeight - 24;
+
+  function writeLine(text, opts = {}) {
+    const { size = 10, bold = false, color = [26,24,20], leading = lineHeight } = opts;
+    pdf.setFontSize(size);
+    pdf.setFont('helvetica', bold ? 'bold' : 'normal');
+    pdf.setTextColor(...color);
+    const lines = pdf.splitTextToSize(text, pageWidth - marginX*2);
+    for (const ln of lines) {
+      if (y > maxY) { pdf.addPage(); y = 18; }
+      pdf.text(ln, marginX, y);
+      y += leading;
+    }
+  }
+  function space(n = 3) { y += n; }
+
+  // Header
+  pdf.setFillColor(255,100,40);
+  pdf.rect(0, 0, pageWidth, 14, 'F');
+  pdf.setTextColor(255,255,255);
+  pdf.setFontSize(12); pdf.setFont('helvetica','bold');
+  pdf.text('Vera.ia · ' + TIPO_INFO[doc].titulo, marginX, 9);
+  y = 24;
+
+  // Datos partes
+  if (doc === 'dpa') {
+    writeLine('ACUERDO DE TRATAMIENTO DE DATOS PERSONALES (DPA)', { size: 13, bold: true });
+    space(2);
+    writeLine(`Responsable: ${INM.nombre_empresa || '(pendiente)'} · RUT ${INM.rut_empresa || '(pendiente)'}`);
+    writeLine(`Domicilio: ${INM.direccion || '(pendiente)'}`);
+    writeLine('Encargado: Vera.ia, Santiago, Chile · contacto@ia-vera.com');
+    writeLine(`Fecha: ${new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}`);
+    space(2);
+    writeLine('1. Objeto', { bold: true, size: 11 });
+    writeLine('El Encargado tratará Datos Personales en nombre del Responsable únicamente con la finalidad de prestar los servicios de gestión de postventa inmobiliaria contratados.');
+    space(1);
+    writeLine('2. Categorías de datos', { bold: true, size: 11 });
+    writeLine('Identidad de propietarios y compradores, datos de viviendas, registros de comunicaciones y casos de postventa.');
+    space(1);
+    writeLine('3. Obligaciones del Encargado', { bold: true, size: 11 });
+    writeLine('a) Tratar los datos exclusivamente bajo instrucciones del Responsable.');
+    writeLine('b) Garantizar confidencialidad mediante acuerdos con su personal.');
+    writeLine('c) Adoptar medidas técnicas y organizativas apropiadas (cifrado en tránsito y en reposo, control de accesos por rol, registros de auditoría).');
+    writeLine('d) Notificar al Responsable de cualquier brecha de seguridad sin demora, y a más tardar dentro de las 72 horas de conocida.');
+    writeLine('e) Permitir auditorías y proporcionar la información necesaria para demostrar cumplimiento.');
+    writeLine('f) Devolver o eliminar los datos al terminar el servicio, según indique el Responsable.');
+    space(1);
+    writeLine('4. Subencargados', { bold: true, size: 11 });
+    writeLine('Supabase Inc. (PostgreSQL), Vercel Inc. (hosting), Anthropic PBC y OpenAI Inc. (procesamiento IA), Resend Inc. (email transaccional). Cualquier cambio se notificará con al menos 30 días de anticipación.');
+    space(1);
+    writeLine('5. Derechos de los titulares', { bold: true, size: 11 });
+    writeLine('El Encargado asistirá al Responsable para responder solicitudes de acceso, rectificación, cancelación, oposición y portabilidad (Ley 19.628 y GDPR cuando aplique).');
+    space(1);
+    writeLine('6. Plazos y término', { bold: true, size: 11 });
+    writeLine('Vigente mientras dure la prestación de servicios. Al finalizar, los datos se eliminarán o devolverán en máximo 30 días.');
+    space(1);
+    writeLine('7. Ley aplicable', { bold: true, size: 11 });
+    writeLine('Leyes de Chile. Tribunales ordinarios de Santiago.');
+  } else if (doc === 'politica_brechas') {
+    writeLine('POLÍTICA DE NOTIFICACIÓN DE BRECHAS (72h)', { size: 13, bold: true });
+    space(2);
+    writeLine(`Empresa: ${INM.nombre_empresa || '(pendiente)'}`);
+    writeLine('Proveedor: Vera.ia, Santiago, Chile · contacto@ia-vera.com');
+    writeLine(`Fecha: ${new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}`);
+    space(2);
+    writeLine('1. Definición de brecha', { bold: true, size: 11 });
+    writeLine('Toda violación de la seguridad que provoque destrucción, pérdida, alteración accidental o ilícita, o comunicación o acceso no autorizados a Datos Personales transmitidos, conservados o tratados de otra forma.');
+    space(1);
+    writeLine('2. Plazo de notificación', { bold: true, size: 11 });
+    writeLine('Vera notificará al Responsable sin demora indebida y a más tardar 72 horas después de tener conocimiento efectivo de la brecha. Notificaciones complementarias hasta cerrar el incidente.');
+    space(1);
+    writeLine('3. Contenido de la notificación', { bold: true, size: 11 });
+    writeLine('a) Naturaleza, tipo, fecha estimada y duración aproximada.');
+    writeLine('b) Categorías y volumen aproximado de interesados y registros afectados.');
+    writeLine('c) Posibles consecuencias para los interesados.');
+    writeLine('d) Medidas adoptadas o propuestas para mitigar la brecha.');
+    writeLine('e) Contacto del DPO o equivalente para coordinación.');
+    space(1);
+    writeLine('4. Canal de notificación', { bold: true, size: 11 });
+    writeLine('Email a la dirección de contacto de privacidad registrada por el Responsable en el portal Vera, con copia al email general. Si no estuviera disponible, contacto al representante legal por el último email conocido.');
+    space(1);
+    writeLine('5. Comunicación a interesados y autoridades', { bold: true, size: 11 });
+    writeLine('Cuando la legislación aplicable lo exija, el Responsable decide notificar a la autoridad de protección de datos y a los interesados afectados. Vera proveerá la información técnica y operativa necesaria.');
+    space(1);
+    writeLine('6. Registro y auditoría', { bold: true, size: 11 });
+    writeLine('Vera mantendrá un registro interno de toda brecha conocida, sus consecuencias y las medidas correctivas adoptadas, disponible para auditoría.');
+    space(1);
+    writeLine('7. Mejoras tras incidente', { bold: true, size: 11 });
+    writeLine('Después de cada brecha, Vera realizará análisis de causa raíz y aplicará controles preventivos. Hallazgos relevantes se comunican al Responsable como parte del informe post-incidente.');
+  } else if (doc === 'politica_privacidad') {
+    writeLine('POLÍTICA DE PRIVACIDAD PÚBLICA DE VERA.IA', { size: 13, bold: true });
+    space(2);
+    writeLine(`Empresa: ${INM.nombre_empresa || '(pendiente)'}`);
+    writeLine('Plataforma: Vera.ia · ia-vera.com/privacidad');
+    writeLine(`Fecha: ${new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}`);
+    space(2);
+    writeLine('1. Datos que recolectamos', { bold: true, size: 11 });
+    writeLine('Identidad y contacto (nombre, RUT, email, teléfono, dirección), datos de la vivienda, casos de postventa, datos técnicos (IP, user-agent, timestamps).');
+    space(1);
+    writeLine('2. Finalidades del tratamiento', { bold: true, size: 11 });
+    writeLine('Prestar el servicio de gestión de postventa: registrar casos, asignar trabajadores, notificar mantenciones, generar reportes, firmar electrónicamente documentos y comunicación entre las partes.');
+    space(1);
+    writeLine('3. Base legal', { bold: true, size: 11 });
+    writeLine('Ejecución del contrato con la inmobiliaria responsable, consentimiento del usuario final, cumplimiento legal (LGUC, Ley 19.628) e interés legítimo en seguridad operativa.');
+    space(1);
+    writeLine('4. Compartir con terceros', { bold: true, size: 11 });
+    writeLine('Solo subencargados documentados en el DPA (Supabase, Vercel, Anthropic, OpenAI, Resend). No vendemos datos a terceros ni entrenamos modelos generales con tus datos.');
+    space(1);
+    writeLine('5. Derechos del titular', { bold: true, size: 11 });
+    writeLine('Acceso, rectificación, cancelación, oposición, portabilidad y limitación (Ley 19.628 y GDPR). Para ejercer: contacto@ia-vera.com.');
+    space(1);
+    writeLine('6. Plazos de conservación', { bold: true, size: 11 });
+    writeLine('Durante la relación con la inmobiliaria + plazos legales de prescripción (hasta 10 años para defectos estructurales). Después se anonimiza o elimina según el método solicitado.');
+    space(1);
+    writeLine('7. Seguridad', { bold: true, size: 11 });
+    writeLine('Cifrado en tránsito (TLS 1.2+) y reposo (Postgres + Storage). Control de accesos por rol. Logs de auditoría. Política de brechas en 72h. Sin compartir credenciales.');
+    space(1);
+    writeLine('8. Cambios a la política', { bold: true, size: 11 });
+    writeLine('Notificación por email con 30 días de anticipación a los responsables registrados. Historial de versiones en ia-vera.com/privacidad.');
+  } else {
+    // Contrato de servicio — Programa Piloto Early Adopter (versión docx v2)
+    const hoyD  = new Date();
+    const diaN  = hoyD.getDate();
+    const mesN  = hoyD.toLocaleDateString('es-CL', { month: 'long' });
+    const anioN = hoyD.getFullYear();
+    const domic = [INM.direccion, INM.comuna, INM.region].filter(Boolean).join(', ');
+
+    writeLine('VERA.IA · Sostenible-Mente SpA', { size: 13, bold: true });
+    writeLine('CONTRATO DE SERVICIO — PROGRAMA PILOTO EARLY ADOPTER', { size: 12, bold: true });
+    space(2);
+    writeLine('AVISO IMPORTANTE — VERSIÓN BETA', { bold: true, size: 10, color: [217,119,6] });
+    writeLine('La plataforma Vera.ia se encuentra actualmente en fase de desarrollo activo (versión Beta). El servicio puede presentar interrupciones, errores o comportamientos no previstos propios de esta etapa. La Inmobiliaria declara conocer y aceptar expresamente esta condición como parte de su participación en el Programa Piloto Early Adopter.', { size: 9, color: [107,101,96] });
+    space(2);
+
+    writeLine('I. COMPARECIENTES', { bold: true, size: 11 });
+    writeLine(`En La Serena, Chile, a ${diaN} de ${mesN} de ${anioN}, comparecen:`);
+    space(1);
+    writeLine('PRESTADOR DEL SERVICIO:', { bold: true });
+    writeLine('Razón Social: Sostenible-Mente SpA');
+    writeLine('RUT: 77.642.261-4');
+    writeLine('Domicilio: Av. Juan Cisternas 2283, Of. A20, Edificio Atrium, La Serena, Chile');
+    writeLine('Representante Legal: Claudio Covacevich P.');
+    writeLine('Correo electrónico: hola@ia-vera.com');
+    writeLine('En adelante "Vera.ia" o "el Prestador"', { size: 9, color: [107,101,96] });
+    space(1);
+    writeLine('CLIENTE / INMOBILIARIA:', { bold: true });
+    writeLine(`Razón Social: ${INM.nombre_empresa || '[RAZÓN SOCIAL INMOBILIARIA]'}`);
+    writeLine(`RUT: ${INM.rut_empresa || '[RUT INMOBILIARIA]'}`);
+    writeLine(`Domicilio: ${domic || '[DOMICILIO INMOBILIARIA]'}`);
+    writeLine(`Representante Legal: ${INM.rep_legal_nombre || '[NOMBRE REPRESENTANTE LEGAL]'}`);
+    writeLine(`RUT Representante: ${INM.rep_legal_rut || '[RUT REPRESENTANTE LEGAL]'}`);
+    writeLine(`Correo electrónico: ${INM.contacto_privacidad_email || INM.email_contacto || '[CORREO CONTACTO]'}`);
+    writeLine('En adelante "la Inmobiliaria" o "el Cliente"', { size: 9, color: [107,101,96] });
+    space(2);
+
+    writeLine('II. ANTECEDENTES Y OBJETO', { bold: true, size: 11 });
+    writeLine('2.1. Vera.ia es una plataforma de gestión de postventa inmobiliaria con inteligencia artificial, desarrollada por Sostenible-Mente SpA, que automatiza la atención al cliente, el registro de reclamos, la coordinación de visitas técnicas y el seguimiento de garantías, operando principalmente a través de WhatsApp Business API.');
+    writeLine('2.2. La plataforma se encuentra actualmente en fase Beta de desarrollo activo. Ambas partes reconocen y aceptan esta condición como parte esencial del presente Contrato.');
+    writeLine('2.3. El objeto del presente Contrato es regular la participación de la Inmobiliaria en el Programa Piloto Early Adopter de Vera.ia para los proyectos inmobiliarios que la Inmobiliaria opera (en adelante "el/los Proyecto/s").');
+    space(1);
+
+    writeLine('III. PERÍODO DEL PROGRAMA Y CONDICIONES ECONÓMICAS', { bold: true, size: 11 });
+    writeLine('3.1. El programa se estructura en dos etapas gratuitas para la Inmobiliaria:');
+    writeLine('  • Piloto Beta: 6 meses desde activación. Acceso gratuito sin condiciones.');
+    writeLine('  • Extensión: 3 años adicionales. Sujeto a validación exitosa del piloto (Cláusula III.3).');
+    writeLine('3.2. La Etapa de Piloto Beta se iniciará en la fecha de activación acordada por ambas partes, que quedará registrada en el Anexo de Activación que forma parte de este Contrato.');
+    writeLine('3.3. Criterios de validación exitosa del piloto: al término de los 6 meses, las partes evaluarán de común acuerdo el cumplimiento de los siguientes criterios mínimos para acceder a la Extensión de 3 años:');
+    writeLine('  a) Uso activo de la plataforma durante al menos 4 de los 6 meses del piloto.');
+    writeLine('  b) Participación en al menos 4 sesiones de feedback durante el período.');
+    writeLine('  c) Entrega de retroalimentación estructurada al término del piloto.');
+    writeLine('  d) Entrega del testimonio en video descrito en la Cláusula VIII.');
+    writeLine('3.4. Si las partes no alcanzan acuerdo sobre el cumplimiento de los criterios, o si la Inmobiliaria no desea continuar, el programa concluye sin obligaciones para ninguna de las partes.');
+    writeLine('3.5. Durante ambas etapas, el acceso al servicio es completamente gratuito. No se cobrarán tarifas de implementación, licencia mensual ni comisiones de ningún tipo.');
+    writeLine('3.6. Vera.ia se reserva el derecho de presentar a la Inmobiliaria como cliente early adopter en materiales de presentación comercial e inversión, con la autorización expresa regulada en la Cláusula VIII.');
+    space(1);
+
+    writeLine('IV. ALCANCE DEL SERVICIO', { bold: true, size: 11 });
+    writeLine('4.1. Durante el programa, Vera.ia entregará acceso al stack completo del PMV (Producto Mínimo Viable):');
+    writeLine('  • Avatar IA "Vera": asistente conversacional de postventa que gestiona reclamos, evalúa aplicabilidad de garantía legal (Ley 20.016), coordina visitas técnicas y acompaña al propietario vía WhatsApp.');
+    writeLine('  • Dashboard de gestión: panel web para visualizar conversaciones activas, reclamos registrados, agenda de visitas y métricas de atención.');
+    writeLine('  • Mantención proactiva: módulo de alertas automáticas al propietario para recordatorios de mantenciones preventivas.');
+    writeLine('  • Marketplace de proveedores: acceso al directorio de proveedores certificados integrado en la plataforma.');
+    writeLine('4.2. La implementación incluye configuración básica del avatar con datos del Proyecto y acompañamiento de onboarding, sin costo adicional.');
+    writeLine('4.3. Dado que el servicio se encuentra en versión Beta, las funcionalidades pueden cambiar, mejorarse o ajustarse durante el programa. Vera.ia notificará a la Inmobiliaria con anticipación razonable sobre cambios significativos.');
+    space(1);
+
+    writeLine('V. OBLIGACIONES DE LAS PARTES', { bold: true, size: 11 });
+    writeLine('5.1 Obligaciones de Vera.ia:', { bold: true });
+    writeLine('  • Poner a disposición el stack descrito en la Cláusula IV durante todo el programa.');
+    writeLine('  • Mantener y corregir errores con la mayor diligencia posible dentro de los plazos de la Cláusula VI.');
+    writeLine('  • Informar con al menos 24 horas de anticipación sobre interrupciones programadas.');
+    writeLine('  • Mantener la confidencialidad de la información recibida, conforme a la Cláusula VII.');
+    writeLine('  • Entregar un informe de resultados al finalizar la Etapa de Piloto Beta.');
+    writeLine('  • Gestionar la producción del testimonio en video descrito en la Cláusula VIII.');
+    writeLine('5.2 Obligaciones de la Inmobiliaria:', { bold: true });
+    writeLine('  • Designar un interlocutor interno responsable de la implementación.');
+    writeLine('  • Colaborar activamente en la validación del producto entregando retroalimentación periódica.');
+    writeLine('  • Participar en al menos una sesión de feedback mensual con el equipo de Vera.ia.');
+    writeLine('  • Completar las encuestas de satisfacción durante el piloto.');
+    writeLine('  • Notificar fallas o comportamientos anómalos dentro de las 24 horas siguientes.');
+    writeLine('  • Facilitar la participación de un ejecutivo para la grabación del testimonio en video (Cláusula VIII).');
+    writeLine('  • Autorizar el uso de su nombre y logotipo como cliente early adopter (Cláusula VIII).');
+    space(1);
+
+    writeLine('VI. RESPONSABILIDAD DE LAS PARTES Y NIVEL DE SERVICIO', { bold: true, size: 11 });
+    writeLine('6.1. Las partes reconocen expresamente que Vera.ia se encuentra en fase Beta. En consecuencia, el servicio puede presentar interrupciones, errores o comportamientos no esperados propios de esta etapa, sin que ello constituya incumplimiento contractual.');
+    writeLine('6.2. Tiempos de respuesta ante incidencias:');
+    writeLine('  • Criticidad Alta: Sistema completamente inoperativo → respuesta en máx. 4 horas hábiles.');
+    writeLine('  • Criticidad Media: Funcionalidad degradada → respuesta en máx. 24 horas hábiles.');
+    writeLine('  • Criticidad Baja: Errores menores o cosméticos → respuesta en máx. 5 días hábiles.');
+    writeLine('6.3. Vera.ia no será responsable por daños directos, indirectos, lucro cesante ni perjuicios derivados de interrupciones del servicio durante el programa, dado su carácter Beta y gratuito.');
+    writeLine('6.4. La Inmobiliaria mantiene la responsabilidad exclusiva sobre las decisiones que adopte respecto de sus clientes y propietarios. Vera.ia actúa como herramienta de soporte y no reemplaza la responsabilidad profesional del equipo de postventa.');
+    writeLine('6.5. Ninguna de las partes será responsable por incumplimientos causados por fuerza mayor o caso fortuito debidamente acreditados.');
+    space(1);
+
+    writeLine('VII. CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS', { bold: true, size: 11 });
+    writeLine('7.1. Ambas partes se obligan a mantener estricta confidencialidad respecto de toda información recibida con ocasión de este Contrato.');
+    writeLine('7.2. La obligación no aplica respecto de información: (i) de dominio público sin responsabilidad de las partes; (ii) conocida por la parte receptora con anterioridad; (iii) requerida por autoridad competente.');
+    writeLine('7.3. Vera.ia tratará los datos personales de los propietarios conforme a la Ley 19.628 y sus modificaciones. Los datos serán utilizados exclusivamente para la prestación del servicio.');
+    writeLine('7.4. La Inmobiliaria garantiza haber obtenido las autorizaciones necesarias de sus clientes para el tratamiento de sus datos personales en el contexto de este servicio.');
+    writeLine('7.5. La obligación de confidencialidad subsistirá por dos (2) años desde la terminación del Contrato.');
+    space(1);
+
+    writeLine('VIII. PROPIEDAD INTELECTUAL, USO DE IMAGEN Y TESTIMONIO', { bold: true, size: 11 });
+    writeLine('8.1. Vera.ia es titular exclusivo de todos los derechos de propiedad intelectual sobre la plataforma. Este Contrato no transfiere ningún derecho de propiedad intelectual a la Inmobiliaria.');
+    writeLine('8.2. La Inmobiliaria autoriza expresamente a Vera.ia y a Sostenible-Mente SpA a utilizar su nombre comercial y logotipo para: presentaciones ante inversionistas, postulaciones a programas de fomento, material de marketing y pitch deck de Vera.ia, comunicaciones en redes sociales y sitio web.');
+    writeLine('8.3. Testimonio en video: la Inmobiliaria se compromete a facilitar la participación de un ejecutivo o directivo para grabación de testimonio entre 1 y 3 minutos, formato video editado por Vera.ia, dentro de los 30 días corridos siguientes al término del Piloto Beta. La Inmobiliaria revisará y aprobará antes de su publicación.');
+    writeLine('8.4. La Inmobiliaria podrá revocar la autorización de uso de imagen con aviso escrito de 15 días corridos. La revocación no aplica retroactivamente.');
+    writeLine('8.5. Vera.ia no podrá hacer declaraciones en nombre de la Inmobiliaria ni atribuirle opiniones distintas a las del testimonio aprobado.');
+    space(1);
+
+    writeLine('IX. VIGENCIA Y TÉRMINO DEL CONTRATO', { bold: true, size: 11 });
+    writeLine('9.1. Entra en vigor en la fecha de suscripción. Duración total máxima del programa: 3 años y 6 meses, condicionada al cumplimiento de los criterios de validación de la Cláusula III.3.');
+    writeLine('9.2. Cualquiera de las partes podrá poner término anticipado con aviso escrito de 15 días corridos, sin expresión de causa y sin derecho a indemnización.');
+    writeLine('9.3. El término no afecta las obligaciones de confidencialidad (VII) ni los derechos de uso de imagen ya autorizados (VIII), salvo revocación expresa.');
+    space(1);
+
+    writeLine('X. LEGISLACIÓN APLICABLE Y RESOLUCIÓN DE CONFLICTOS', { bold: true, size: 11 });
+    writeLine('10.1. Se rige por la legislación de la República de Chile.');
+    writeLine('10.2. Ante cualquier controversia, las partes se comprometen a agotar primero una instancia de negociación directa de buena fe con plazo máximo de 15 días hábiles.');
+    writeLine('10.3. Si no se alcanza acuerdo, las partes se someten a los Tribunales Ordinarios de Justicia de La Serena, renunciando a cualquier otro fuero.');
+    space(1);
+
+    writeLine('XI. DISPOSICIONES GENERALES', { bold: true, size: 11 });
+    writeLine('11.1. Cualquier modificación deberá constar por escrito y ser suscrita por ambas partes.');
+    writeLine('11.2. Las comunicaciones formales se realizarán por correo electrónico a las direcciones indicadas en la Cláusula I.');
+    writeLine('11.3. La nulidad de cualquier cláusula no afectará la vigencia del resto del Contrato.');
+    writeLine('11.4. Este instrumento da cuenta del acuerdo completo entre las partes y deja sin efecto cualquier entendimiento previo sobre la misma materia.');
+  }
+
+  // Bloque de firma — solo si hay datos (firma electrónica). Si datos===null,
+  // generamos un PDF "para imprimir y firmar a mano" con espacio en blanco.
+  if (y > maxY - 60) { pdf.addPage(); y = 18; }
+  space(8);
+  pdf.setDrawColor(255,100,40);
+  pdf.setLineWidth(0.5);
+  pdf.line(marginX, y, pageWidth - marginX, y);
+  space(4);
+
+  if (modo === 'aceptacion_checkbox' && datos) {
+    writeLine('ACEPTACIÓN ELECTRÓNICA CON CASILLA DE VERIFICACIÓN', { bold: true, size: 11, color: [255,100,40] });
+    space(1);
+    writeLine('El cliente marcó la casilla "He leído y acepto los términos del documento" e ingresó su identidad. La aceptación queda registrada bajo la Ley 19.799 sobre Documentos Electrónicos.', { size: 9, color: [107,101,96] });
+    space(2);
+    writeLine(`Aceptado por: ${datos.nombre}`);
+    writeLine(`RUT: ${datos.rut}`);
+    if (datos.cargo) writeLine(`Cargo: ${datos.cargo}`);
+    writeLine(`Email: ${datos.email}`);
+    writeLine(`Fecha y hora: ${new Date().toLocaleString('es-CL')}`);
+    writeLine(`Token de envío: ${token}`);
+    writeLine(`User-Agent: ${navigator.userAgent}`, { size: 8, color: [107,101,96] });
+  } else if (datos) {
+    writeLine('FIRMA ELECTRÓNICA SIMPLE (Ley 19.799)', { bold: true, size: 11, color: [255,100,40] });
+    space(1);
+    writeLine(`Firmado por: ${datos.nombre}`);
+    writeLine(`RUT: ${datos.rut}`);
+    if (datos.cargo) writeLine(`Cargo: ${datos.cargo}`);
+    writeLine(`Email: ${datos.email}`);
+    writeLine(`Fecha y hora: ${new Date().toLocaleString('es-CL')}`);
+    writeLine(`Token de envío: ${token}`);
+    writeLine(`User-Agent: ${navigator.userAgent}`, { size: 8, color: [107,101,96] });
+    space(2);
+    writeLine('Texto de aceptación: "He leído y acepto los términos del documento. Firma electrónica simple (Ley 19.799)."', { size: 9, color: [107,101,96] });
+  } else {
+    // PDF para imprimir y firmar a mano. Para el contrato mostramos las
+    // dos columnas de firma (Vera + Inmobiliaria) con los datos del
+    // cliente ya pre-rellenados. Para otros documentos, una sola firma.
+    const esContrato = doc === 'contrato_piloto' || doc === 'contrato_servicio';
+    writeLine('FIRMAS', { bold: true, size: 12, color: [255,100,40] });
+    space(2);
+    if (esContrato) {
+      writeLine('En conformidad, las partes suscriben el presente Contrato en dos ejemplares de un mismo tenor y fecha.', { size: 9, color: [107,101,96] });
+      space(8);
+      // Dos líneas de firma lado a lado
+      pdf.setDrawColor(0,0,0);
+      pdf.setLineWidth(0.3);
+      pdf.line(marginX, y, marginX + 75, y);
+      pdf.line(marginX + 95, y, marginX + 170, y);
+      space(4);
+      // Columna izquierda: Vera
+      pdf.setFontSize(9); pdf.setFont('helvetica','bold'); pdf.setTextColor(26,24,20);
+      pdf.text('Claudio Covacevich P.', marginX, y);
+      pdf.setFont('helvetica','normal');
+      pdf.text('CEO & Representante Legal', marginX, y + 5);
+      pdf.text('Sostenible-Mente SpA / Vera.ia', marginX, y + 10);
+      // Columna derecha: Cliente — datos pre-rellenados
+      pdf.setFont('helvetica','bold');
+      pdf.text(INM.rep_legal_nombre || '[Representante Inmobiliaria]', marginX + 95, y);
+      pdf.setFont('helvetica','normal');
+      pdf.text('Representante Legal', marginX + 95, y + 5);
+      pdf.text(INM.nombre_empresa || '[Razón social Inmobiliaria]', marginX + 95, y + 10);
+      y += 14;
+      space(8);
+      writeLine('Una vez firmado por ambas partes, escanea o fotografía el contrato y súbelo desde /datos-cliente para registrar la firma del cliente en la plataforma.', { size: 9, color: [107,101,96] });
+    } else {
+      // No contrato — una sola firma con espacios en blanco
+      space(2);
+      pdf.setDrawColor(0,0,0);
+      pdf.setLineWidth(0.3);
+      pdf.line(marginX, y, marginX + 80, y);
+      writeLine('  Firma del cliente', { size: 9, color: [107,101,96] });
+      space(8);
+      writeLine('Nombre: ____________________________________________');
+      space(2);
+      writeLine('RUT: __________________________________');
+      space(2);
+      writeLine('Cargo: ________________________________');
+      space(2);
+      writeLine('Fecha: _________________________________');
+      space(4);
+      writeLine('Una vez firmado, escanea o fotografía este documento y súbelo en /firmar?doc=' + doc, { size: 9, color: [107,101,96] });
+    }
+  }
+
+  return pdf;
+}
+
+function mostrarError(title, msg) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('error-screen').style.display = 'block';
+  document.getElementById('error-title').textContent = title;
+  document.getElementById('error-msg').innerHTML = msg + ' <br><br><a href="mailto:contacto@ia-vera.com" style="color:var(--orange);font-weight:700;">contacto@ia-vera.com</a>';
+}
+</script>
+
+<script src="/vera-asistente.js" defer></script>
+</body>
+</html>

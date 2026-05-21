@@ -1,0 +1,185 @@
+/* ── Vera.ia · EvaluacionCierre ───────────────────────────────────────────── */
+
+.ec-wrap {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ec-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+}
+
+.ec-intro {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Bloque de evaluación ─────────────────────────────────────────────────── */
+.ec-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+.ec-bloque-titulo {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ec-bloque-nombre {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ── Estrellas interactivas ───────────────────────────────────────────────── */
+.ec-estrellas {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ec-estrella {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 1px;
+  line-height: 1;
+  color: var(--border-200);
+  transition: color .1s, transform .1s;
+}
+.ec-estrella:hover:not(:disabled),
+.ec-estrella.activa { color: #f59e0b; }
+.ec-estrella:active:not(:disabled) { transform: scale(.9); }
+.ec-estrella:disabled { cursor: default; }
+
+.ec-nota-txt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-400);
+  margin-left: 4px;
+}
+
+.ec-label-nota {
+  font-size: 11px;
+  color: var(--ink-400);
+  font-weight: 500;
+  margin-top: -2px;
+}
+
+/* ── Textarea ─────────────────────────────────────────────────────────────── */
+.ec-textarea {
+  padding: 8px 10px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+.ec-textarea:focus { border-color: var(--vera-orange); }
+
+/* ── Botón guardar ────────────────────────────────────────────────────────── */
+.ec-btn-guardar {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  align-self: flex-start;
+  transition: opacity .15s;
+}
+.ec-btn-guardar:disabled { opacity: .45; cursor: default; }
+
+.ec-error {
+  font-size: 12px;
+  color: var(--sev-critico);
+  margin: 0;
+}
+
+/* ── Vista resultado (ya evaluado) ───────────────────────────────────────── */
+.ec-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ec-res-bloque {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ec-res-divider {
+  height: 0.5px;
+  background: var(--border-hairline);
+}
+
+.ec-res-rol {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-400);
+}
+
+.ec-res-estrellas {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ec-estrella-static {
+  font-size: 16px;
+  color: var(--border-200);
+}
+.ec-estrella-static.activa { color: #f59e0b; }
+
+.ec-res-nota {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-left: 6px;
+}
+
+.ec-res-obs {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 2px 0 0;
+  line-height: 1.4;
+}

@@ -1,0 +1,64 @@
+/* ── Vera.ia · KpisCaso ───────────────────────────────────────────────────── */
+
+.kc-wrap {
+  padding: 10px 14px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kc-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+}
+
+.kc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kc-kpi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kc-kpi-key {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-400);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.kc-kpi-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+}
+
+.kc-kpi-val--num {
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-kpi-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  border: 0.5px solid;
+}
+.kc-badge--ok      { background: rgba(16,185,129,.1);  color: #10b981; border-color: rgba(16,185,129,.3); }
+.kc-badge--vencido { background: rgba(239,68,68,.1);   color: #ef4444; border-color: rgba(239,68,68,.3); }

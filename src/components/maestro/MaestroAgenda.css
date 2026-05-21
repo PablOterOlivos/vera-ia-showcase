@@ -1,0 +1,123 @@
+/* ── Vera.ia · MaestroAgenda ─────────────────────────────────────────────── */
+
+.ma-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ma-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ma-section-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+}
+
+.ma-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ma-list--past .ma-visita-card {
+  opacity: 0.7;
+}
+
+.ma-empty {
+  margin: 0;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--ink-300);
+  font-style: italic;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Visita card */
+.ma-visita-card {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+}
+
+.ma-visita-cuando {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.ma-visita-dia {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ma-visita-dia--hoy {
+  color: var(--vera-orange);
+}
+.ma-visita-hora {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ma-visita-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.ma-visita-ot {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vera-orange);
+}
+.ma-visita-vivienda,
+.ma-visita-dir,
+.ma-visita-prop {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.ma-visita-dir {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ma-visita-estado {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ma-loading,
+.ma-error {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .ma-visita-card { grid-template-columns: 70px 1fr; }
+  .ma-visita-estado { grid-column: 1 / -1; justify-self: start; }
+}

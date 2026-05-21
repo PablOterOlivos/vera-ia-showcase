@@ -1,0 +1,167 @@
+/* ── Vera.ia · SupervisorVera — chat de apoyo operacional ────────────── */
+
+.svv-root {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 160px);
+  min-height: 480px;
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Brand bar superior — cabezal fijo encima del chat */
+.svv-brand {
+  margin: 10px 10px 0;
+  flex-shrink: 0;
+}
+
+.svv-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.svv-msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  max-width: 85%;
+}
+.svv-msg--vera  { align-self: flex-start; }
+.svv-msg--super { align-self: flex-end; flex-direction: row-reverse; }
+
+.svv-avatar {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svv-bubble {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.svv-msg--vera .svv-bubble {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+  border-bottom-left-radius: 4px;
+}
+
+.svv-msg--super .svv-bubble {
+  background: var(--vera-orange);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* ── Sugerencias iniciales ─────────────────────────────────────────────── */
+.svv-sugerencias {
+  padding: 0 16px 12px;
+  border-top: 0.5px solid var(--border-hairline);
+  padding-top: 12px;
+}
+
+.svv-sug-titulo {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.svv-sug-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svv-sug-chip {
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  color: var(--text-soft);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.svv-sug-chip:hover {
+  background: rgba(255, 100, 40, 0.08);
+  color: var(--vera-orange);
+  border-color: rgba(255, 100, 40, 0.32);
+}
+
+/* ── Composer ──────────────────────────────────────────────────────────── */
+.svv-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 0.5px solid var(--border-200);
+  background: var(--bg-card);
+}
+
+.svv-input {
+  flex: 1;
+  resize: none;
+  min-height: 36px;
+  max-height: 120px;
+  padding: 9px 12px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 18px;
+  background: var(--bg-app);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.4;
+  outline: none;
+}
+.svv-input:focus { border-color: var(--vera-orange); }
+.svv-input::placeholder { color: var(--text-muted); }
+
+.svv-send {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.svv-send:hover:not(:disabled)  { opacity: 0.92; }
+.svv-send:active:not(:disabled) { transform: scale(0.95); }
+.svv-send:disabled              { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Mobile: ocupar pantalla casi completa ─────────────────────────────── */
+@media (max-width: 700px) {
+  .svv-root {
+    height: calc(100dvh - 140px);
+    border-radius: 0;
+    border: none;
+    margin: 0;
+    max-width: none;
+  }
+}

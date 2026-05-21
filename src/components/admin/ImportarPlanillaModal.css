@@ -1,0 +1,194 @@
+/* Modal Importar Planilla — Sprint 15.10 */
+
+.imp-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.imp-card {
+  background: var(--bg-panel);
+  border-radius: 12px;
+  width: 100%; max-width: 720px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.imp-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px 24px 14px;
+  border-bottom: 0.5px solid var(--border-soft);
+}
+.imp-header h2 {
+  font-size: 18px; font-weight: 800; color: var(--text-strong);
+  margin: 0 0 4px;
+}
+.imp-sub {
+  font-size: 12.5px; color: var(--text-muted); margin: 0;
+}
+.imp-close {
+  background: transparent; border: 0;
+  font-size: 26px; cursor: pointer;
+  color: var(--text-muted); line-height: 1;
+  padding: 0 6px;
+}
+.imp-close:hover { color: var(--text-strong); }
+
+.imp-body {
+  padding: 18px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.imp-loading,
+.imp-error {
+  text-align: center; padding: 30px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.imp-error {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.08);
+  border-radius: 8px;
+}
+.imp-error button {
+  display: block; margin: 12px auto 0;
+  background: transparent;
+  border: 0.5px solid currentColor;
+  color: inherit;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.imp-summary {
+  font-size: 14px;
+  color: var(--text-strong);
+  padding: 10px 14px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.imp-warn { color: #92400e; font-weight: 700; }
+
+.imp-errs {
+  background: rgba(239, 68, 68, 0.06);
+  border: 0.5px solid rgba(239, 68, 68, 0.30);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+.imp-errs h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin: 0 0 8px;
+}
+.imp-errs ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  font-size: 12.5px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.imp-errs li {
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.4);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.imp-errs-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+  font-style: italic;
+}
+
+.imp-table-wrap {
+  overflow-x: auto;
+  border: 0.5px solid var(--border-soft);
+  border-radius: 6px;
+}
+.imp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.imp-table th,
+.imp-table td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 0.5px solid var(--border-soft);
+  white-space: nowrap;
+}
+.imp-table th {
+  background: var(--bg-muted);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.imp-table tbody tr:last-child td { border-bottom: 0; }
+
+.imp-success {
+  text-align: center;
+  padding: 30px 20px;
+}
+.imp-success-icon {
+  font-size: 56px;
+  color: #16a34a;
+  margin-bottom: 10px;
+}
+.imp-success h3 {
+  font-size: 18px;
+  color: var(--text-strong);
+  margin: 0 0 8px;
+}
+.imp-success p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.imp-detalle {
+  margin-top: 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-strong);
+}
+
+.imp-footer {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 14px 24px;
+  border-top: 0.5px solid var(--border-soft);
+  background: var(--bg-muted);
+  border-radius: 0 0 12px 12px;
+}
+.imp-btn-primary,
+.imp-btn-secondary {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.imp-btn-primary {
+  background: var(--vera-orange);
+  color: #fff;
+  border: 0;
+}
+.imp-btn-primary:hover:not(:disabled) { background: #e0551f; }
+.imp-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.imp-btn-secondary {
+  background: transparent;
+  color: var(--text-strong);
+  border: 0.5px solid var(--border-soft);
+}
+.imp-btn-secondary:hover {
+  background: var(--bg-muted);
+}

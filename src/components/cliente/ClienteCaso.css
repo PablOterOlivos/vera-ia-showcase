@@ -1,0 +1,434 @@
+/* ── Vera.ia · ClienteCaso (mobile-first, vista detalle) ──────────────────── */
+
+.cc-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  max-width: 640px;
+  margin: 0 auto;
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cc-root { max-width: 760px; }
+}
+@media (min-width: 1025px) {
+  .cc-root { max-width: 860px; }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.cc-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.cc-back {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cc-back:hover { color: var(--text-strong); }
+.cc-header-logo { display: flex; align-items: center; justify-content: flex-start; }
+.cc-header-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ── Main ─────────────────────────────────────────────────────────────────── */
+.cc-main {
+  flex: 1;
+  padding: 14px 12px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Summary card ─────────────────────────────────────────────────────────── */
+.cc-summary {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cc-summary-folio {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--vera-orange);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.cc-summary-estado {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.cc-summary-row {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.cc-summary-row--soft {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.cc-reporte {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+}
+.cc-reporte-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.cc-reporte p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.cc-summary-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border-hairline);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Action box (donde van Checklist / Firma / Evaluación) ───────────────── */
+.cc-action {
+  background: var(--bg-card);
+  border: 0.5px solid var(--vera-orange);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 0 0 1px var(--vera-orange-100);
+}
+
+/* ── Bloque "ver acta" (caso cerrado) ─────────────────────────────────────── */
+.cc-acta-disponible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cc-acta-info { flex: 1; min-width: 200px; }
+.cc-acta-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+.cc-acta-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.cc-acta-btn {
+  padding: 9px 18px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, transform 0.1s;
+}
+.cc-acta-btn:hover  { background: var(--vera-orange-600); }
+.cc-acta-btn:active { transform: scale(0.98); }
+
+/* ── Timeline + bloque contextual del caso (CasoEstado) ──────────────────── */
+.ce-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ce-timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 14px 4px 8px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.ce-timeline::-webkit-scrollbar { display: none; }
+
+.ce-step {
+  flex: 1 0 auto;
+  min-width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding: 0 4px;
+}
+
+/* Conector horizontal entre dots: cinta detrás del dot que se "rellena"
+   cuando el step está done. Usamos ::before en el step (que arranca a la
+   izquierda) y omitimos el primero. */
+.ce-step:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 11px; /* mitad del dot (22px height / 2) */
+  right: 50%;
+  left: -50%;
+  height: 1.5px;
+  background: var(--border-200);
+  z-index: 0;
+}
+.ce-step--done:not(:first-child)::before,
+.ce-step--active:not(:first-child)::before {
+  background: var(--vera-orange);
+}
+
+.ce-step-dot {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-200);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.ce-step--done .ce-step-dot {
+  background: var(--vera-orange);
+  border-color: var(--vera-orange);
+  color: #fff;
+}
+.ce-step--active .ce-step-dot {
+  background: var(--bg-card);
+  border-color: var(--vera-orange);
+  color: var(--vera-orange);
+  box-shadow: 0 0 0 3px var(--vera-orange-100);
+}
+
+.ce-step-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ce-step--active .ce-step-label {
+  color: var(--vera-orange);
+  font-weight: 700;
+}
+.ce-step--done .ce-step-label {
+  color: var(--text-soft);
+}
+
+/* Bloque contextual del estado actual */
+.ce-bloque {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-left: 3px solid var(--vera-orange);
+  border-radius: 10px;
+  padding: 14px 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ce-bloque-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ce-bloque-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ce-bloque-titulo {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.ce-bloque-mensaje {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.ce-bloque-items {
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.ce-bloque-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+}
+.ce-bloque-item dt {
+  color: var(--text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.ce-bloque-item dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Estado: cargando / error / pendiente ─────────────────────────────────── */
+.cc-loading {
+  padding: 60px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cc-error {
+  padding: 14px;
+  background: var(--sev-critico-bg, rgba(185, 69, 69, 0.08));
+  color: var(--sev-critico, #b94545);
+  border: 0.5px solid var(--sev-critico-border, rgba(185, 69, 69, 0.3));
+  border-radius: 9px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.cc-error button {
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 0.5px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cc-info-pendiente {
+  background: var(--bg-card);
+  border: 0.5px dashed var(--border-200);
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cc-info-icon { font-size: 32px; }
+.cc-info-pendiente p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* ── Documentos técnicos relevantes al caso (Sprint 15.13) ─────────────── */
+.cc-docs-tec {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+}
+.cc-section-titulo {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin: 0 0 4px;
+}
+.cc-section-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.cc-docs-tec-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.cc-docs-tec-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-muted, #fafaf7);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cc-docs-tec-item:hover {
+  border-color: var(--vera-orange);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.cc-docs-tec-item:disabled { opacity: 0.6; cursor: progress; }
+.cc-docs-tec-icono { font-size: 20px; flex-shrink: 0; }
+.cc-docs-tec-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cc-docs-tec-titulo {
+  font-size: 13px; font-weight: 700; color: var(--text-strong);
+}
+.cc-docs-tec-sub {
+  font-size: 11px; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cc-docs-tec-cta {
+  font-size: 11.5px; font-weight: 700; color: var(--vera-orange);
+  flex-shrink: 0;
+}

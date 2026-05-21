@@ -1,0 +1,43 @@
+/* ThemeSwitch — Sprint 15.3 */
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-soft);
+  border-radius: 100px;
+  padding: 2px;
+  gap: 0;
+}
+
+.theme-switch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 100px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  transition: all 0.15s;
+  padding: 0;
+}
+.theme-switch-btn:hover {
+  color: var(--text-strong);
+}
+.theme-switch-btn--active {
+  background: var(--bg-card);
+  color: var(--vera-orange);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+}
+.theme-switch-btn--active:hover {
+  color: var(--vera-orange);
+}
+
+.theme-switch-btn:focus-visible {
+  outline: 2px solid var(--vera-orange);
+  outline-offset: 2px;
+}

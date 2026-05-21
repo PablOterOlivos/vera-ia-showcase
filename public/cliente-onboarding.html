@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Materiales de onboarding · Vera.ia</title>
+<link rel="icon" href="/vera.png" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #FF6428;
+    --orange-soft: #FFF0EA;
+    --cream: #F5EDE0;
+    --ink: #1A1814;
+    --ink-soft: #3a3530;
+    --ink-muted: #6B6560;
+    --border: rgba(26,24,20,0.10);
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fafaf7; color: var(--ink);
+    line-height: 1.65; min-height: 100vh; padding-bottom: 40px;
+  }
+  .cover {
+    background: var(--orange); color: #fff;
+    padding: 60px 56px 50px; position: relative; overflow: hidden;
+  }
+  .cover-blob {
+    position: absolute; right: -100px; top: -100px;
+    width: 360px; height: 360px;
+    background: rgba(245,237,224,0.12);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  }
+  .cover-content { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; }
+  .cover-tag {
+    display: inline-block; background: rgba(245,237,224,0.18); color: #fff;
+    font-size: 11.5px; font-weight: 700; padding: 5px 14px; border-radius: 100px;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-size: 32px; font-weight: 800; line-height: 1.18; letter-spacing: -0.6px;
+    margin-bottom: 6px;
+  }
+  .cover h1 span { color: var(--ink); }
+  .cover-sub { font-size: 15px; color: rgba(255,255,255,0.92); max-width: 700px; }
+  .cover-meta {
+    display: flex; gap: 24px; margin-top: 24px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.20); flex-wrap: wrap; font-size: 13px;
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .cover-meta-label { color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; font-weight: 700; }
+  .cover-meta-value { color: #fff; font-weight: 700; font-size: 14px; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 32px; }
+
+  .mensaje-personal {
+    background: #fff; border-left: 4px solid var(--orange);
+    padding: 18px 24px; border-radius: 10px; margin-bottom: 30px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04); font-size: 14.5px; color: var(--ink-soft);
+    white-space: pre-wrap;
+  }
+  .mensaje-personal-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--orange); font-weight: 700; margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: 22px; font-weight: 800; color: var(--ink);
+    margin: 28px 0 14px;
+  }
+
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .material-card {
+    background: #fff; border-radius: 12px; padding: 22px 24px;
+    border: 1px solid var(--border); display: flex; flex-direction: column;
+    gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .material-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .material-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--orange-soft); color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .material-card h3 { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .material-card p { font-size: 13px; color: var(--ink-muted); flex: 1; }
+  .material-card .meta { font-size: 11.5px; color: var(--ink-muted); }
+  .btn {
+    background: var(--orange); color: #fff; border: 0;
+    padding: 10px 16px; font-size: 13px; font-weight: 700;
+    border-radius: 8px; cursor: pointer; font-family: inherit;
+    text-decoration: none; display: inline-block; text-align: center;
+    margin-top: auto;
+  }
+  .btn:hover { background: #e0551f; }
+  .btn-ghost { background: transparent; color: var(--orange); border: 1px solid var(--orange); }
+
+  .empresa-info {
+    background: var(--cream); border-radius: 12px;
+    padding: 22px 26px; margin-top: 30px; font-size: 13.5px; color: var(--ink-soft);
+  }
+  .empresa-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .empresa-info dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 14px; }
+  .empresa-info dt { color: var(--ink-muted); font-weight: 600; font-size: 12.5px; }
+  .empresa-info dd { color: var(--ink); }
+
+  .estado-screen {
+    text-align: center; padding: 80px 32px; color: var(--ink-muted);
+  }
+  .estado-screen h2 { color: var(--ink); margin-bottom: 14px; }
+  .estado-screen p { max-width: 520px; margin: 0 auto; font-size: 15px; line-height: 1.7; }
+  .spinner {
+    width: 36px; height: 36px; border: 3px solid var(--border);
+    border-top-color: var(--orange); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  footer {
+    margin-top: 60px; padding: 24px 32px; text-align: center;
+    font-size: 11.5px; color: var(--ink-muted);
+  }
+  footer a { color: var(--orange); }
+
+  /* ====== Menú de 3 secciones del onboarding ====== */
+  .menu-intro {
+    font-size: 14px; color: var(--ink-muted);
+    line-height: 1.6; margin-bottom: 18px;
+  }
+  .menu-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .menu-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 22px;
+    text-decoration: none;
+    transition: all 0.18s;
+    min-height: 200px;
+  }
+  .menu-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,100,40,0.10);
+  }
+  .menu-card-paso {
+    font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-soft);
+    align-self: flex-start;
+    padding: 3px 8px; border-radius: 100px;
+    margin-bottom: 2px;
+  }
+  .menu-card-icon { font-size: 32px; margin-bottom: 4px; }
+  .menu-card-title {
+    font-size: 17px; font-weight: 800; color: var(--ink);
+  }
+  .menu-card-desc {
+    font-size: 13px; color: var(--ink-muted);
+    line-height: 1.5; flex: 1;
+  }
+  .menu-card-progress {
+    display: flex; flex-direction: column; gap: 6px;
+    align-self: stretch;
+  }
+  .menu-card-progress-bar {
+    height: 6px; background: rgba(26,24,20,0.08);
+    border-radius: 100px; overflow: hidden;
+  }
+  .menu-card-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange) 0%, #ffb47e 100%);
+    transition: width 0.4s ease-out;
+    border-radius: 100px;
+  }
+  .menu-card-progress-fill.ok {
+    background: linear-gradient(90deg, var(--green, #16a34a) 0%, #4ade80 100%);
+  }
+  .menu-card-estado {
+    font-size: 11.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(217,119,6,0.10); color: #d97706;
+    align-self: flex-start;
+  }
+  .menu-card-estado.ok {
+    background: rgba(22,163,74,0.10); color: var(--green);
+  }
+  .menu-card-estado.partial {
+    background: rgba(217,119,6,0.10); color: #d97706;
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 40px 24px 32px; }
+    .cover h1 { font-size: 24px; }
+    main { padding: 20px 18px; }
+    .empresa-info dl { grid-template-columns: 1fr; }
+    .empresa-info dt { margin-top: 8px; }
+    .menu-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading" class="estado-screen">
+  <div class="spinner"></div>
+  <h2>Cargando tus materiales…</h2>
+  <p>Estamos validando el enlace.</p>
+</div>
+
+<div id="error-screen" class="estado-screen" style="display:none;">
+  <div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+  <h2 id="error-title">No pudimos cargar el enlace</h2>
+  <p id="error-msg">El enlace puede haber expirado. Pídele al equipo de Vera que te envíe un nuevo enlace a <a href="mailto:contacto@ia-vera.com" style="color:var(--orange);font-weight:700;">contacto@ia-vera.com</a>.</p>
+</div>
+
+<div id="contenido" style="display:none;">
+  <header class="cover">
+    <div class="cover-blob"></div>
+    <div class="cover-content">
+      <span class="cover-tag">Onboarding</span>
+      <h1>Bienvenidos a <span>Vera.ia</span></h1>
+      <p class="cover-sub" id="empresa-saludo">Inicia el onboarding de tu cuenta desde aquí.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Empresa</span>
+          <span class="cover-meta-value" id="meta-empresa">—</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Tipo de cuenta</span>
+          <span class="cover-meta-value" id="meta-tipo">—</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Enviado</span>
+          <span class="cover-meta-value" id="meta-fecha">—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="mensaje-box" class="mensaje-personal" style="display:none;">
+      <div class="mensaje-personal-title">📝 Mensaje del equipo Vera</div>
+      <div id="mensaje-texto"></div>
+    </div>
+
+    <!-- Menú de 3 secciones del onboarding -->
+    <p class="menu-intro">
+      <strong>Sigue estos 3 pasos en orden para activar tu cuenta:</strong> primero
+      completa los datos de tu empresa, luego firma los acuerdos legales y al final
+      sube las planillas y documentos del proyecto. Puedes volver a esta página
+      cuando quieras desde cada sección.
+    </p>
+    <div class="menu-cards">
+      <a class="menu-card" id="menu-card-datos" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="menu-card-paso">Paso 1</span>
+        <span class="menu-card-icon">📝</span>
+        <span class="menu-card-title">Datos empresa</span>
+        <span class="menu-card-desc">Razón social, RUT, representante legal y contacto de privacidad.</span>
+        <div class="menu-card-progress">
+          <div class="menu-card-progress-bar"><div class="menu-card-progress-fill" id="menu-fill-datos" style="width:0%"></div></div>
+          <span class="menu-card-estado" id="menu-estado-datos">Pendiente</span>
+        </div>
+      </a>
+      <a class="menu-card" id="menu-card-firmar" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="menu-card-paso">Paso 2</span>
+        <span class="menu-card-icon">✍️</span>
+        <span class="menu-card-title">Firmar documentos</span>
+        <span class="menu-card-desc">DPA, contrato del piloto y dos políticas para aceptar.</span>
+        <div class="menu-card-progress">
+          <div class="menu-card-progress-bar"><div class="menu-card-progress-fill" id="menu-fill-firmar" style="width:0%"></div></div>
+          <span class="menu-card-estado" id="menu-estado-firmar">Pendiente</span>
+        </div>
+      </a>
+      <a class="menu-card" id="menu-card-subir" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="menu-card-paso">Paso 3</span>
+        <span class="menu-card-icon">📂</span>
+        <span class="menu-card-title">Subir documentos</span>
+        <span class="menu-card-desc">Planillas operativas y documentos técnicos del proyecto.</span>
+        <div class="menu-card-progress">
+          <div class="menu-card-progress-bar"><div class="menu-card-progress-fill" id="menu-fill-subir" style="width:0%"></div></div>
+          <span class="menu-card-estado" id="menu-estado-subir">Pendiente</span>
+        </div>
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  Vera.ia · ia-vera.com · <a href="mailto:contacto@ia-vera.com">contacto@ia-vera.com</a>
+</footer>
+
+<script type="module">
+const SUPABASE_URL  = 'https://jhexfffdhktpgtaheehp.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoZXhmZmZkaGt0cGd0YWhlZWhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5NTA3MjIsImV4cCI6MjA5MTUyNjcyMn0.pzsmVl8VIji_hv6SU5LPR3WF2C00UwBY9m7RSkUs8b4';
+
+// ── 1. Leer token de la URL ──────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const token = params.get('t') || params.get('token');
+
+if (!token) {
+  mostrarError('Enlace inválido', 'El enlace no incluye un token. Pídele al equipo de Vera que te envíe un nuevo enlace.');
+} else {
+  cargar();
+}
+
+// ── 2. Cargar datos del envío ────────────────────────────────────────────
+async function cargar() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/obtener_materiales_envio`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.ok) {
+      mostrarError(
+        data.razon === 'expirado' ? 'Enlace expirado' : 'Enlace inválido',
+        data.mensaje || 'Pídele al equipo de Vera que te envíe un nuevo enlace.'
+      );
+      return;
+    }
+    renderizar(data);
+  } catch (e) {
+    console.error(e);
+    mostrarError('Error de conexión', 'No pudimos verificar el enlace. Por favor intenta de nuevo o escríbenos a contacto@ia-vera.com.');
+  }
+}
+
+// ── 3. Render ──────────────────────────────────────────────────────────
+function renderizar(data) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('contenido').style.display = 'block';
+
+  const inm = data.inmobiliaria || {};
+  document.getElementById('meta-empresa').textContent = inm.nombre_empresa || '—';
+  document.getElementById('meta-tipo').textContent = (inm.contrato_tipo || 'piloto').replace('_', ' ').toUpperCase();
+  document.getElementById('meta-fecha').textContent = formatFecha(data.enviado_at);
+  document.getElementById('empresa-saludo').textContent =
+    inm.nombre_empresa
+      ? `Onboarding de ${inm.nombre_empresa} en Vera.ia.`
+      : 'Inicia el onboarding de tu cuenta desde aquí.';
+
+  // Mensaje personal (si hay)
+  if (data.mensaje_personal) {
+    document.getElementById('mensaje-box').style.display = 'block';
+    document.getElementById('mensaje-texto').textContent = data.mensaje_personal;
+  }
+
+  // Menú de 3 secciones — hrefs apuntan a /datos-cliente?t=TOKEN&vista=X
+  const t = encodeURIComponent(token);
+  document.getElementById('menu-card-datos').href  = `/datos-cliente?t=${t}&vista=datos`;
+  document.getElementById('menu-card-subir').href  = `/datos-cliente?t=${t}&vista=subir`;
+  document.getElementById('menu-card-firmar').href = `/datos-cliente?t=${t}&vista=firmar`;
+
+  // Avance de "Datos empresa": 4 milestones binarios (razón social,
+  // representante legal, dirección legal, email contacto privacidad).
+  // Si datos_completados_at existe lo consideramos 100% (el cliente
+  // pasó por el formulario completo).
+  actualizarAvanceDatos(inm);
+
+  // Estado de "Subir documentos" y "Firmar documentos" — consultar en paralelo
+  cargarEstadoMenu();
+
+  // Nota: los antiguos bloques "Datos registrados de la empresa" y
+  // "Documentos disponibles" se eliminaron del home en Sprint 15.16.
+  // Toda la información vive ahora dentro de las 3 secciones del menú:
+  //   - Datos de la empresa  → /datos-cliente?vista=datos (el form
+  //     pre-rellena los campos guardados)
+  //   - Subir documentos     → /datos-cliente?vista=subir (manuales,
+  //     instrucciones, plantillas y técnicos)
+  //   - Firmar documentos    → /datos-cliente?vista=firmar (DPA,
+  //     contrato y las 2 políticas)
+  // El home queda como menú navegable, no como dashboard de contenido.
+}
+
+// ── Helpers de avance ────────────────────────────────────────────────────
+function aplicarAvance(prefijo, completados, total, etiqueta) {
+  const pct = total > 0 ? Math.round((completados / total) * 100) : 0;
+  const elFill   = document.getElementById('menu-fill-' + prefijo);
+  const elEstado = document.getElementById('menu-estado-' + prefijo);
+  if (elFill) {
+    elFill.style.width = pct + '%';
+    elFill.classList.toggle('ok', pct === 100);
+  }
+  if (elEstado) {
+    if (total === 0) {
+      elEstado.textContent = 'Sin datos disponibles';
+      elEstado.classList.remove('ok');
+    } else if (completados === 0) {
+      elEstado.textContent = 'Pendiente · ' + total + ' por completar';
+      elEstado.classList.remove('ok');
+    } else if (completados === total) {
+      elEstado.textContent = '✓ ' + (etiqueta.completo || ('Completados (' + total + '/' + total + ')'));
+      elEstado.classList.add('ok');
+    } else {
+      elEstado.textContent = completados + ' de ' + total + ' ' + (etiqueta.parcial || 'completados');
+      elEstado.classList.remove('ok');
+    }
+  }
+}
+
+function actualizarAvanceDatos(inm) {
+  // 4 milestones: razón social, representante legal, dirección, contacto privacidad.
+  // Si datos_completados_at existe forzamos 100% (el cliente pasó por el form).
+  if (inm && inm.datos_completados_at) {
+    aplicarAvance('datos', 4, 4, { completo: 'Datos guardados' });
+    return;
+  }
+  let n = 0;
+  if (inm && inm.nombre_empresa && inm.rut_empresa) n++;
+  if (inm && inm.rep_legal_nombre && inm.rep_legal_rut) n++;
+  if (inm && (inm.direccion || inm.comuna || inm.region)) n++;
+  if (inm && (inm.contacto_privacidad_email || inm.email_contacto)) n++;
+  aplicarAvance('datos', n, 4, {
+    completo: 'Datos guardados',
+    parcial:  'datos completados',
+  });
+}
+
+async function cargarEstadoMenu() {
+  try {
+    const [docsRes, firmasRes] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/listar_documentos_cliente`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_token: token }),
+      }),
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/listar_firmas_cliente`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_token: token }),
+      }),
+    ]);
+    const docs   = docsRes.ok   ? await docsRes.json()   : [];
+    const firmas = firmasRes.ok ? await firmasRes.json() : [];
+
+    // ── Subir documentos: 2 plantillas obligatorias ──────────────────
+    // Hitos: planilla_propietarios (viviendas+propietarios) y
+    // planilla_personal_roles (equipo de postventa). Los documentos
+    // técnicos del proyecto son opcionales y NO cuentan para el avance,
+    // pero se mencionan abajo si el cliente subió alguno.
+    const tienePlanilla = (tipos) => Array.isArray(docs) && docs.some(d => tipos.includes(d.tipo));
+    const oblig = [
+      tienePlanilla(['planilla_propietarios','planilla_viviendas']), // legados aceptados
+      tienePlanilla(['planilla_personal_roles','planilla_ejecutivos']),
+    ];
+    const obligDone = oblig.filter(Boolean).length;
+    const tecnicos = Array.isArray(docs)
+      ? docs.filter(d => d.tipo && d.tipo.startsWith('tecnico_')).length
+      : 0;
+
+    aplicarAvance('subir', obligDone, 2, {
+      completo: 'Plantillas listas' + (tecnicos > 0 ? ' (+' + tecnicos + ' técnicos)' : ''),
+      parcial:  'plantillas (+' + tecnicos + ' técnicos)',
+    });
+    // Mensaje custom cuando tienes 1 de 2 + algún técnico
+    if (obligDone < 2 && tecnicos > 0) {
+      const el = document.getElementById('menu-estado-subir');
+      if (el) el.textContent = `${obligDone} de 2 plantillas · +${tecnicos} técnicos`;
+    }
+
+    // ── Firmar documentos: 4 hitos (DPA + contrato + 2 políticas) ─────
+    const tieneFirma = (tipos) => Array.isArray(firmas) && firmas.some(f => tipos.includes(f.tipo_documento));
+    const firmaHitos = [
+      tieneFirma(['dpa']),
+      tieneFirma(['contrato_piloto','contrato_servicio']),
+      tieneFirma(['politica_brechas']),
+      tieneFirma(['politica_privacidad']),
+    ];
+    const firmaDone = firmaHitos.filter(Boolean).length;
+    aplicarAvance('firmar', firmaDone, 4, {
+      completo: 'Todos firmados',
+      parcial:  'firmados',
+    });
+  } catch (_) { /* silencioso — el menú simplemente queda en "Pendiente" */ }
+}
+
+function mostrarError(title, msg) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('error-screen').style.display = 'block';
+  document.getElementById('error-title').textContent = title;
+  document.getElementById('error-msg').innerHTML = msg + ' <br><br><a href="mailto:contacto@ia-vera.com" style="color:var(--orange);font-weight:700;">contacto@ia-vera.com</a>';
+}
+
+function formatFecha(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+</script>
+
+<script src="/vera-asistente.js" defer></script>
+</body>
+</html>

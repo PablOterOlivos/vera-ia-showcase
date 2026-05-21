@@ -1,0 +1,96 @@
+/* ── Vera.ia · MaestroInicio ─────────────────────────────────────────────── */
+
+.mi-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mini-dashboard — paridad sv-dash del supervisor */
+.mi-dash {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mi-dash-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 16px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: border-color .15s, transform .1s;
+}
+.mi-dash-card:hover { border-color: var(--vera-orange); }
+.mi-dash-card:active { transform: scale(0.98); }
+.mi-dash-card--on {
+  border-color: var(--vera-orange);
+  background: color-mix(in srgb, var(--vera-orange) 5%, var(--bg-card));
+}
+.mi-dash-card--off {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.mi-dash-card--off:hover { border-color: var(--border-200); }
+
+.mi-dash-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.mi-dash-lbl {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Lista */
+.mi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Empty / loading / error */
+.mi-loading,
+.mi-error {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+.mi-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  gap: 8px;
+}
+.mi-empty-icon  { font-size: 40px; line-height: 1; margin-bottom: 4px; }
+.mi-empty-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.mi-empty-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+@media (max-width: 700px) {
+  .mi-dash { gap: 8px; }
+  .mi-dash-card { padding: 14px 10px; }
+  .mi-dash-num { font-size: 22px; }
+  .mi-dash-lbl { font-size: 10px; }
+}

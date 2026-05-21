@@ -1,0 +1,88 @@
+/* ── Vera.ia · ClienteTabBar (bottom tab bar iPhone-native) ───────────────── */
+
+.ctb-root {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(58px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg-card);
+  border-top: 0.5px solid var(--border-200);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  z-index: 100;
+  /* Backdrop blur para que se sienta como app nativa cuando hay scroll */
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@media (min-width: 641px) {
+  /* En tablet y desktop, centrar el tab bar dentro del contenedor del cliente
+     para que no se estire a todo lo ancho. */
+  .ctb-root {
+    max-width: 640px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 0.5px solid var(--border-200);
+    border-right: 0.5px solid var(--border-200);
+  }
+}
+@media (min-width: 1025px) {
+  .ctb-root { max-width: 860px; }
+}
+
+.ctb-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 6px 4px 4px;
+  font-family: inherit;
+  color: var(--text-muted);
+  position: relative;
+  transition: color 0.12s;
+  /* Eliminar tap highlight gris en iOS */
+  -webkit-tap-highlight-color: transparent;
+}
+.ctb-item:hover  { color: var(--text-soft); }
+.ctb-item:active { transform: scale(0.96); }
+
+.ctb-item--active {
+  color: var(--vera-orange);
+}
+/* Indicador de tab activa: barra naranja arriba */
+.ctb-item--active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 2.5px;
+  background: var(--vera-orange);
+  border-radius: 0 0 2px 2px;
+}
+
+.ctb-icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.ctb-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.ctb-item--active .ctb-label { font-weight: 700; }
+
+/* Padding del body en cada vista cliente para que el tab bar no tape contenido.
+   Aplicar agregando .cliente-with-tabbar al wrapper raíz de la vista. */
+.cliente-with-tabbar {
+  padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+}

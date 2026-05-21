@@ -1,0 +1,168 @@
+/* SolicitarPresupuestoModal — modal de cotización para el cliente */
+
+.spm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.spm-card {
+  background: var(--bg-card, #fff);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  padding: 18px 20px 20px;
+}
+
+.spm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.spm-titulo {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.spm-close {
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+  color: var(--text-muted, #888780);
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+}
+.spm-close:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.spm-rec {
+  background: var(--bg-muted, #f5f4f0);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.spm-rec-tit {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.spm-rec-cat {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--vera-orange-100);
+  color: var(--vera-orange-600);
+}
+.spm-rec-desc {
+  margin: 6px 0 0 0;
+  font-size: 12px;
+  color: var(--text-soft, #5f5e5a);
+  line-height: 1.4;
+}
+
+.spm-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-strong, #1a1a18);
+}
+.spm-body p { margin: 0 0 12px 0; }
+.spm-body p:last-child { margin-bottom: 0; }
+
+.spm-info {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft, #5f5e5a);
+  background: var(--bg-muted, #f5f4f0);
+  border-left: 3px solid var(--vera-orange);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.spm-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.spm-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft, #5f5e5a);
+}
+.spm-field textarea {
+  padding: 10px 12px;
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  background: var(--bg-card, #fff);
+  color: var(--text-strong, #1a1a18);
+  resize: vertical;
+  min-height: 100px;
+}
+.spm-field textarea:focus {
+  outline: none;
+  border-color: var(--vera-orange);
+}
+.spm-field-hint {
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  text-align: right;
+}
+
+.spm-error {
+  background: var(--sev-critico-bg);
+  border: 0.5px solid var(--sev-critico-border);
+  color: var(--sev-critico-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.spm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+.spm-btn-primary {
+  background: var(--vera-orange);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.spm-btn-primary:hover    { opacity: 0.9; }
+.spm-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.spm-btn-secondary {
+  background: transparent;
+  color: var(--text-soft, #5f5e5a);
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.spm-btn-secondary:hover { background: var(--bg-muted, #f5f4f0); }
+.spm-btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .spm-card { padding: 16px; max-height: 100vh; border-radius: 0; }
+}

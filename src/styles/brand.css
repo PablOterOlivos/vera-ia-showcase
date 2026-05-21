@@ -1,0 +1,237 @@
+/* ── Vera.ia · Sistema de marca ────────────────────────────────────────────
+   Derivado del Manual de Normas Gráficas v1.0 / 2026.
+   Define variables CSS para colores, tipografía y radios. Importar una vez
+   desde index.css; todos los componentes consumen los tokens vía var(--…).
+
+   Reglas de proporción (del manual):
+   - Vera Orange domina (~25% de la superficie visual): CTAs, links, highlights.
+   - Rojo teja (.ia) es acento secundario; aparece en el sufijo del logo y
+     en estados de alerta sobre fondos claros.
+   - Neutros cálidos para superficie y tipografía.
+*/
+
+:root {
+  /* ── Primarios (rango cálido) ─────────────────────────────────────── */
+  --vera-amber:        #FFC828;
+  --vera-sun:          #FFA028;
+  --vera-orange:       #FF6428;   /* firma · primario absoluto */
+  --vera-orange-600:   #F05A1E;   /* hover/active */
+  --vera-orange-100:   #FFECE2;   /* fondo suave */
+  --vera-ember:        #DC6400;
+
+  /* ── Secundarios (.ia · rojo teja) ────────────────────────────────── */
+  --vera-clay:         #DB5454;
+  --vera-brick:        #C83C3C;
+  --vera-terracotta:   #A92E2E;
+  --vera-brick-100:    #FCE7E7;
+
+  /* ── Neutros cálidos ──────────────────────────────────────────────── */
+  --ink-900:           #1a1a18;
+  --ink-700:           #3a3a36;
+  --ink-500:           #5f5e5a;
+  --ink-400:           #888780;
+  --ink-300:           #b0aea8;   /* placeholder / super-muted */
+  --ink-200:           #c9c7c0;
+  --surface-50:        #f5f4f0;
+  --surface-100:       #ebeae4;
+  --border-200:        #e8e6e0;
+  --white:             #ffffff;
+
+  /* ── Severidad (alineado a la paleta de marca) ──────────────────────
+     Criterio: urgencia por ESTRUCTURA (borde lateral + label),
+     no por fills invasivos. El rojo pleno queda reservado a KPIs. */
+  --sev-critico:        #B84A3A;     /* terracota desaturado: bordes/puntos */
+  --sev-critico-bg:     #fdf4f2;     /* tinte sutilísimo para casos extremos */
+  --sev-critico-border: #e8c4bc;     /* borde soft para cards */
+  --sev-critico-text:   #9B3A2E;     /* label textual "Crítico" */
+  --sev-critico-strong: #C83C3C;     /* rojo pleno: sólo para KPI grandes */
+  --sev-medio:         var(--vera-sun);         /* amber, atención */
+  --sev-medio-bg:      #FFF4DE;
+  --sev-medio-border:  #f4d58a;
+  --sev-ok:            #3a6e10;                 /* verde bosque neutro */
+  --sev-ok-bg:         #ECF3DF;
+  --sev-ok-border:     #c5dfa8;
+
+  /* ── Tipografía ───────────────────────────────────────────────────── */
+  --font-sans:  'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Escala de tamaños (referencia: Body 14 / 13 en UI densa) */
+  --fs-xs:   10.5px;
+  --fs-sm:   11.5px;
+  --fs-base: 13px;
+  --fs-md:   15px;
+  --fs-lg:   18px;
+  --fs-xl:   22px;
+  --fs-2xl:  28px;
+
+  /* Escala de spacing (multiplos de 4) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radios */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Tokens semánticos (para facilitar el cambio a dark mode) */
+  --bg-app:       var(--surface-50);    /* fondo de la página */
+  --bg-card:      #ffffff;              /* superficie elevada (cards, modales) */
+  --bg-muted:     #fafaf8;              /* sub-superficie (table headers, etc) */
+  --text-strong:  var(--ink-900);
+  --text-muted:   var(--ink-400);
+  --text-soft:    var(--ink-500);
+  --border-soft:  var(--border-200);
+  --border-hairline: #f0efeb;
+  --radar-fill:   rgba(26,26,24,0.07);
+
+  /* Admin sidebar — light por defecto */
+  --admin-sidebar-bg:         #f4f3ef;
+  --admin-sidebar-text:       var(--ink-900);
+  --admin-sidebar-text-muted: var(--ink-500);
+  --admin-sidebar-text-dim:   var(--ink-400);
+  --admin-sidebar-border:     rgba(0,0,0,0.08);
+  --admin-sidebar-hover-bg:   rgba(0,0,0,0.05);
+  --admin-sidebar-active-bg:  rgba(255,100,40,.10);
+}
+
+/* ── Dark mode ────────────────────────────────────────────────────────────
+   Se activa con [data-theme="dark"] en <html>. Invierte los tokens
+   semánticos y ajusta neutros; los colores de marca y de estado quedan
+   iguales porque tienen buen contraste sobre fondo oscuro. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Admin sidebar — versiones oscuras */
+  --admin-sidebar-bg:         #1c1b19;
+  --admin-sidebar-text:       #ffffff;
+  --admin-sidebar-text-muted: rgba(255,255,255,.55);
+  --admin-sidebar-text-dim:   rgba(255,255,255,.35);
+  --admin-sidebar-border:     rgba(255,255,255,.07);
+  --admin-sidebar-hover-bg:   rgba(255,255,255,.07);
+  --admin-sidebar-active-bg:  rgba(255,100,40,.18);
+
+  --ink-900:        #f3f2ec;
+  --ink-700:        #dad8d0;
+  --ink-500:        #a9a69e;
+  --ink-400:        #7f7d75;
+  --ink-300:        #585651;   /* placeholder / super-muted — dark */
+  --ink-200:        #3a3a36;
+  --surface-50:     #121211;
+  --surface-100:    #1a1a17;
+  --border-200:     #2a2a27;
+  --white:          #1e1e1b;   /* lo usamos como "card bg"; invertido para dark */
+
+  --bg-app:         #0f0f0e;
+  --bg-card:        #1a1a17;
+  --bg-muted:       #222220;
+  --text-strong:    #f3f2ec;
+  --text-muted:     #9d9b92;
+  --text-soft:      #bdbbb2;
+  --border-soft:    #2a2a27;
+  --border-hairline:#242423;
+  --radar-fill:     rgba(255, 100, 40, 0.14);
+
+  /* Brand tints — versiones oscuras para dark mode */
+  --vera-orange-100:    #2d1408;   /* fondo hover/tint naranja en dark */
+
+  /* Backgrounds de severidad más sutiles en dark para no saturar */
+  --sev-critico:        #ff7a6b;
+  --sev-critico-bg:     #2a1513;
+  --sev-critico-border: #4a2420;
+  --sev-critico-text:   #ff9a8a;
+  --sev-critico-strong: #ff6b5b;
+  --sev-medio:          #eab676;
+  --sev-medio-bg:       #3a2a10;
+  --sev-medio-border:   #5a4118;
+  --sev-ok:             #95c97a;
+  --sev-ok-bg:          #14240c;
+  --sev-ok-border:      #244d17;
+}
+
+/* ── Dark mode: overrides generales por patrones repetidos ─────────────
+   Muchos componentes usan hex literales para backgrounds hover/card.
+   En vez de tocar cada archivo, mapeamos los más comunes a dark acá. */
+html[data-theme="dark"] {
+  /* Hover / superficies muted beige → gris oscuro */
+}
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background-color: #fff"],
+html[data-theme="dark"] [style*="background-color:#fff"] {
+  background-color: var(--bg-card) !important;
+}
+
+/* Severidad — fondos pastel del light mode pasan a tonos oscuros */
+html[data-theme="dark"] .sv-high,
+html[data-theme="dark"] .badge-abierta,
+html[data-theme="dark"] .badge-rechazada,
+html[data-theme="dark"] .res-no,
+html[data-theme="dark"] .pt-row-danger,
+html[data-theme="dark"] .pt-count-badge.danger,
+html[data-theme="dark"] .ci-banner.danger {
+  background: #3a1414 !important;
+  color: #ff9a92 !important;
+  border-color: #5a1e1e !important;
+}
+html[data-theme="dark"] .sv-med,
+html[data-theme="dark"] .badge-eval,
+html[data-theme="dark"] .res-eval {
+  background: #3a2a10 !important;
+  color: #eab676 !important;
+}
+html[data-theme="dark"] .sv-low,
+html[data-theme="dark"] .badge-resuelta,
+html[data-theme="dark"] .res-aplica {
+  background: #14240c !important;
+  color: #95c97a !important;
+}
+html[data-theme="dark"] .sv-pending {
+  background: var(--bg-muted) !important;
+  color: var(--text-muted) !important;
+}
+html[data-theme="dark"] .ci-banner.info {
+  background: #0f1d33 !important;
+  color: #9cc3ff !important;
+  border-color: #1e3257 !important;
+}
+
+/* Inputs y selects */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+  border-color: var(--border-soft);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Scrollbars */
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #2a2a27; }
+
+/* Botón "Actualizar" de Emergencias (CodigosRojos) */
+.cr-actualizar-btn {
+  background: var(--ink-900, #1a1a18);
+  color: #fff;
+}
+html[data-theme="dark"] .cr-actualizar-btn {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+  border: 0.5px solid #3a3a36;
+}
+
+/* Aplica la tipografía primaria globalmente. Los componentes que necesiten
+   mono la piden explícitamente con var(--font-mono). */
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';  /* detalles humanistas */
+}

@@ -1,0 +1,384 @@
+/* ──────────────────────────────────────────────────────────────────────
+   Dashboard del piloto — Sprint 15.8
+   ────────────────────────────────────────────────────────────────────── */
+
+.pd-root {
+  padding: 4px 0 32px;
+}
+
+.pd-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.pd-header h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin: 0;
+}
+.pd-header-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vera-orange);
+  background: rgba(255, 100, 40, 0.10);
+  padding: 2px 10px;
+  border-radius: 100px;
+}
+.pd-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+}
+
+.pd-loading,
+.pd-empty,
+.pd-error {
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.pd-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.pd-empty h2 {
+  color: var(--text-strong);
+  margin-bottom: 10px;
+}
+.pd-error {
+  color: #b91c1c;
+}
+.pd-error button {
+  margin-left: 10px;
+  background: transparent;
+  border: 0.5px solid currentColor;
+  color: inherit;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 1280px) {
+  .pd-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ────────────── Card ────────────── */
+.pd-card {
+  background: var(--bg-panel);
+  border: 0.5px solid var(--border-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.pd-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 22px 14px;
+  background: var(--bg-muted);
+  border-bottom: 0.5px solid var(--border-soft);
+}
+
+.pd-card-head-info { flex: 1; min-width: 0; }
+.pd-card-head-info h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin: 0 0 4px;
+}
+.pd-card-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--text-strong);
+  cursor: pointer;
+  text-align: left;
+}
+.pd-card-link:hover {
+  color: var(--vera-orange);
+  text-decoration: underline;
+}
+.pd-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.pd-card-pill {
+  background: rgba(255, 100, 40, 0.10);
+  color: var(--vera-orange);
+  padding: 1px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.pd-card-score {
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  min-width: 96px;
+}
+.pd-card-score.score-ok      { background: rgba(22, 163, 74, 0.10); color: #16a34a; }
+.pd-card-score.score-warn    { background: rgba(217, 119, 6, 0.10); color: #92400e; }
+.pd-card-score.score-critico { background: rgba(239, 68, 68, 0.10); color: #b91c1c; }
+.pd-card-score-value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pd-card-score-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.pd-card-body {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pd-section h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+/* ────────────── Checklist ────────────── */
+.pd-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+}
+.pd-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-strong);
+}
+.pd-checklist li.pending { color: var(--text-muted); }
+.pd-check-icon {
+  font-size: 13px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.pd-checklist li.ok .pd-check-icon {
+  background: rgba(22, 163, 74, 0.15);
+  color: #16a34a;
+}
+.pd-checklist li.pending .pd-check-icon {
+  background: rgba(217, 119, 6, 0.15);
+  color: #92400e;
+}
+.pd-check-label { flex: 1; }
+.pd-check-sub {
+  font-size: 10.5px;
+  color: #16a34a;
+  font-weight: 700;
+}
+
+/* ────────────── KPIs ────────────── */
+.pd-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+.pd-kpi {
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pd-kpi-icon { font-size: 14px; }
+.pd-kpi-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+.pd-kpi-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.pd-kpi.tono-ok      { border-color: rgba(22, 163, 74, 0.30); }
+.pd-kpi.tono-warn    { border-color: rgba(217, 119, 6, 0.30); }
+.pd-kpi.tono-critico { border-color: rgba(239, 68, 68, 0.40); }
+.pd-kpi.tono-ok      .pd-kpi-value { color: #16a34a; }
+.pd-kpi.tono-warn    .pd-kpi-value { color: #92400e; }
+.pd-kpi.tono-critico .pd-kpi-value { color: #b91c1c; }
+
+/* ────────────── Actividad ────────────── */
+.pd-eventos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pd-eventos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--bg-muted);
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.pd-evento-icon { font-size: 14px; }
+.pd-evento-txt { flex: 1; color: var(--text-strong); }
+.pd-evento-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ────────────── Casos del cliente (sprint 15.29) ────────────── */
+.pd-casos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pd-caso {
+  border: 1px solid var(--border-soft, rgba(255,255,255,0.06));
+  border-radius: 8px;
+  background: var(--bg-elevated, rgba(255,255,255,0.02));
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.pd-caso.abierto {
+  border-color: var(--brand-300, #FF8e5a);
+}
+.pd-caso-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 80px 110px 70px 1fr auto 20px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: var(--text-strong);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-caso-row:hover { background: var(--bg-hover, rgba(255,255,255,0.03)); }
+.pd-caso-folio {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 600;
+  color: var(--brand-300, #FF8e5a);
+}
+.pd-caso-estado {
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.pd-caso-prio {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+.pd-caso-prio.tono-critico { color: #b91c1c; }
+.pd-caso-prio.tono-warn    { color: #92400e; }
+.pd-caso-prio.tono-ok      { color: #16a34a; }
+.pd-caso-prio.tono-muted   { color: var(--text-muted); }
+.pd-caso-propietario {
+  font-size: 12px;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pd-caso-vivienda {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.pd-caso-sla {
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+}
+.pd-caso-sla.tono-critico { color: #b91c1c; background: rgba(185,28,28,0.10); }
+.pd-caso-sla.tono-warn    { color: #92400e; background: rgba(146,64,14,0.10); }
+.pd-caso-sla.tono-ok      { color: #16a34a; background: rgba(22,163,74,0.10); }
+.pd-caso-toggle {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+.pd-caso-detalle {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--border-soft, rgba(255,255,255,0.06));
+  background: rgba(255,255,255,0.02);
+}
+.pd-caso-desc {
+  margin: 12px 0 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.pd-caso-meta {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+.pd-caso-meta dt {
+  color: var(--text-muted);
+}
+.pd-caso-meta dd {
+  margin: 0;
+  color: var(--text-strong);
+}
+@media (max-width: 640px) {
+  .pd-caso-row {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "folio   prio    toggle"
+      "estado  estado  estado"
+      "prop    prop    sla";
+    gap: 4px 8px;
+  }
+  .pd-caso-folio        { grid-area: folio; }
+  .pd-caso-prio         { grid-area: prio; }
+  .pd-caso-toggle       { grid-area: toggle; }
+  .pd-caso-estado       { grid-area: estado; }
+  .pd-caso-propietario  { grid-area: prop; }
+  .pd-caso-sla          { grid-area: sla; justify-self: end; }
+  .pd-caso-meta         { grid-template-columns: 1fr; }
+}

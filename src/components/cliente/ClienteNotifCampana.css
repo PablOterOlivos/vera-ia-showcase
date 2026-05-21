@@ -1,0 +1,145 @@
+/* ── Cliente · Campana de notificaciones in-app ──────────────────────── */
+
+.cnc-root {
+  position: relative;
+  display: inline-block;
+}
+
+.cnc-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.cnc-btn:hover { background: var(--bg-muted); }
+
+.cnc-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 10px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 1.2;
+  border: 1.5px solid var(--bg-app);
+}
+
+.cnc-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  z-index: 9000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 440px;
+}
+
+.cnc-header {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid var(--border-200);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.cnc-link {
+  background: transparent;
+  border: 0;
+  color: var(--vera-orange);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cnc-list {
+  overflow-y: auto;
+  flex: 1;
+}
+.cnc-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.cnc-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.5px solid var(--border-hairline);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.cnc-item:hover { background: var(--bg-muted); }
+.cnc-item:last-child { border-bottom: 0; }
+.cnc-item--unread { background: rgba(255, 100, 40, 0.04); }
+
+.cnc-icono {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cnc-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cnc-titulo {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cnc-mensaje {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.cnc-fecha {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cnc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  flex-shrink: 0;
+  margin-top: 6px;
+}

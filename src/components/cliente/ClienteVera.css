@@ -1,0 +1,272 @@
+/* ── Vera.ia · ClienteVera (chat conversacional) ──────────────────────────── */
+
+.cv-root {
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+@media (min-width: 641px) and (max-width: 1024px) { .cv-root { max-width: 760px; } }
+@media (min-width: 1025px)                        { .cv-root { max-width: 860px; } }
+
+/* ── Header sticky ───────────────────────────────────────────────────────── */
+.cv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+}
+.cv-back {
+  background: none;
+  border: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-back:hover { color: var(--text-strong); background: var(--bg-muted); }
+.cv-header-logo    { display: flex; align-items: center; flex-shrink: 0; }
+.cv-header-actions { display: flex; align-items: center; gap: 10px; }
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+.cv-main {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 12px;
+}
+
+.cv-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Mensajes ────────────────────────────────────────────────────────────── */
+.cv-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 85%;
+}
+.cv-msg--vera { align-self: flex-start; }
+.cv-msg--cliente {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.cv-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cv-msg-bubble {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.cv-msg-bubble p { margin: 0; }
+.cv-msg-bubble p + p { margin-top: 6px; }
+
+.cv-msg--vera .cv-msg-bubble {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-bottom-left-radius: 4px;
+  color: var(--text-strong);
+}
+.cv-msg--cliente .cv-msg-bubble {
+  background: var(--vera-orange);
+  border-bottom-right-radius: 4px;
+  color: #fff;
+}
+
+/* ── Quick replies ───────────────────────────────────────────────────────── */
+.cv-quickreplies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  padding-left: 36px;
+}
+.cv-qr-btn {
+  background: var(--bg-card);
+  border: 0.5px solid var(--vera-orange);
+  color: var(--vera-orange);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-qr-btn:hover  { background: var(--vera-orange-100); }
+.cv-qr-btn:active { transform: scale(0.97); }
+
+/* ── Composer (input fijo abajo, encima del tab bar) ─────────────────────── */
+.cv-composer {
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-top: 0.5px solid var(--border-200);
+  padding: 10px 12px;
+  margin-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+}
+
+.cv-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cv-input,
+.cv-textarea {
+  flex: 1;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-strong);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  resize: none;
+}
+.cv-textarea {
+  min-height: 44px;
+  max-height: 120px;
+  border-radius: 16px;
+}
+.cv-input:focus,
+.cv-textarea:focus {
+  border-color: var(--vera-orange);
+  background: var(--bg-card);
+}
+
+.cv-send {
+  background: var(--vera-orange);
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Foto ────────────────────────────────────────────────────────────────── */
+.cv-foto-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cv-foto-input { display: none; }
+.cv-foto-preview {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-muted);
+  max-height: 160px;
+}
+.cv-foto-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-height: 160px;
+}
+.cv-foto-clear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cv-foto-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Botones genéricos ───────────────────────────────────────────────────── */
+.cv-btn {
+  flex: 1;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cv-btn:active { transform: scale(0.99); }
+
+.cv-btn--primary {
+  background: var(--vera-orange);
+  color: #fff;
+}
+.cv-btn--primary:hover { opacity: 0.92; }
+
+.cv-btn--ghost {
+  background: var(--bg-muted);
+  color: var(--text-soft);
+  border: 0.5px solid var(--border-200);
+}
+.cv-btn--ghost:hover { color: var(--text-strong); }
+
+.cv-confirm-row {
+  display: flex;
+  gap: 8px;
+}
+
+.cv-status {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 0;
+}

@@ -1,0 +1,905 @@
+/* ── Vera.ia · MisCasos (supervisor) ────────────────────────────────────── */
+
+.sv-casos { max-width: 820px; }
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+.sv-casos-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.sv-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  padding: 3px;
+}
+.sv-tab {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-500);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.1s, color 0.1s;
+}
+.sv-tab:hover    { background: var(--surface-50); color: var(--ink-700); }
+.sv-tab.active   { background: var(--bg-card); color: var(--text-strong); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+.sv-search {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+.sv-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 12.5px;
+  color: var(--text-strong);
+  font-family: inherit;
+  flex: 1;
+  min-width: 0;
+}
+.sv-search input::placeholder { color: var(--ink-400); }
+
+/* ── Lista de casos ──────────────────────────────────────────────────────── */
+.sv-casos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Tarjeta de caso ─────────────────────────────────────────────────────── */
+.sv-caso-card {
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.sv-caso-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.sv-caso-card.open  { border-color: var(--vera-orange); }
+.sv-caso-card.cerrado { opacity: 0.75; }
+
+.sv-caso-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: none;
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.1s;
+}
+.sv-caso-main:hover { background: var(--bg-muted); }
+
+.sv-caso-info { flex: 1; min-width: 0; }
+.sv-caso-row1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.sv-caso-titulo {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 480px;
+}
+.sv-caso-row2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sv-caso-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.sv-caso-meta--soft { color: var(--ink-400); }
+
+.sv-caso-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.sv-caso-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.sv-caso-dias {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sv-caso-dias.vencido { color: var(--sev-critico); }
+.sv-caso-dias.cerrado { color: var(--text-muted); font-weight: 400; }
+
+/* Prioridad pill */
+.sv-prio {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sv-prio--critica { background: var(--sev-critico-bg); color: var(--sev-critico); border: 0.5px solid var(--sev-critico-border, #f87171); }
+.sv-prio--alta    { background: #fff3e0; color: #e65100; border: 0.5px solid #ffb74d; }
+.sv-prio--media   { background: var(--sev-medio-bg); color: var(--sev-medio); border: 0.5px solid var(--sev-medio-border, #d4a64a); }
+.sv-prio--baja    { background: var(--sev-ok-bg);    color: var(--sev-ok);    border: 0.5px solid var(--sev-ok-border, #c5dfa8); }
+
+html[data-theme="dark"] .sv-prio--alta { background: rgba(230,81,0,.18); color: #ffb74d; border-color: #e65100; }
+
+/* ── Detalle expandido ───────────────────────────────────────────────────── */
+.sv-caso-detalle {
+  padding: 16px 20px 20px;
+  border-top: 0.5px solid var(--border-hairline);
+  background: var(--bg-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sv-det-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.sv-det-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.sv-caso-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.sv-cmeta-item {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.sv-cmeta-key {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 2px;
+}
+.sv-cmeta-val {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.sv-ok { color: var(--sev-ok) !important; font-weight: 600; }
+
+/* ── Timeline ────────────────────────────────────────────────────────────── */
+.sv-caso-tl-wrap {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.sv-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-tl-step {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  opacity: 0.4;
+  transition: opacity 0.15s;
+}
+.sv-tl-step.done    { opacity: 1; }
+.sv-tl-step.current { opacity: 1; }
+
+.sv-tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.sv-tl-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-200);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.15s, background 0.15s;
+}
+.sv-tl-step.done    .sv-tl-dot  { border-color: var(--vera-orange); background: var(--vera-orange); }
+.sv-tl-step.current .sv-tl-dot  { border-color: var(--vera-orange); background: var(--bg-card); }
+
+.sv-tl-check { font-size: 10px; color: #fff; font-weight: 700; }
+.sv-tl-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  animation: tlPulse 1.8s infinite;
+}
+@keyframes tlPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+.sv-tl-line {
+  flex: 1;
+  width: 2px;
+  background: var(--border-200);
+  margin: 2px 0;
+  min-height: 22px;
+  transition: background 0.15s;
+}
+.sv-tl-line.done { background: var(--vera-orange); opacity: 0.5; }
+
+.sv-tl-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 16px;
+  padding-top: 0;
+}
+.sv-tl-step:last-child .sv-tl-body { padding-bottom: 0; }
+
+.sv-tl-icon { font-size: 14px; line-height: 1.3; flex-shrink: 0; }
+.sv-tl-text { display: flex; flex-direction: column; gap: 2px; }
+.sv-tl-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+.sv-tl-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.sv-tl-current-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  background: rgba(255, 100, 40, 0.12);
+  color: var(--vera-orange);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+html[data-theme="dark"] .sv-tab.active { box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+html[data-theme="dark"] .sv-tab:hover  { background: rgba(255,255,255,.06); }
+
+/* ── Asignación de trabajador ────────────────────────────────────────────── */
+.sv-asignar-wrap {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+.sv-asignado-actual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-50);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 7px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.sv-asig-icon  { font-size: 16px; }
+.sv-asig-nombre{
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.sv-asig-esp {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 1px 6px;
+  background: var(--bg-muted);
+  border-radius: 4px;
+  border: 0.5px solid var(--border-hairline);
+}
+.sv-asig-tel  { font-size: 11px; color: var(--text-muted); margin-left: auto; }
+.sv-asig-sin  { font-size: 12px; color: var(--text-muted); margin: 6px 0 0; font-style: italic; }
+
+.sv-asignar-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sv-asignar-select {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px;
+  background: var(--bg-card);
+  color: var(--text-strong);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .12s;
+}
+.sv-asignar-select:focus { border-color: var(--vera-orange); }
+
+.sv-asignar-btn {
+  height: 34px;
+  padding: 0 16px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity .12s;
+}
+.sv-asignar-btn:hover:not(:disabled) { opacity: .88; }
+.sv-asignar-btn:disabled { opacity: .5; cursor: default; }
+
+/* ── Sprint 3.2 · Lo que reportó el propietario ─────────────────────────── */
+.sv-caso-vera-bloque {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.sv-vera-texto {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.sv-impacto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.sv-impacto--si  { background: rgba(239, 68, 68, .12); color: #dc2626; border: 0.5px solid rgba(239,68,68,.3); }
+.sv-impacto--no  { background: rgba(22, 163, 74, .12);  color: #16a34a; border: 0.5px solid rgba(22,163,74,.3); }
+
+/* ── Sprint 3.2 · Bloque Vivienda ───────────────────────────────────────── */
+.sv-caso-vivienda-bloque {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-vivienda-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.sv-vivienda-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  width: 64px;
+  flex-shrink: 0;
+}
+.sv-vivienda-val {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/* ── Sprint 3.2 · Prescripción legal ───────────────────────────────────── */
+.sv-prescripcion-bloque {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sv-presc--vigente { border-color: rgba(22, 163, 74, .35); }
+.sv-presc--vencida { border-color: rgba(239, 68, 68, .35); }
+
+.sv-presc-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1;
+}
+.sv-presc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.sv-presc-badge--ok      { background: rgba(22, 163, 74, .12); color: #16a34a; border: 0.5px solid rgba(22,163,74,.3); }
+.sv-presc-badge--vencida { background: rgba(239, 68, 68, .12);  color: #dc2626; border: 0.5px solid rgba(239,68,68,.3); }
+.sv-presc-badge--sin     { background: var(--bg-muted); color: var(--text-muted); border: 0.5px solid var(--border-hairline); }
+
+.sv-presc-titulo {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.sv-presc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sv-presc-main {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+.sv-presc-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.sv-presc-dias--ok      { color: #16a34a; font-weight: 600; }
+.sv-presc-dias--vencida { color: #dc2626; font-weight: 600; }
+
+/* ── Sprint 3.2 · Historial del propietario ─────────────────────────────── */
+.sv-historial-bloque {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.sv-historial-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.sv-historial-item {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 6px;
+  font-size: 11.5px;
+}
+.sv-hist-folio   { font-weight: 700; color: var(--text-strong); white-space: nowrap; }
+.sv-hist-partida { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sv-hist-estado  {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border: 0.5px solid var(--border-hairline);
+  white-space: nowrap;
+}
+.sv-hist-fecha   { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+.sv-historial-sin { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 6px; }
+
+/* Wide meta-item variant */
+.sv-cmeta-item--wide { grid-column: 1 / -1; }
+
+/* Loading skeleton for extra data */
+.sv-extra-loading {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 0;
+}
+
+html[data-theme="dark"] .sv-presc--vigente { border-color: rgba(22,163,74,.25); }
+html[data-theme="dark"] .sv-presc--vencida { border-color: rgba(239,68,68,.25); }
+
+/* ── Tablet ───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sv-casos { max-width: 100%; }
+  /* Título de caso: max-width relativo en vez de fijo */
+  .sv-caso-titulo { max-width: min(480px, 55vw); }
+  /* Toolbar más compacto */
+  .sv-casos-toolbar { gap: 8px; }
+  /* Meta grid más responsive */
+  .sv-caso-meta-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  /* Detalle expandido con menos padding lateral */
+  .sv-caso-detalle { padding: 14px 14px 16px; }
+}
+
+/* ── Línea de vida del caso (TimelineMini) ─────────────────────────────
+   Prefix `sv-prog-*` exclusivo para no chocar con el timeline LEGACY del
+   detalle expandido (sv-tl-* en líneas 232+). Fondo gris muted dentro
+   del card del caso, dots y conector en blanco/negro puro por theme. */
+.sv-prog {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 10px 12px 8px;
+  margin: 0 12px 12px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sv-prog::-webkit-scrollbar { display: none; }
+
+.sv-prog-step {
+  flex: 1 0 auto;
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  padding: 0 4px;
+}
+
+/* Conector entre dots. Pending → ink-400. Done/active → negro puro
+   en light, blanco puro en dark mode (override abajo). */
+.sv-prog-step:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 50%;
+  left: -50%;
+  height: 2px;
+  background: var(--ink-400);
+  z-index: 0;
+}
+.sv-prog-step--done:not(:first-child)::before,
+.sv-prog-step--active:not(:first-child)::before {
+  background: #1a1a1a;
+}
+
+.sv-prog-dot {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bg-app);
+  border: 1.5px solid var(--ink-400);
+  color: transparent;
+}
+
+/* Done: lleno negro puro con check blanco. */
+.sv-prog-step--done .sv-prog-dot {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Active: donut con borde negro puro + halo. */
+.sv-prog-step--active .sv-prog-dot {
+  background: var(--bg-app);
+  border: 2.5px solid #1a1a1a;
+  color: #1a1a1a;
+  font-size: 9px;
+  box-shadow: 0 0 0 3px var(--bg-muted);
+}
+
+.sv-prog-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.sv-prog-step--active .sv-prog-label {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+.sv-prog-step--done .sv-prog-label {
+  color: var(--text-soft);
+}
+
+@media (max-width: 700px) {
+  .sv-prog { padding: 8px 8px 6px; }
+  .sv-prog-step { min-width: 52px; }
+  .sv-prog-label { font-size: 9px; }
+}
+
+/* Dark mode: blanco puro en lugar de negro. Token --text-strong (crema
+   #f3f2ec) se veía apagado sobre fondo gris muted oscuro. */
+/* Dark: crema #f3f2ec (= --text-strong, mismo tono que las letras
+   blancas del resto del UI). Más sobrio que blanco puro. */
+html[data-theme="dark"] .sv-prog-step--done:not(:first-child)::before,
+html[data-theme="dark"] .sv-prog-step--active:not(:first-child)::before {
+  background: var(--text-strong);
+}
+html[data-theme="dark"] .sv-prog-step--done .sv-prog-dot {
+  background: var(--text-strong);
+  border-color: var(--text-strong);
+  color: #1a1a1a;
+}
+html[data-theme="dark"] .sv-prog-step--active .sv-prog-dot {
+  border-color: var(--text-strong);
+  color: var(--text-strong);
+}
+html[data-theme="dark"] .sv-prog-step--active .sv-prog-label {
+  color: var(--text-strong);
+}
+
+/* ── Mini-dashboard de counters (paridad con cp-dash del cliente) ──────── */
+.sv-dash {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sv-dash-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.1s, background 0.12s;
+}
+.sv-dash-card:active { transform: scale(0.98); }
+.sv-dash-card:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.sv-dash-card:not(:disabled):hover {
+  border-color: var(--ink-500);
+}
+
+/* Cards quedan neutras (gris) en todos los estados; solo el número de
+   Críticos cambia a rojo cuando hay casos vencidos. */
+.sv-dash-card--critico .sv-dash-num { color: var(--sev-critico, #b94545); }
+.sv-dash-card--off     { opacity: 0.5; }
+.sv-dash-card--on      { background: var(--bg-muted); border-color: var(--ink-500); }
+
+.sv-dash-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+.sv-dash-lbl {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+  .sv-dash { gap: 8px; margin-bottom: 12px; }
+  .sv-dash-card { padding: 14px 10px; }
+  .sv-dash-num { font-size: 22px; }
+  .sv-dash-lbl { font-size: 10px; }
+}
+
+/* ── Resumen: distribución por estado / partida ───────────────────────────── */
+.sv-resumen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sv-resumen-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.sv-resumen-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.sv-resumen-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sv-resumen-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+}
+.sv-resumen-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sv-resumen-track {
+  height: 7px;
+  background: var(--bg-muted);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 0.5px solid var(--border-hairline);
+}
+.sv-resumen-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width .4s ease;
+  min-width: 4px;
+}
+.sv-resumen-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .sv-resumen-grid { grid-template-columns: 1fr; gap: 10px; }
+  .sv-resumen-row { grid-template-columns: 120px 1fr 26px; }
+}
+@media (max-width: 680px) {
+  .sv-resumen-row { grid-template-columns: 100px 1fr 26px; }
+}
+
+/* ── Documentos técnicos por partida del caso (Sprint 15.13) ─────────────── */
+.sv-doctec-bloque {
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+.sv-doctec-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0 12px;
+  line-height: 1.5;
+}
+.sv-doctec-error {
+  font-size: 12px;
+  color: #b91c1c;
+  background: rgba(239,68,68,0.08);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.sv-doctec-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sv-doctec-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-muted, #fafaf7);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sv-doctec-item:hover {
+  border-color: var(--vera-orange);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.sv-doctec-item:disabled { opacity: 0.6; cursor: progress; }
+.sv-doctec-icono { font-size: 20px; flex-shrink: 0; }
+.sv-doctec-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sv-doctec-titulo {
+  font-size: 13px; font-weight: 700; color: var(--text-strong);
+}
+.sv-doctec-sub-name {
+  font-size: 11.5px; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sv-doctec-cta {
+  font-size: 11.5px; font-weight: 700; color: var(--vera-orange);
+  flex-shrink: 0;
+}

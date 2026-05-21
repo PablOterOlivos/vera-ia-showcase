@@ -1,0 +1,452 @@
+/* ── Vera.ia · MiAgenda (supervisor) ────────────────────────────────────── */
+
+.sv-agenda { max-width: 960px; }
+
+/* ── KPIs ────────────────────────────────────────────────────────────────── */
+.sv-agenda-kpis {
+  display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.sv-akpi {
+  flex: 1; min-width: 90px;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 10px;
+}
+.sv-akpi--ok { border-color: var(--sev-ok-border, #c5dfa8); background: var(--sev-ok-bg); }
+.sv-akpi-val {
+  font-size: 24px; font-weight: 700; color: var(--text-strong);
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.sv-akpi-label { font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing:.05em; }
+
+/* ── Barra de navegación ─────────────────────────────────────────────────── */
+.sv-agenda-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.sv-anav-left {
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
+}
+.sv-anav-btn {
+  width: 28px; height: 28px;
+  border: 0.5px solid var(--border-200); border-radius: 6px;
+  background: var(--bg-muted); color: var(--ink-500);
+  font-size: 16px; cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .1s;
+}
+.sv-anav-btn:hover { background: var(--surface-100); }
+.sv-anav-hoy {
+  height: 28px; padding: 0 10px;
+  border: 0.5px solid var(--border-200); border-radius: 6px;
+  background: var(--bg-muted); color: var(--ink-500);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: background .1s;
+}
+.sv-anav-hoy:hover { background: var(--surface-100); }
+.sv-anav-titulo {
+  font-size: 13px; font-weight: 600; color: var(--text-strong);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sv-anav-vistas {
+  display: flex; gap: 2px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px; padding: 2px;
+}
+.sv-anav-vista-btn {
+  padding: 4px 12px; border-radius: 5px; border: none;
+  background: transparent; color: var(--text-muted);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: inherit; transition: background .1s, color .1s;
+}
+.sv-anav-vista-btn.active {
+  background: var(--bg-card); color: var(--text-strong); font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.sv-anav-vista-btn:not(.active):hover { background: rgba(0,0,0,.04); }
+
+/* ── Vista Diaria ────────────────────────────────────────────────────────── */
+.sv-vista-dia { }
+.sv-vista-title {
+  font-size: 13px; font-weight: 700; color: var(--text-strong);
+  text-transform: capitalize; margin-bottom: 12px;
+  padding-bottom: 10px; border-bottom: 0.5px solid var(--border-hairline);
+}
+.sv-agenda-empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 48px; color: var(--text-muted); font-size: 13px;
+}
+.sv-agenda-empty span { font-size: 28px; }
+.sv-agenda-empty p { margin: 0; }
+
+/* ── Vista Semanal ───────────────────────────────────────────────────────── */
+.sv-vista-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.sv-week-col {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 120px;
+}
+.sv-week-col.today { border-color: var(--vera-orange); }
+
+.sv-week-col-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 4px;
+  background: var(--bg-muted);
+  border-bottom: 0.5px solid var(--border-hairline);
+  gap: 2px;
+}
+.sv-week-dayname {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--text-muted);
+}
+.sv-week-daynum {
+  font-size: 16px; font-weight: 700; color: var(--text-strong);
+  line-height: 1;
+}
+.sv-week-daynum.today {
+  background: var(--vera-orange); color: #fff;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.sv-week-events { padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.sv-week-empty { text-align: center; padding: 12px 4px; font-size: 11px; color: var(--ink-300); }
+
+/* ── Tarjeta compacta (vista semanal) ────────────────────────────────────── */
+.sv-vcmp {
+  padding: 4px 6px;
+  border-radius: 5px;
+  border-left: 3px solid var(--vera-orange);
+  background: var(--surface-50);
+  cursor: pointer;
+  transition: background .1s;
+}
+.sv-vcmp:hover { background: var(--surface-100); }
+.sv-vcmp.open  { background: var(--surface-100); }
+.sv-vcmp-hora  { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+.sv-vcmp-body  { display: flex; flex-direction: column; gap: 1px; }
+.sv-vcmp-titulo{ font-size: 11px; font-weight: 600; color: var(--text-strong); line-height: 1.3; }
+.sv-vcmp-trab  { font-size: 10px; color: var(--vera-orange); }
+.sv-vbadge-sm  {
+  display: inline-block;
+  padding: 1px 5px; border-radius: 10px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  margin-top: 2px;
+}
+.sv-vbadge-sm.sv-vbadge--confirmado { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge-sm.sv-vbadge--pendiente  { background: var(--sev-medio-bg);   color: var(--sev-medio); }
+.sv-vbadge-sm.sv-vbadge--encurso    { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge-sm.sv-vbadge--realizada  { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge-sm.sv-vbadge--cancelada  { background: var(--sev-critico-bg); color: var(--sev-critico); }
+
+/* Panel detalle al hacer click en semana */
+.sv-week-detail-panel {
+  grid-column: 1 / -1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── Vista Mensual ───────────────────────────────────────────────────────── */
+.sv-vista-mes { }
+.sv-cal-header {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+.sv-cal-dayname {
+  text-align: center; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-muted); padding: 4px 0;
+}
+.sv-cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.sv-cal-day {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 6px;
+  min-height: 80px;
+  cursor: default;
+  transition: border-color .1s;
+}
+.sv-cal-day.empty   { background: transparent; border-color: transparent; }
+.sv-cal-day.today   { border-color: var(--vera-orange); }
+.sv-cal-day.has-events { cursor: pointer; }
+.sv-cal-day.has-events:hover { border-color: var(--vera-orange); background: var(--surface-50); }
+
+.sv-cal-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 12px; font-weight: 600; color: var(--text-soft);
+  margin-bottom: 4px;
+}
+.sv-cal-num.today {
+  background: var(--vera-orange); color: #fff; font-weight: 700;
+}
+
+.sv-cal-dots { display: flex; gap: 3px; margin-bottom: 4px; flex-wrap: wrap; }
+.sv-cal-dot  { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sv-cal-more { font-size: 9px; color: var(--text-muted); font-weight: 600; }
+
+.sv-cal-events-mini { display: flex; flex-direction: column; gap: 2px; }
+.sv-cal-ev-mini {
+  border-left: 2px solid var(--vera-orange);
+  padding: 1px 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--surface-50);
+  display: flex; gap: 4px; align-items: baseline;
+}
+.sv-cal-ev-hora { font-size: 9px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.sv-cal-ev-tit  { font-size: 10px; font-weight: 500; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-cal-ev-more { font-size: 10px; color: var(--text-muted); font-style: italic; border: none; background: none; }
+
+/* ── Tarjeta de visita (vista diaria / detalle semanal) ─────────────────── */
+.sv-visitas-list { display: flex; flex-direction: column; gap: 6px; }
+.sv-visita-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 10px; overflow: hidden;
+  transition: box-shadow .12s;
+}
+.sv-visita-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.sv-visita-card.open  { border-color: var(--vera-orange); }
+
+.sv-visita-main {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; width: 100%; text-align: left;
+  background: transparent; border: none; cursor: pointer; font-family: inherit;
+}
+.sv-visita-tiempo {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 44px; padding-top: 2px;
+}
+.sv-visita-hora  { font-size: 13px; font-weight: 700; color: var(--text-strong); }
+.sv-visita-dur   { font-size: 10px; color: var(--text-muted); background: var(--surface-50); padding: 1px 4px; border-radius: 4px; }
+.sv-visita-body  { flex: 1; min-width: 0; }
+.sv-visita-titulo{ font-size: 13.5px; font-weight: 600; color: var(--text-strong); margin-bottom: 3px; }
+.sv-visita-tipo  { font-size: 11px; color: var(--text-muted); }
+.sv-visita-dir   { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+.sv-visita-trab-chip {
+  display: inline-flex; align-items: center; gap: 3px; margin-top: 4px;
+  padding: 2px 8px; background: var(--surface-50);
+  border: 0.5px solid var(--border-hairline); border-radius: 20px;
+  font-size: 11px; font-weight: 600; color: var(--vera-orange);
+}
+.sv-visita-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.sv-chevron { font-size: 10px; color: var(--text-muted); }
+
+.sv-vbadge {
+  padding: 2px 8px; border-radius: 20px;
+  font-size: 10.5px; font-weight: 700; text-transform: capitalize; white-space: nowrap;
+}
+.sv-vbadge--confirmado { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge--pendiente  { background: var(--sev-medio-bg);   color: var(--sev-medio); }
+.sv-vbadge--encurso    { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge--realizada  { background: var(--sev-ok-bg);      color: var(--sev-ok); }
+.sv-vbadge--cancelada  { background: var(--sev-critico-bg); color: var(--sev-critico); }
+
+/* ── Detalle de visita ───────────────────────────────────────────────────── */
+.sv-visita-detalle {
+  padding: 14px; border-top: 0.5px solid var(--border-hairline); background: var(--bg-muted);
+}
+.sv-vdet-row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 5px 0; border-bottom: 0.5px solid var(--border-hairline);
+  font-size: 12.5px;
+}
+.sv-vdet-row:last-child { border-bottom: none; }
+.sv-vdet-key  { font-weight: 600; color: var(--text-muted); min-width: 110px; flex-shrink: 0; }
+.sv-vdet-val  { color: var(--text-soft); }
+.sv-vdet-link { color: var(--vera-orange); text-decoration: none; }
+.sv-vdet-link:hover { text-decoration: underline; }
+.sv-vdet-notas { padding: 8px 0; }
+.sv-vdet-notas .sv-vdet-key { display: block; margin-bottom: 4px; }
+.sv-vdet-notas-text { margin: 0; font-size: 12.5px; color: var(--text-soft); line-height: 1.5; }
+.sv-ok      { color: var(--sev-ok); font-weight: 600; }
+.sv-pending { color: var(--sev-medio); font-weight: 600; }
+
+/* ── Asignar trabajador ──────────────────────────────────────────────────── */
+.sv-agn-asignar {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 0.5px solid var(--border-hairline);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sv-agn-trab-actual {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 10px;
+  background: var(--surface-50);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 7px; flex-wrap: wrap; font-size: 13px;
+}
+.sv-agn-trab-nombre { font-weight: 600; color: var(--text-strong); }
+.sv-agn-trab-esp {
+  font-size: 11px; color: var(--text-muted);
+  padding: 1px 6px; background: var(--bg-muted);
+  border-radius: 4px; border: 0.5px solid var(--border-hairline);
+}
+.sv-agn-trab-tel { margin-left: auto; }
+.sv-agn-trab-sin { font-size: 12px; color: var(--text-muted); font-style: italic; margin: 0; }
+.sv-agn-asignar-row { display: flex; gap: 8px; align-items: center; }
+.sv-asignar-select {
+  flex: 1; height: 34px; padding: 0 10px;
+  border: 0.5px solid var(--border-200); border-radius: 7px;
+  background: var(--bg-card); color: var(--text-strong);
+  font-size: 12.5px; font-family: inherit; outline: none; cursor: pointer;
+  transition: border-color .12s;
+}
+.sv-asignar-select:focus { border-color: var(--vera-orange); }
+.sv-asignar-btn {
+  height: 34px; padding: 0 16px;
+  background: var(--vera-orange); border: none; border-radius: 7px;
+  color: #fff; font-size: 12.5px; font-weight: 600;
+  font-family: inherit; cursor: pointer; white-space: nowrap; transition: opacity .12s;
+}
+.sv-asignar-btn:hover:not(:disabled) { opacity: .88; }
+.sv-asignar-btn:disabled { opacity: .5; cursor: default; }
+
+/* ── Botón actualizar ────────────────────────────────────────────────────── */
+.sv-btn-refresh {
+  height: 28px; padding: 0 10px;
+  background: var(--bg-muted); border: 0.5px solid var(--border-200);
+  border-radius: 6px; color: var(--ink-400); font-size: 14px;
+  cursor: pointer; font-family: inherit; transition: background .1s;
+}
+.sv-btn-refresh:hover { background: var(--surface-100); }
+
+/* ── Estados generales ───────────────────────────────────────────────────── */
+.sv-loading, .sv-error {
+  padding: 48px; text-align: center; font-size: 13px; color: var(--text-muted);
+}
+.sv-error { color: var(--sev-critico); }
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+html[data-theme="dark"] .sv-vcmp          { background: rgba(255,255,255,.04); }
+html[data-theme="dark"] .sv-vcmp:hover    { background: rgba(255,255,255,.07); }
+html[data-theme="dark"] .sv-cal-ev-mini   { background: rgba(255,255,255,.04); }
+html[data-theme="dark"] .sv-cal-day.has-events:hover { background: rgba(255,255,255,.04); }
+html[data-theme="dark"] .sv-anav-vista-btn.active { box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Tablet (hasta 900px) — ajustes finos sin romper el layout */
+@media (max-width: 900px) {
+  .sv-agenda { max-width: 100%; }
+  .sv-agenda-kpis { gap: 8px; }
+  .sv-akpi  { padding: 10px 12px; }
+  .sv-akpi-val { font-size: 20px; }
+  /* Vista semanal: compactar columnas */
+  .sv-vista-semana { gap: 2px; }
+  .sv-week-col-header { padding: 5px 3px; gap: 1px; }
+  .sv-week-dayname  { font-size: 9px; letter-spacing: .04em; }
+  .sv-week-daynum   { font-size: 14px; }
+  .sv-week-daynum.today { width: 22px; height: 22px; font-size: 12px; }
+  .sv-vcmp { padding: 3px 5px; }
+  .sv-vcmp-titulo { font-size: 10px; }
+  /* Vista mensual: celdas más pequeñas */
+  .sv-cal-day { min-height: 64px; padding: 4px; }
+  /* Visita card */
+  .sv-visita-main { padding: 10px 12px; }
+  .sv-visita-titulo { font-size: 13px; }
+}
+
+/* Mobile (hasta 700px) */
+@media (max-width: 700px) {
+  .sv-vista-semana { grid-template-columns: repeat(7, minmax(40px, 1fr)); overflow-x: auto; }
+  .sv-cal-grid     { grid-template-columns: repeat(7, minmax(36px, 1fr)); }
+  .sv-cal-events-mini { display: none; }
+  .sv-cal-day      { min-height: 52px; }
+  .sv-anav-titulo  { display: none; }
+  .sv-agenda-nav   { gap: 6px; }
+}
+
+/* ── Botón Inspección Técnica ─────────────────────────────────────────────── */
+.sv-btn-inspeccion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  margin-top: 12px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity .12s;
+}
+.sv-btn-inspeccion:hover { opacity: .88; }
+.sv-btn-insp-icon { font-size: 15px; }
+.sv-btn-insp-arrow { margin-left: auto; font-size: 14px; }
+
+/* ── Botón Check-in / Iniciar visita ─────────────────────────────────────── */
+.sv-btn-checkin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  margin-top: 12px;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity .12s;
+}
+.sv-btn-checkin:hover:not(:disabled) { opacity: .88; }
+.sv-btn-checkin:disabled { opacity: .6; cursor: not-allowed; }
+.sv-btn-checkin-icon { font-size: 15px; }
+html[data-theme="dark"] .sv-btn-checkin { background: #15803d; }
+
+.sv-checkin-activo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--sev-ok-bg);
+  border: 0.5px solid var(--sev-ok-border, rgba(22,163,74,.35));
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sev-ok);
+}
+.sv-checkin-hora {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ── Overlay checklist ───────────────────────────────────────────────────── */
+.sv-checklist-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg-app);
+  overflow-y: auto;
+}

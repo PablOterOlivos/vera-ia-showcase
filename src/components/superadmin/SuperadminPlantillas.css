@@ -1,0 +1,334 @@
+/* SuperadminPlantillas — estilos del módulo de plantillas y borradores */
+
+.sp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 4px;
+}
+
+.sp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sp-titulo {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.sp-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft, #5f5e5a);
+  max-width: 720px;
+  line-height: 1.5;
+}
+
+/* ── Sección ── */
+.sp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sp-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sp-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted, #888780);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Tabs ── */
+.sp-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sp-tab {
+  background: transparent;
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft, #5f5e5a);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sp-tab:hover {
+  background: var(--bg-muted, #f5f4f0);
+}
+.sp-tab.active {
+  background: var(--vera-orange, #FF6428);
+  border-color: var(--vera-orange, #FF6428);
+  color: #fff;
+}
+
+/* ── Grid de cards ── */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .sp-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Card ── */
+.sp-card {
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sp-card:hover {
+  border-color: var(--border-200, #d5d3cc);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.sp-card--integrada {
+  background: linear-gradient(135deg, rgba(255, 100, 40, 0.04), transparent);
+  border-color: rgba(255, 100, 40, 0.3);
+}
+
+.sp-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sp-card-icon {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.sp-card-info {
+  flex: 1;
+  min-width: 0;
+}
+.sp-card-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+.sp-card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  margin-bottom: 6px;
+}
+.sp-card-desc {
+  font-size: 12px;
+  color: var(--text-soft, #5f5e5a);
+  line-height: 1.5;
+}
+.sp-card-desc code {
+  background: var(--bg-muted, #f5f4f0);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Badge de categoría ── */
+.sp-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg-muted, #f5f4f0);
+  color: var(--text-soft, #5f5e5a);
+}
+/* Badges de categoría: usan variables sev-* + vera-orange con fallback al
+   tono actual para light mode. Las versiones dark de las variables las
+   ajusta automáticamente brand.css. */
+.sp-badge--csv      { background: var(--sev-ok-bg);     color: var(--sev-ok); }
+.sp-badge--contrato { background: var(--vera-orange-100); color: var(--vera-orange-600); }
+/* No hay variable semántica para 'info/azul' en brand.css; uso blue-500
+   (#3B82F6) que da contraste 4.5+:1 en light Y dark contra el rgba bg. */
+.sp-badge--manual   { background: rgba(59, 130, 246, 0.12); color: #3B82F6; }
+.sp-badge--otro     { background: var(--bg-muted, #f5f4f0); color: var(--text-soft, #5f5e5a); }
+
+/* ── Acciones del card ── */
+.sp-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 0.5px solid var(--border-soft, #e5e4e0);
+  padding-top: 10px;
+}
+.sp-btn-row {
+  background: transparent;
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft, #5f5e5a);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sp-btn-row:hover {
+  background: var(--bg-muted, #f5f4f0);
+  color: var(--text-strong, #1a1a18);
+}
+.sp-btn-row--danger {
+  color: var(--sev-critico-text);
+  border-color: var(--sev-critico-border);
+}
+.sp-btn-row--danger:hover {
+  background: var(--sev-critico-bg);
+  color: var(--sev-critico-text);
+}
+
+/* ── Empty / Error / Loading ── */
+.sp-empty,
+.sp-error {
+  background: var(--bg-card, #fff);
+  border: 0.5px dashed var(--border-soft, #e5e4e0);
+  border-radius: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted, #888780);
+  font-size: 13px;
+}
+.sp-error { color: var(--sev-critico-text); border-color: var(--sev-critico-border); }
+
+/* ── Botón primario ── */
+.sp-btn-primary {
+  background: var(--vera-orange, #FF6428);
+  color: #fff;
+  border: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.sp-btn-primary:hover  { opacity: 0.9; }
+.sp-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sp-btn-secondary {
+  background: transparent;
+  color: var(--text-soft, #5f5e5a);
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sp-btn-secondary:hover { background: var(--bg-muted, #f5f4f0); }
+
+/* ── Flash toast ── */
+.sp-flash {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.sp-flash--ok    { background: var(--sev-ok-bg);      border: 0.5px solid var(--sev-ok-border);      color: var(--sev-ok); }
+.sp-flash--error { background: var(--sev-critico-bg); border: 0.5px solid var(--sev-critico-border); color: var(--sev-critico-text); }
+
+/* ── Modal: subir archivo ── */
+.sp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+.sp-modal {
+  background: var(--bg-card, #fff);
+  border-radius: 12px;
+  padding: 0;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+.sp-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 0.5px solid var(--border-soft, #e5e4e0);
+}
+.sp-modal-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.sp-modal-close {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  color: var(--text-muted, #888780);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.sp-form { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.sp-form-grupo { display: flex; flex-direction: column; gap: 4px; }
+.sp-form-grupo label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft, #5f5e5a);
+}
+.sp-form-grupo input,
+.sp-form-grupo select,
+.sp-form-grupo textarea {
+  padding: 8px 10px;
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  border-radius: 6px;
+  font-size: 13px;
+  background: var(--bg-card, #fff);
+  color: var(--text-strong, #1a1a18);
+  font-family: inherit;
+}
+.sp-form-grupo input[type="file"] {
+  padding: 6px;
+  font-size: 12px;
+}
+.sp-form-hint {
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  margin-top: 2px;
+}
+.sp-form-error {
+  background: var(--sev-critico-bg);
+  border: 0.5px solid var(--sev-critico-border);
+  color: var(--sev-critico-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.sp-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}

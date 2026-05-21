@@ -1,0 +1,82 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 20,
+      "includeFiles": "prompts/**"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/recordatorio-cron",
+      "schedule": "0 13 * * *"
+    }
+  ],
+  "rewrites": [
+    { "source": "/auth/magic", "destination": "/api/auth?op=magic-redirect" },
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/app/:path*", "destination": "/app.html" },
+    { "source": "/admin", "destination": "/app.html" },
+    { "source": "/admin/:path*", "destination": "/app.html" },
+    { "source": "/superadmin", "destination": "/app.html" },
+    { "source": "/superadmin/:path*", "destination": "/app.html" },
+    { "source": "/supervisor", "destination": "/app.html" },
+    { "source": "/supervisor/:path*", "destination": "/app.html" },
+    { "source": "/maestro", "destination": "/app.html" },
+    { "source": "/maestro/:path*", "destination": "/app.html" },
+    { "source": "/gerencia", "destination": "/app.html" },
+    { "source": "/gerencia/:path*", "destination": "/app.html" },
+    { "source": "/cliente", "destination": "/app.html" },
+    { "source": "/cliente/:path*", "destination": "/app.html" },
+    { "source": "/proveedor", "destination": "/app.html" },
+    { "source": "/proveedor/:path*", "destination": "/app.html" },
+    { "source": "/reset-password", "destination": "/app.html" },
+    { "source": "/reset-password/:path*", "destination": "/app.html" },
+    { "source": "/privacidad", "destination": "/privacidad.html" },
+    { "source": "/terminos",   "destination": "/terminos.html" },
+    { "source": "/cliente-onboarding", "destination": "/cliente-onboarding.html" },
+    { "source": "/datos-cliente", "destination": "/datos-cliente.html" },
+    { "source": "/firmar", "destination": "/firmar.html" }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ia-vera.com" }],
+      "destination": "https://ia-vera.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}

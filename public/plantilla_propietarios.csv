@@ -1,0 +1,4 @@
+codigo_vivienda,codigo_proyecto,direccion_vivienda,tipologia,fecha_entrega,nombre_propietario,rut_propietario,email_propietario,telefono_propietario,fecha_escritura
+A-101,P-001,Av. Apoquindo 1234 depto 101,2D2B,2026-08-15,Juan Pérez González,12.345.678-9,juan.perez@email.cl,+56 9 1111 1111,2026-09-02
+A-102,P-001,Av. Apoquindo 1234 depto 102,3D2B,2026-08-15,María Soto Reyes,15.678.234-5,maria.soto@email.cl,+56 9 2222 2222,2026-09-12
+B-201,P-002,Camino del Sol 500 casa 5,3D2B,2026-09-30,Pedro Rojas Ávila,18.456.789-K,pedro.rojas@email.cl,+56 9 3333 3333,2026-10-05

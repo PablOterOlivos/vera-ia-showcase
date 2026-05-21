@@ -1,0 +1,239 @@
+/* ── Vera.ia · OTGenerator ────────────────────────────────────────────────── */
+
+.ot-wrap {
+  margin-top: 6px;
+  padding: 14px 16px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+}
+.ot-wrap--generada {
+  border-color: rgba(22,163,74,.3);
+  background: color-mix(in srgb, #16a34a 4%, var(--bg-card));
+}
+
+.ot-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Checklist prerequisitos ──────────────────────────────────────────────── */
+.ot-prereqs {
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ot-prereqs-title {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.ot-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ot-check-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ot-check-item.ok    .ot-check-icon { background: rgba(22,163,74,.15); color: #16a34a; }
+.ot-check-item.pending .ot-check-icon { background: var(--bg-muted); color: var(--ink-400); border: 0.5px solid var(--border-200); }
+
+.ot-check-label {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.ot-check-item.ok .ot-check-label    { color: var(--text-strong); }
+.ot-check-item.pending .ot-check-label { color: var(--ink-400); }
+
+/* ── Preview OT ───────────────────────────────────────────────────────────── */
+.ot-preview {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ot-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--vera-orange) 7%, var(--bg-card));
+  border-bottom: 0.5px solid rgba(255,100,40,.2);
+}
+
+.ot-preview-num {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--vera-orange);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ot-preview-fecha {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ── Grid campos ──────────────────────────────────────────────────────────── */
+.ot-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.ot-preview-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 14px;
+  border-bottom: 0.5px solid var(--border-hairline);
+}
+.ot-preview-field:nth-child(odd):not(.ot-preview-field--wide) {
+  border-right: 0.5px solid var(--border-hairline);
+}
+.ot-preview-field--wide {
+  grid-column: 1 / -1;
+}
+
+.ot-pf-key {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-400);
+}
+
+.ot-pf-val {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.ot-pf-val--strong {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ot-materiales-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ot-materiales-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.ot-materiales-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  flex-shrink: 0;
+}
+
+/* ── Botón generar ────────────────────────────────────────────────────────── */
+.ot-btn-generar {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .01em;
+  transition: opacity .15s;
+}
+.ot-btn-generar:hover    { opacity: .9; }
+.ot-btn-generar:disabled { opacity: .5; cursor: default; }
+
+/* ── OT ya generada ───────────────────────────────────────────────────────── */
+.ot-generada-card {
+  padding: 11px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid rgba(22,163,74,.25);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ot-generada-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ot-generada-num {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: .04em;
+}
+
+.ot-generada-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(22,163,74,.12);
+  color: #16a34a;
+  border: 0.5px solid rgba(22,163,74,.3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.ot-generada-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ot-generada-meta span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ── Error ────────────────────────────────────────────────────────────────── */
+.ot-error {
+  font-size: 11.5px;
+  color: var(--sev-critico);
+  margin: 6px 14px 10px;
+}
+
+/* ── Dark mode ────────────────────────────────────────────────────────────── */
+html[data-theme="dark"] .ot-wrap--generada {
+  background: color-mix(in srgb, #16a34a 8%, var(--bg-card));
+}
+html[data-theme="dark"] .ot-preview-header {
+  background: color-mix(in srgb, var(--vera-orange) 10%, var(--bg-card));
+}

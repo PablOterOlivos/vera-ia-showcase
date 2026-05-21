@@ -1,0 +1,711 @@
+/* ── Vera.ia · ClientePanel (mobile-first) ────────────────────────────────── */
+
+.cp-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cp-root { max-width: 760px; }
+}
+@media (min-width: 1025px) {
+  .cp-root { max-width: 860px; }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.cp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.cp-header-left { display: flex; align-items: center; gap: 8px; }
+.cp-header-right { display: flex; align-items: center; gap: 10px; }
+
+.cp-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--vera-orange-100);
+  color: var(--vera-orange);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cp-btn-logout {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: 0.5px solid var(--border-200);
+  border-radius: 6px;
+  padding: 5px 11px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cp-btn-logout:hover { color: var(--text-strong); }
+
+/* ── Saludo ──────────────────────────────────────────────────────────────── */
+.cp-saludo {
+  padding: 18px 16px 12px;
+  border-bottom: 0.5px solid var(--border-hairline);
+}
+.cp-saludo-hi {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.cp-saludo-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ── Main / sections ─────────────────────────────────────────────────────── */
+.cp-main {
+  flex: 1;
+  padding: 16px 12px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cp-section { display: flex; flex-direction: column; gap: 10px; }
+
+.cp-section-titulo {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 4px;
+}
+
+.cp-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.cp-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  overflow: hidden;
+  /* Las cards son <a href> clickeables — display:block + decoración limpia */
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+}
+.cp-card:hover  { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05); }
+.cp-card:active { transform: scale(0.995); }
+.cp-card:focus-visible {
+  outline: 2px solid var(--vera-orange);
+  outline-offset: 2px;
+}
+
+.cp-card--accion {
+  border-color: var(--vera-orange);
+  box-shadow: 0 0 0 1px var(--vera-orange-100), 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.cp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px 6px;
+  gap: 10px;
+}
+
+.cp-card-folio {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vera-orange);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-estado {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 0.5px solid;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+/* Estados semánticos — alineados con los tokens --sev-* del manual de marca */
+.cp-estado--pendiente { background: var(--bg-muted);          color: var(--text-muted);      border-color: var(--border-200); }
+.cp-estado--progreso  { background: var(--sev-medio-bg);      color: var(--sev-medio);       border-color: var(--sev-medio-border); }
+.cp-estado--accion    { background: var(--vera-orange-100);   color: var(--vera-orange);     border-color: var(--vera-orange); }
+.cp-estado--cerrado   { background: var(--sev-ok-bg);         color: var(--sev-ok);          border-color: var(--sev-ok-border); }
+
+.cp-banner-accion {
+  margin: 6px 14px 8px;
+  padding: 8px 12px;
+  background: var(--vera-orange-100);
+  color: var(--vera-orange);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 0.5px dashed var(--vera-orange);
+}
+
+.cp-card-meta {
+  padding: 4px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cp-meta-row {
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.cp-meta-row--soft {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cp-descripcion {
+  margin: 8px 14px;
+  padding: 9px 11px;
+  background: var(--bg-muted);
+  border-radius: 7px;
+}
+.cp-descripcion-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+.cp-descripcion p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.cp-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px 12px;
+  border-top: 0.5px solid var(--border-hairline);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Estados (loading / error / empty) ───────────────────────────────────── */
+
+.cp-loading {
+  padding: 60px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cp-error {
+  padding: 16px;
+  background: var(--sev-critico-bg, rgba(185, 69, 69, 0.08));
+  color: var(--sev-critico, #b94545);
+  border: 0.5px solid var(--sev-critico-border, rgba(185, 69, 69, 0.3));
+  border-radius: 9px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.cp-error button {
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 0.5px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 8px;
+}
+.cp-empty-icon { font-size: 40px; }
+.cp-empty-titulo {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.cp-empty-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* ── Mini-dashboard (Sprint 10) ──────────────────────────────────────────── */
+.cp-dash {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+@media (max-width: 480px) {
+  /* En mobile estrecho hacemos 2x2 para que el texto quepa cómodo. */
+  .cp-dash { grid-template-columns: 1fr 1fr; }
+}
+.cp-dash-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+  text-align: center;
+}
+.cp-dash-card--info {
+  border-color: var(--sev-medio-border);
+}
+.cp-dash-card--alerta {
+  border-color: var(--vera-orange);
+  background: var(--vera-orange-100);
+}
+.cp-dash-card--link {
+  cursor: pointer;
+}
+.cp-dash-card--link:hover  { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05); }
+.cp-dash-card--link:active { transform: scale(0.98); }
+.cp-dash-card--link:focus-visible {
+  outline: 2px solid var(--vera-orange);
+  outline-offset: 2px;
+}
+.cp-dash-card--off {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.cp-dash-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.cp-dash-card--alerta .cp-dash-num { color: var(--vera-orange); }
+.cp-dash-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cp-dash-card--alerta .cp-dash-lbl { color: var(--vera-orange); }
+
+/* Truncar el label cuando es nombre de mantención largo */
+.cp-dash-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ── Widget de garantías LGUC ─────────────────────────────────────────── */
+.cp-garantias {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.cp-garantias-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.cp-garantias-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+.cp-garantias-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+.cp-garantias-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.cp-garantias-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cp-garantia {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-muted);
+  border-left: 3px solid var(--border-200);
+  font-size: 13px;
+}
+.cp-garantia--vigente { border-left-color: #639922; }
+.cp-garantia--pronto  { border-left-color: var(--vera-orange); }
+.cp-garantia--vencida { border-left-color: var(--vera-brick, #c0392b); opacity: 0.75; }
+.cp-garantia--na      { border-left-color: var(--border-200); }
+.cp-garantia-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.cp-garantia-label strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+.cp-garantia-plazo {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.cp-garantia-estado {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+.cp-garantia--vencida .cp-garantia-estado { color: var(--vera-brick, #c0392b); }
+.cp-garantia--pronto  .cp-garantia-estado { color: var(--vera-orange); }
+.cp-garantia--vigente .cp-garantia-estado { color: #639922; }
+.cp-garantias-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--border-200);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ── Manual del propietario ──────────────────────────────────────────────── */
+.cp-manual-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+.cp-manual-card:hover  { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05); }
+.cp-manual-card:active { transform: scale(0.995); }
+.cp-manual-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.cp-manual-body {
+  flex: 1;
+  min-width: 0;
+}
+.cp-manual-titulo {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+.cp-manual-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.cp-manual-arrow {
+  font-size: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Documentos técnicos del proyecto (Sprint 15.11) ─────────────────────── */
+.cp-doctec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cp-doctec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+}
+.cp-doctec-item:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-color: var(--vera-orange);
+}
+.cp-doctec-item:active { transform: scale(0.995); }
+.cp-doctec-item:disabled { opacity: 0.6; cursor: progress; }
+.cp-doctec-icono {
+  font-size: 22px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.cp-doctec-info { flex: 1; min-width: 0; }
+.cp-doctec-titulo {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.cp-doctec-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cp-doctec-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vera-orange);
+  flex-shrink: 0;
+}
+
+/* ── Card de mantenciones ────────────────────────────────────────────────── */
+.cp-mant-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+}
+.cp-mant-card:hover  { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05); }
+.cp-mant-card:active { transform: scale(0.995); }
+.cp-mant-card:focus-visible {
+  outline: 2px solid var(--vera-orange);
+  outline-offset: 2px;
+}
+.cp-mant-card--alerta {
+  border-color: var(--sev-medio-border);
+  background: var(--sev-medio-bg);
+}
+
+.cp-mant-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.cp-mant-body {
+  flex: 1;
+  min-width: 0;
+}
+.cp-mant-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+.cp-mant-sub {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.cp-mant-card--alerta .cp-mant-sub {
+  color: var(--sev-medio);
+  font-weight: 600;
+}
+.cp-mant-arrow {
+  font-size: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Próxima visita (Sprint 13.1) ────────────────────────────────────────── */
+.cp-visita {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cp-visita-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp-visita-emoji {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cp-visita-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-visita-fecha {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+  text-transform: capitalize;
+  line-height: 1.3;
+}
+
+.cp-visita-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cp-visita-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cp-visita-btn {
+  flex: 1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+  border: 0;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.cp-visita-btn--ghost {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+  border: 0.5px solid var(--border-hairline);
+}
+
+.cp-visita-btn--primary {
+  background: var(--vera-orange);
+  color: #fff;
+}
+
+.cp-visita-btn:hover  { opacity: 0.92; }
+.cp-visita-btn:active { transform: scale(0.99); }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.cp-footer {
+  padding: 14px 16px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 0.5px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.cp-footer-email {
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+/* ── Manual del propietario card ────────────────────────────────────── */
+.cp-manual-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-left: 3px solid var(--vera-orange);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.12s, transform 0.06s;
+}
+.cp-manual-card:hover {
+  background: var(--bg-muted);
+}
+.cp-manual-card:active {
+  transform: scale(0.99);
+}
+.cp-manual-icono {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cp-manual-body {
+  flex: 1;
+  min-width: 0;
+}
+.cp-manual-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 2px;
+}
+.cp-manual-sub {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.cp-manual-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vera-orange);
+  flex-shrink: 0;
+}

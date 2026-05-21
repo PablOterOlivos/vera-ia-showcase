@@ -1,0 +1,392 @@
+/* ── Vera.ia · ProcedimientoSelector ──────────────────────────────────────── */
+
+.ps-wrap {
+  margin-top: 6px;
+  padding: 14px 16px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+}
+
+.ps-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Modo tabs ────────────────────────────────────────────────────────────── */
+.ps-modo-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+}
+
+.ps-modo-tab {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-500);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .1s, color .1s;
+}
+.ps-modo-tab:hover   { background: var(--surface-50); color: var(--ink-700); }
+.ps-modo-tab.active  { background: var(--vera-orange); color: #fff; font-weight: 600; }
+
+/* ── Buscador ─────────────────────────────────────────────────────────────── */
+.ps-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+
+.ps-search-icon {
+  font-size: 13px;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.ps-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-family: inherit;
+}
+.ps-search-input::placeholder { color: var(--ink-300); }
+
+.ps-search-clear {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-400);
+  font-size: 11px;
+  padding: 0 2px;
+  line-height: 1;
+}
+.ps-search-clear:hover { color: var(--text-strong); }
+
+/* ── Hint partida ─────────────────────────────────────────────────────────── */
+.ps-partida-hint {
+  font-size: 11px;
+  color: var(--ink-400);
+  margin-bottom: 8px;
+}
+.ps-partida-hint strong { color: var(--vera-orange); }
+
+/* ── Lista de procedimientos ──────────────────────────────────────────────── */
+.ps-proc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.ps-proc-list::-webkit-scrollbar { width: 4px; }
+.ps-proc-list::-webkit-scrollbar-thumb { background: var(--border-200); border-radius: 4px; }
+
+.ps-empty {
+  font-size: 12px;
+  color: var(--ink-300);
+  text-align: center;
+  padding: 16px 0;
+  font-style: italic;
+}
+
+/* ── Tarjeta de procedimiento ─────────────────────────────────────────────── */
+.ps-proc-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ps-proc-card:hover {
+  border-color: var(--vera-orange);
+  box-shadow: 0 0 0 2px rgba(255,100,40,.08);
+}
+.ps-proc-card--sel {
+  border-color: var(--vera-orange);
+  background: color-mix(in srgb, var(--vera-orange) 6%, var(--bg-card));
+  box-shadow: 0 0 0 2px rgba(255,100,40,.12);
+}
+
+.ps-proc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ps-proc-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.3;
+  flex: 1;
+}
+
+.ps-proc-badges {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ps-complejidad {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 0.5px solid;
+  white-space: nowrap;
+}
+
+.ps-plazo,
+.ps-horas {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Toggle materiales ────────────────────────────────────────────────────── */
+.ps-proc-toggle {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 10.5px;
+  color: var(--ink-400);
+  padding: 0;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ps-proc-toggle:hover { color: var(--vera-orange); }
+
+.ps-materiales {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-material-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+
+.ps-material-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  flex-shrink: 0;
+}
+
+.ps-proc-check {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--vera-orange);
+}
+
+/* ── Confirmación ─────────────────────────────────────────────────────────── */
+.ps-confirm-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border-hairline);
+}
+
+.ps-btn-confirmar {
+  width: 100%;
+  padding: 9px 16px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity .15s;
+}
+.ps-btn-confirmar:hover    { opacity: .9; }
+.ps-btn-confirmar:disabled { opacity: .5; cursor: default; }
+
+/* ── Ya definido ──────────────────────────────────────────────────────────── */
+.ps-ya-definido {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--vera-orange) 6%, var(--bg-card));
+  border: 0.5px solid rgba(255,100,40,.25);
+  border-radius: 8px;
+}
+
+.ps-ya-nombre {
+  flex: 1;
+  min-width: 160px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ps-ya-materiales {
+  width: 100%;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ps-ya-plazo {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Guardado OK ──────────────────────────────────────────────────────────── */
+.ps-guardado-ok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(22,163,74,.08);
+  border: 0.5px solid rgba(22,163,74,.3);
+  border-radius: 8px;
+}
+
+.ps-guardado-icon {
+  font-size: 18px;
+  font-weight: 700;
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.ps-guardado-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ps-guardado-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Botón cambiar ────────────────────────────────────────────────────────── */
+.ps-btn-cambiar {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .15s, color .15s;
+}
+.ps-btn-cambiar:hover { border-color: var(--vera-orange); color: var(--vera-orange); }
+.ps-btn-cambiar:disabled { opacity: .5; cursor: default; }
+
+/* ── Formulario ad hoc ────────────────────────────────────────────────────── */
+.ps-adhoc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ps-field--sm { max-width: 160px; }
+
+.ps-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.ps-field-input,
+.ps-field-textarea {
+  padding: 7px 10px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color .15s;
+}
+.ps-field-input:focus,
+.ps-field-textarea:focus { border-color: var(--vera-orange); }
+.ps-field-input::placeholder,
+.ps-field-textarea::placeholder { color: var(--ink-300); }
+
+.ps-btn-guardar {
+  padding: 9px 16px;
+  background: var(--vera-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity .15s;
+  align-self: flex-start;
+}
+.ps-btn-guardar:hover    { opacity: .9; }
+.ps-btn-guardar:disabled { opacity: .5; cursor: default; }
+
+/* ── Error ────────────────────────────────────────────────────────────────── */
+.ps-error {
+  font-size: 11.5px;
+  color: #ef4444;
+  margin: 6px 0 0;
+}
+
+/* ── Dark mode tweaks ─────────────────────────────────────────────────────── */
+html[data-theme="dark"] .ps-proc-card--sel {
+  background: color-mix(in srgb, var(--vera-orange) 10%, var(--bg-card));
+}
+html[data-theme="dark"] .ps-ya-definido {
+  background: color-mix(in srgb, var(--vera-orange) 10%, var(--bg-card));
+}

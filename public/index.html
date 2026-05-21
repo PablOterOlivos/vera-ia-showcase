@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <!-- Viewport bloqueado a escala 1:1 — la app es una PWA mobile-first y
+       cualquier rescalado automático de iOS Safari (auto zoom-in al cargar,
+       zoom-in al hacer focus en inputs) genera la sensación de "se ve grande,
+       hay que alejar". minimum-scale=1 + maximum-scale=1 fuerza render exacto. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"/>
+  <meta name="theme-color" content="#FF6428"/>
+  <meta name="description" content="Vera.ia — atención al cliente inmobiliario con IA."/>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Vera.ia"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+
+  <!-- Fuentes de marca: Manrope (primaria · geométrica humanista, sustituta
+       de Nexa según manual v1.0) + JetBrains Mono. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+
+  <title>Vera.ia · Postventa</title>
+
+
+  <!-- PDF.js por CDN: no inflamos el bundle principal (~2 MB). El visor
+       referencia window.pdfjsLib. Si el CDN falla, PlanoViewer muestra
+       un estado de error. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <!--
+    Sprint 15.29 — Red de seguridad para magic link de Supabase Auth.
+    Si la URL trae #access_token=... pero el browser tiene un Service
+    Worker viejo (anterior a v12) que sirve un bundle JS sin el handler
+    de procesarHashMagicLink, el hash queda sin procesar y el usuario
+    aterriza en el Login normal. Detectamos eso acá, ANTES del bundle,
+    purgamos SW + caches viejos y recargamos para forzar bundle fresh.
+    Después de v12 + reload, el handler de src/index.js procesa el hash
+    normalmente y crea la sesión. Es idempotente: si no hay hash o no
+    es magiclink, no hace nada.
+  -->
+  <script>
+    (function () {
+      try {
+        var hash = window.location.hash || '';
+        if (hash.indexOf('access_token=') === -1) return;
+        if (hash.indexOf('type=magiclink') === -1 && hash.indexOf('type=recovery') === -1 &&
+            hash.indexOf('type=invite') === -1 && hash.indexOf('type=signup') === -1) return;
+
+        // Guard contra loop infinito de reloads.
+        var GUARD_KEY = 'vera_sw_purged_for_magiclink';
+        if (sessionStorage.getItem(GUARD_KEY) === '1') return;
+
+        // Si no hay SW registrado, no hay nada que purgar — el bundle se
+        // cargará fresh por la red. El handler de src/index.js procesará
+        // el hash con setSession().
+        if (!('serviceWorker' in navigator)) return;
+
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          if (!regs || regs.length === 0) return;
+          // Hay SW activo — purgamos todo y recargamos UNA vez.
+          Promise.all([
+            Promise.all(regs.map(function (r) { return r.unregister(); })),
+            'caches' in window
+              ? caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                })
+              : Promise.resolve()
+          ]).then(function () {
+            sessionStorage.setItem(GUARD_KEY, '1');
+            window.location.reload();
+          });
+        });
+      } catch (_) { /* swallow — el handler de src/index.js intentará igual */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

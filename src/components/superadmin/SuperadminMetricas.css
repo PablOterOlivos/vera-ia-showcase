@@ -1,0 +1,206 @@
+/* ── Vera.ia · Superadmin · Métricas SaaS (Sprint C2) ───────────────── */
+
+.sm-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── KPI cards ── */
+.sm-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) { .sm-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .sm-cards { grid-template-columns: 1fr; } }
+
+.sm-kpi {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sm-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.sm-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.sm-kpi-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.sm-kpi--accent .sm-kpi-value { color: var(--vera-orange); }
+.sm-kpi--warn   .sm-kpi-value { color: var(--sev-critico, #dc2626); }
+
+/* ── Card genérica ── */
+.sm-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.sm-card--full { grid-column: 1 / -1; }
+.sm-card-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sm-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.sm-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 900px) { .sm-grid-2 { grid-template-columns: 1fr; } }
+
+/* ── Donut con leyenda lateral ── */
+.sm-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sm-donut-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.sm-donut-legend li {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+.sm-donut-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sm-donut-name {
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sm-donut-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-size: 13px;
+}
+.sm-donut-pct {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+@media (max-width: 540px) {
+  .sm-donut-wrap { flex-direction: column; }
+  .sm-donut-wrap > div:first-child { width: 100% !important; }
+}
+
+/* ── Tabla ── */
+.sm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.sm-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 0.5px solid var(--border-200);
+  background: var(--bg-muted);
+  white-space: nowrap;
+}
+.sm-table td {
+  padding: 10px;
+  border-bottom: 0.5px solid var(--border-hairline);
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.sm-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Pills de estado */
+.sm-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+.sm-pill--ok    { background: rgba(16,185,129,0.10); color: #059669; }
+.sm-pill--trial { background: rgba(245,158,11,0.10); color: #b45309; }
+.sm-pill--mut   { background: var(--bg-muted);       color: var(--text-muted); }
+
+/* ── Pendientes ── */
+.sm-card--note {
+  background: rgba(255, 100, 40, 0.04);
+  border-left: 3px solid var(--vera-orange);
+}
+.sm-pendientes {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+.sm-pendientes code {
+  background: var(--bg-card);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--vera-orange);
+}
+
+.sm-loading, .sm-error, .sm-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.sm-error { color: var(--sev-critico, #dc2626); }

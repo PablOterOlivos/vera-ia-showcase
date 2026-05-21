@@ -1,0 +1,147 @@
+/* ── Vera.ia · GerenciaPanel ─────────────────────────────────────────────────
+   Layout centrado con tab bar inferior (paridad supervisor/maestro/cliente).
+
+   Estructura DOM:
+     .gp-root
+       ├─ .gp-header   (sticky top con backdrop blur)
+       ├─ .gp-content  (scroll natural; padding-bottom reservado para tab bar)
+       └─ .gp-tabbar   (fixed bottom centrada con backdrop blur)
+*/
+
+.gp-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg-app);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .gp-root { max-width: 760px; }
+}
+@media (min-width: 1025px) {
+  .gp-root { max-width: 860px; }
+}
+
+/* ── Header sticky con blur ─────────────────────────────────────────── */
+.gp-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+
+.gp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Content ────────────────────────────────────────────────────────── */
+.gp-content {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 12px;
+  padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px) + 14px);
+}
+
+@media (min-width: 641px) {
+  .gp-content { padding: 20px 24px; padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px) + 20px); }
+}
+
+/* ── Tab bar inferior (fixed, centrada en tablet/desktop) ─────────── */
+.gp-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(58px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg-card);
+  border-top: 0.5px solid var(--border-200);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  z-index: 100;
+  display: flex;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@media (min-width: 641px) {
+  .gp-tabbar {
+    max-width: 640px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 0.5px solid var(--border-200);
+    border-right: 0.5px solid var(--border-200);
+  }
+}
+@media (min-width: 1025px) {
+  .gp-tabbar { max-width: 860px; }
+}
+
+.gp-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-muted);
+  position: relative;
+  transition: color 0.12s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gp-tab-item:hover  { color: var(--text-soft); }
+.gp-tab-item:active { transform: scale(0.96); }
+
+.gp-tab-icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+.gp-tab-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.gp-tab-item.active {
+  color: var(--vera-orange);
+}
+.gp-tab-item.active .gp-tab-label { font-weight: 700; }
+.gp-tab-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 2.5px;
+  background: var(--vera-orange);
+  border-radius: 0 0 2px 2px;
+}
+
+.gp-loading-module {
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+html[data-theme="dark"] .gp-tab-item.active {
+  color: var(--vera-orange);
+}

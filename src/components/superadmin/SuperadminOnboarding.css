@@ -1,0 +1,389 @@
+/* ── Vera.ia · Superadmin Onboarding Wizard ───────────────────────────── */
+
+.ob-root {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1020px;
+  /* `min-width: 0` evita que los hijos con texto largo (stepper) fuercen
+     a `.ob-root` a expandirse más allá del padre flex. Sin esto, en
+     pantallas medianas el stepper se desbordaba del card del paso. */
+  min-width: 0;
+  width: 100%;
+}
+
+/* ── Stepper horizontal ──────────────────────────────────────────────── */
+.ob-stepper {
+  display: grid;
+  /* 5 pasos (Cliente, Admin, Proyectos, Supervisor, Resumen). Antes eran 6
+     pero los pasos 3 (proyecto) y 4 (CSV propietarios) se fusionaron en
+     'Proyectos'.
+
+     `minmax(0, 1fr)` (no `1fr`) es crítico: los items de grid tienen
+     `min-width: auto` por defecto, así que un texto largo en un step
+     fuerza al track a expandirse y el grid termina siendo más ancho
+     que el contenedor. Con `minmax(0, ...)` los tracks se contraen
+     correctamente y el ellipsis del desc funciona. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.ob-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.ob-step.active { opacity: 1; }
+.ob-step.done   { opacity: 0.85; }
+
+.ob-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  border: 0.5px solid var(--border-200);
+}
+.ob-step.active .ob-step-num {
+  background: var(--vera-orange);
+  color: #fff;
+  border-color: var(--vera-orange);
+}
+.ob-step.done .ob-step-num {
+  background: #10b981;
+  color: #fff;
+  border-color: #10b981;
+}
+
+.ob-step-info { display: flex; flex-direction: column; min-width: 0; }
+.ob-step-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ob-step-desc {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En pantallas <= 1100px las descripciones de los pasos no entran sin
+   verse apretadas. Mostramos solo la info (titulo + desc) del paso
+   activo; el resto colapsa a número + título únicamente. Sobre 1100px
+   se ven todos los pasos completos. */
+@media (max-width: 1100px) {
+  .ob-stepper { grid-template-columns: repeat(5, auto); }
+  .ob-step-desc { display: none; }
+  .ob-step.active .ob-step-desc { display: block; }
+}
+@media (max-width: 700px) {
+  .ob-step-info { display: none; }
+  .ob-step.active .ob-step-info { display: flex; }
+}
+
+/* ── Card del paso actual ─────────────────────────────────────────────── */
+.ob-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ob-titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ob-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Grid de campos ───────────────────────────────────────────────────── */
+.ob-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+@media (max-width: 600px) {
+  .ob-grid { grid-template-columns: 1fr; }
+}
+
+.ob-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ob-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.ob-field input,
+.ob-field select {
+  padding: 9px 12px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 6px;
+  background: var(--bg-app);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-family: inherit;
+}
+.ob-field input:focus,
+.ob-field select:focus {
+  outline: none;
+  border-color: var(--vera-orange);
+}
+.ob-field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Acciones ─────────────────────────────────────────────────────────── */
+.ob-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--border-hairline);
+}
+.ob-btn-primary {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.12s;
+}
+.ob-btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.ob-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.ob-btn-secondary {
+  padding: 9px 16px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ob-btn-secondary:hover {
+  background: var(--bg-muted);
+  color: var(--text-strong);
+}
+
+.ob-btn-link {
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-right: auto;
+}
+.ob-btn-link:hover { color: var(--vera-orange); text-decoration: underline; }
+
+/* ── Error ────────────────────────────────────────────────────────────── */
+.ob-error {
+  padding: 10px 14px;
+  background: var(--sev-critico-bg);
+  color: var(--sev-critico);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Resumen final ────────────────────────────────────────────────────── */
+.ob-resumen {
+  background: var(--bg-muted);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ob-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.ob-key {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.ob-val {
+  font-size: 13px;
+  color: var(--text-strong);
+  word-break: break-word;
+}
+.ob-val--mono {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--bg-card);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 0.5px solid var(--border-200);
+  display: inline-block;
+}
+.ob-row--password .ob-val {
+  display: flex;
+  align-items: center;
+}
+.ob-hr {
+  border: 0;
+  border-top: 0.5px solid var(--border-hairline);
+  margin: 4px 0;
+}
+
+@media (max-width: 600px) {
+  .ob-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.ob-pendientes {
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(255, 100, 40, 0.06);
+  border-left: 3px solid var(--vera-orange);
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* ── Paso 4 — CSV upload + preview ─────────────────────────────────── */
+.ob-csv-drop {
+  margin-top: 4px;
+}
+.ob-csv-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--bg-muted);
+  border: 1.5px dashed var(--border-200);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.ob-csv-label:hover {
+  border-color: var(--vera-orange);
+  background: rgba(255, 100, 40, 0.04);
+}
+.ob-csv-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+.ob-csv-text { flex: 1; }
+.ob-csv-text strong { color: var(--text-strong); }
+
+.ob-csv-preview {
+  background: var(--bg-app);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ob-csv-preview-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.ob-csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.ob-csv-table th {
+  text-align: left;
+  padding: 6px 8px;
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ob-csv-table td {
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--border-hairline);
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.ob-csv-help {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.ob-csv-help summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.ob-csv-help pre {
+  background: var(--bg-muted);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: ui-monospace, Menlo, monospace;
+  margin: 6px 0 0;
+  overflow-x: auto;
+}
+
+/* ── Indicador de progreso "Paso X de N" ─────────────────────────────── */
+.ob-progreso {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  background: var(--bg-muted);
+  border-radius: 6px;
+  display: inline-block;
+  align-self: flex-start;
+}
+.ob-progreso strong {
+  color: var(--vera-orange);
+  font-weight: 700;
+  font-size: 13px;
+}

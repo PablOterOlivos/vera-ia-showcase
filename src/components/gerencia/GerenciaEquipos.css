@@ -1,0 +1,362 @@
+/* ── Vera.ia · GerenciaEquipos ────────────────────────────────────────── */
+
+.ge-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Saludo */
+.ge-saludo { display: flex; flex-direction: column; gap: 4px; }
+.ge-saludo-titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ge-saludo-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Toolbar */
+.ge-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ge-periodo {
+  display: flex;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.ge-periodo-btn {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s, color 0.12s;
+}
+.ge-periodo-btn:hover { color: var(--text-soft); }
+.ge-periodo-btn.active {
+  background: var(--vera-orange);
+  color: #fff;
+}
+.ge-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ge-actualizado {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ge-btn-refresh {
+  width: 30px;
+  height: 30px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-soft);
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, transform 0.12s;
+}
+.ge-btn-refresh:hover:not(:disabled) {
+  background: var(--bg-muted);
+  color: var(--vera-orange);
+}
+.ge-btn-refresh:active:not(:disabled) { transform: rotate(180deg); }
+.ge-btn-refresh:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* KPIs resumen */
+.ge-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.ge-kpi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+}
+.ge-kpi-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+.ge-kpi-body { display: flex; flex-direction: column; min-width: 0; }
+.ge-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ge-kpi-label {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ge-kpi-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-300);
+}
+
+/* Tablas */
+.ge-tabla-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ge-tabla-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ge-tabla-titulo {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ge-tabla-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ge-tabla-wrap {
+  overflow-x: auto;
+}
+.ge-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.ge-tabla thead th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 8px 10px 8px 0;
+  border-bottom: 0.5px solid var(--border-200);
+  white-space: nowrap;
+}
+.ge-tabla tbody td {
+  padding: 10px 10px 10px 0;
+  border-bottom: 0.5px solid var(--border-hairline);
+  color: var(--text-strong);
+  vertical-align: middle;
+}
+.ge-tabla tbody tr:last-child td { border-bottom: 0; }
+.ge-tabla tbody tr:hover td { background: var(--bg-muted); }
+.ge-tabla .ge-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ge-tabla .ge-num-strong { font-weight: 700; }
+.ge-tabla .ge-esp {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Persona (avatar + nombre) */
+.ge-persona {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ge-persona-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 100, 40, 0.15);
+  color: var(--vera-orange);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ge-persona-nombre {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* Estrellas */
+.ge-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.ge-star {
+  font-size: 12px;
+  color: var(--border-200);
+}
+.ge-star--on { color: var(--vera-orange); }
+.ge-stars-num {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.ge-eval-none {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 11px;
+}
+
+/* Chip de eficiencia */
+.ge-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+}
+.ge-chip--ok  { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.ge-chip--mid { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.ge-chip--low { background: rgba(239, 68, 68, 0.15);  color: #ef4444; }
+.ge-chip--none {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Loading / error / empty */
+.ge-loading,
+.ge-error {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+.ge-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  gap: 8px;
+}
+.ge-empty-icon { font-size: 40px; line-height: 1; margin-bottom: 4px; }
+.ge-empty-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.ge-empty-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.ge-empty-text {
+  margin: 0;
+  padding: 16px;
+  font-size: 13px;
+  color: var(--ink-300);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Chart cards ──────────────────────────────────────────────────────── */
+/* Grid 2-col: los dos charts (CSAT y Carga) van lado a lado en desktop.
+   Implementado con Display: grid + grid-column 1fr 1fr aplicado al wrapper
+   inmediato. Para que los charts respondan: clase .ge-charts-row envuelve. */
+.ge-charts-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .ge-charts-row { grid-template-columns: 1fr; }
+}
+
+.ge-chart-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ge-chart-head { display: flex; flex-direction: column; gap: 2px; }
+.ge-chart-titulo {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.ge-chart-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Tooltip custom para charts */
+.ge-tt {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  min-width: 160px;
+}
+.ge-tt-label {
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 0.5px solid var(--border-hairline);
+}
+.ge-tt-rol {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 6px;
+}
+.ge-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.ge-tt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.ge-tt-name { color: var(--text-muted); }
+.ge-tt-val  { font-weight: 700; color: var(--text-strong); margin-left: auto; font-variant-numeric: tabular-nums; }

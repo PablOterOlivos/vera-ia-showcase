@@ -1,0 +1,228 @@
+/* Sprint 15.14 — Dashboard salud del sistema */
+
+.ss-root { max-width: 1100px; }
+
+.ss-loading,
+.ss-error {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.ss-error {
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+  border-radius: 8px;
+}
+.ss-error button {
+  display: block; margin: 12px auto 0;
+  padding: 6px 14px; border-radius: 6px;
+  border: 0.5px solid currentColor;
+  background: transparent; color: inherit;
+  cursor: pointer;
+}
+
+.ss-header {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ss-header h2 {
+  font-size: 20px; font-weight: 800;
+  color: var(--text-strong); margin: 0;
+}
+.ss-header-right {
+  display: flex; gap: 12px; align-items: center;
+}
+.ss-updated {
+  font-size: 12px; color: var(--text-muted);
+}
+.ss-refresh {
+  font-family: inherit;
+  font-size: 12.5px; font-weight: 700;
+  background: var(--bg-card, #fff);
+  color: var(--text-strong);
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ss-refresh:hover { background: var(--bg-muted, #fafaf7); }
+.ss-refresh:disabled { opacity: 0.5; cursor: progress; }
+
+/* ── Status cards (semáforos) ─────────────────────────────────────────── */
+.ss-grid-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.ss-status-card {
+  display: flex; gap: 14px;
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  border-radius: 12px;
+  padding: 16px 18px;
+  border-left-width: 4px;
+}
+.ss-status-ok      { border-left-color: #16a34a; }
+.ss-status-warn    { border-left-color: #d97706; }
+.ss-status-critico { border-left-color: #b91c1c; }
+.ss-status-icono { font-size: 32px; line-height: 1; }
+.ss-status-body { flex: 1; min-width: 0; }
+.ss-status-titulo {
+  font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.ss-status-valor {
+  font-size: 30px; font-weight: 800;
+  color: var(--text-strong); line-height: 1.1; margin-top: 2px;
+}
+.ss-status-unidad {
+  font-size: 11px; color: var(--text-muted);
+}
+.ss-status-sub {
+  font-size: 11px; color: var(--text-muted);
+  margin-top: 4px; line-height: 1.3;
+}
+
+/* ── KPIs secundarios ─────────────────────────────────────────────────── */
+.ss-section { margin-bottom: 24px; }
+.ss-section-title {
+  font-size: 13px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+.ss-grid-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.ss-kpi {
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.ss-kpi-valor {
+  font-size: 24px; font-weight: 800;
+  color: var(--text-strong); line-height: 1.1;
+}
+.ss-kpi-label {
+  font-size: 12px; color: var(--text-muted);
+  margin-top: 2px;
+}
+.ss-kpi-sub {
+  font-size: 11px; color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Gráfico de barras (errores serie 14d) ────────────────────────────── */
+.ss-chart-bars {
+  display: flex; align-items: flex-end;
+  gap: 6px;
+  height: 140px;
+  padding: 12px 14px 6px;
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  border-radius: 10px;
+}
+.ss-bar-col {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.ss-bar {
+  width: 80%;
+  min-height: 2px;
+  background: var(--vera-orange);
+  border-radius: 3px 3px 0 0;
+  position: relative;
+}
+.ss-bar[data-n="0"] {
+  background: rgba(0, 0, 0, 0.06);
+}
+.ss-bar:hover::after {
+  content: attr(data-n);
+  position: absolute;
+  bottom: 100%; left: 50%; transform: translateX(-50%);
+  background: var(--text-strong); color: #fff;
+  font-size: 10px; padding: 2px 6px; border-radius: 4px;
+  white-space: nowrap;
+}
+.ss-bar-label {
+  font-size: 9.5px; color: var(--text-muted);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Tabla de errores ─────────────────────────────────────────────────── */
+.ss-table {
+  width: 100%;
+  background: var(--bg-card, #fff);
+  border-collapse: collapse;
+  font-size: 12.5px;
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ss-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-muted, #fafaf7);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+}
+.ss-table td {
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+}
+.ss-table tbody tr:last-child td { border-bottom: 0; }
+.ss-table .ss-msg {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--text-strong);
+  word-break: break-word;
+}
+
+/* ── Top notif list ───────────────────────────────────────────────────── */
+.ss-top-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ss-top-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px;
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, var(--border-200, rgba(0,0,0,0.1)));
+  border-radius: 8px;
+}
+.ss-tipo-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-strong);
+}
+.ss-tipo-n {
+  font-size: 13px; font-weight: 700;
+  color: var(--vera-orange);
+}
+
+.ss-foot {
+  font-size: 11px; color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 24px;
+}
+.ss-foot code {
+  font-size: 10.5px;
+  background: var(--bg-muted, #fafaf7);
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin: 0 2px;
+}

@@ -1,0 +1,273 @@
+/* SuperadminCapacidad — estilos del módulo de monitoreo de plataformas */
+
+.sc-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 4px;
+}
+
+.sc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sc-titulo {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.sc-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft, #5f5e5a);
+  max-width: 760px;
+  line-height: 1.5;
+}
+
+.sc-btn-refresh {
+  background: transparent;
+  color: var(--text-soft, #5f5e5a);
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sc-btn-refresh:hover  { background: var(--bg-muted, #f5f4f0); }
+.sc-btn-refresh:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Grid de cards ── */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .sc-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Card ── */
+.sc-card {
+  background: var(--bg-card, #fff);
+  border: 0.5px solid var(--border-soft, #e5e4e0);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--border-soft, #e5e4e0);
+  background: linear-gradient(135deg, rgba(255, 100, 40, 0.03), transparent);
+}
+.sc-card-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+.sc-card-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.sc-plan {
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+}
+.sc-link-extern {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sc-link-extern:hover {
+  color: var(--vera-orange, #FF6428);
+  text-decoration: underline;
+}
+.sc-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Barra de uso ── */
+.sc-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-barra-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.sc-barra-label {
+  color: var(--text-soft, #5f5e5a);
+  font-weight: 500;
+}
+.sc-barra-pct {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sc-barra-track {
+  height: 8px;
+  background: var(--bg-muted, #f5f4f0);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sc-barra-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+/* Barras de uso: usan colores de marca + sev-* que tienen versión light Y
+   dark definida en brand.css, así el contraste se mantiene en ambos modos. */
+.sc-barra-fill--ok      { background: var(--sev-ok); }
+.sc-barra-fill--medio   { background: var(--sev-medio); }
+.sc-barra-fill--alto    { background: var(--vera-orange); }
+.sc-barra-fill--critico { background: var(--sev-critico); }
+
+/* Texto del % usa los mismos tokens semánticos. En dark mode las variables
+   sev-* apuntan a tonos más claros automáticamente. */
+.sc-pct--ok      { color: var(--sev-ok); }
+.sc-pct--medio   { color: var(--sev-medio); }
+.sc-pct--alto    { color: var(--vera-orange-600); }
+.sc-pct--critico { color: var(--sev-critico-strong); }
+
+.sc-barra-sub {
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  font-variant-numeric: tabular-nums;
+}
+.sc-barra-sub-mut { color: var(--text-muted, #888780); opacity: 0.7; }
+
+/* ── Stats grid (Anthropic, Namecheap) ── */
+.sc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.sc-stat {
+  background: var(--bg-muted, #f5f4f0);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-stat--accent {
+  background: rgba(255, 100, 40, 0.06);
+  border: 0.5px solid rgba(255, 100, 40, 0.2);
+}
+.sc-stat--alto {
+  background: rgba(255, 100, 40, 0.08);
+  border: 0.5px solid rgba(255, 100, 40, 0.3);
+}
+.sc-stat--critico {
+  background: var(--sev-critico-bg);
+  border: 0.5px solid var(--sev-critico-border);
+  color: var(--sev-critico-text);
+}
+.sc-stat-label {
+  font-size: 11px;
+  color: var(--text-muted, #888780);
+  font-weight: 500;
+}
+.sc-stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+  font-variant-numeric: tabular-nums;
+}
+.sc-stat-value--mono {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 14px;
+}
+.sc-stat--critico .sc-stat-value { color: var(--sev-critico-text); }
+
+/* ── Notas + details ── */
+.sc-nota {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--bg-muted, #f5f4f0);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-soft, #5f5e5a);
+}
+.sc-nota--mut { opacity: 0.75; font-size: 11px; }
+.sc-nota code,
+.sc-card-body code {
+  background: var(--bg-card, #fff);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.sc-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-soft, #5f5e5a);
+  font-weight: 500;
+  padding: 6px 0;
+}
+.sc-details summary:hover { color: var(--text-strong, #1a1a18); }
+
+/* ── Mini tabla ── */
+.sc-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.sc-mini-table th,
+.sc-mini-table td {
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--border-soft, #e5e4e0);
+  text-align: left;
+}
+.sc-mini-table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #888780);
+  font-weight: 600;
+}
+.sc-mini-table td {
+  color: var(--text-soft, #5f5e5a);
+}
+.sc-mini-table td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Empty / Error ── */
+.sc-empty,
+.sc-error {
+  background: var(--bg-card, #fff);
+  border: 0.5px dashed var(--border-soft, #e5e4e0);
+  border-radius: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted, #888780);
+  font-size: 13px;
+}
+.sc-error {
+  color: var(--sev-critico-text);
+  border-color: var(--sev-critico-border);
+  border-style: solid;
+  background: var(--sev-critico-bg);
+}

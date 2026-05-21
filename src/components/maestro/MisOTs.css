@@ -1,0 +1,457 @@
+/* ── Vera.ia · MisOTs (maestro) ──────────────────────────────────────────── */
+
+.mot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.mot-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.mot-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+
+.mot-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.mot-card-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mot-ot-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vera-orange);
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mot-estado {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 0.5px solid;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+.mot-estado--emitida    { background: rgba(59,130,246,.1);  color: #3b82f6; border-color: rgba(59,130,246,.3); }
+.mot-estado--ejecucion  { background: rgba(245,158,11,.1);  color: #d97706; border-color: rgba(245,158,11,.3); }
+.mot-estado--rechazado  { background: rgba(239,68,68,.1);   color: #ef4444; border-color: rgba(239,68,68,.3); }
+.mot-estado--qc         { background: rgba(236,72,153,.1);  color: #db2777; border-color: rgba(236,72,153,.3); }
+.mot-estado--entrega    { background: rgba(139,92,246,.1);  color: #7c3aed; border-color: rgba(139,92,246,.3); }
+.mot-estado--resuelta   { background: rgba(16,185,129,.1);  color: #10b981; border-color: rgba(16,185,129,.3); }
+
+.mot-card-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mot-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mot-chevron {
+  font-size: 10px;
+  color: var(--ink-400);
+}
+
+/* ── Summary ──────────────────────────────────────────────────────────────── */
+.mot-card-summary {
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mot-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mot-meta--supervisor {
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+.mot-procedimiento {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ── Detalle expandido ────────────────────────────────────────────────────── */
+.mot-card-detalle {
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--border-hairline);
+  background: var(--bg-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mot-det-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px;
+}
+
+.mot-det-key {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-400);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding-top: 1px;
+}
+
+.mot-det-val {
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.mot-det-materiales {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mot-materiales-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mot-materiales-list li {
+  font-size: 12px;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mot-materiales-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vera-orange);
+  flex-shrink: 0;
+}
+
+.mot-det-avance {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: rgba(59,130,246,.06);
+  border: 0.5px solid rgba(59,130,246,.2);
+  border-radius: 7px;
+}
+
+.mot-avance-texto {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mot-avance-fecha {
+  font-size: 10.5px;
+  color: var(--ink-400);
+}
+
+/* ── Acciones ─────────────────────────────────────────────────────────────── */
+.mot-acciones {
+  padding: 8px 14px 12px;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.mot-btn {
+  flex: 0 1 auto;
+  padding: 7px 16px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: opacity .15s, transform .1s;
+}
+.mot-btn:active { transform: scale(.98); }
+
+.mot-btn--iniciar    { background: var(--bg-muted); color: var(--text-strong); }
+.mot-btn--avance     { background: var(--bg-muted); color: var(--text-strong); }
+.mot-btn--termino    { background: var(--vera-orange); color: #fff; border-color: transparent; }
+.mot-btn--correccion { background: var(--bg-muted); color: var(--sev-critico); border-color: var(--sev-critico-border); }
+.mot-btn--qr         { background: var(--bg-muted); color: var(--text-strong); }
+.mot-btn--qr:hover   { background: var(--bg-100); }
+
+.mot-qc-espera {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 8px 0;
+  font-style: italic;
+}
+
+/* ── Modal ────────────────────────────────────────────────────────────────── */
+.mot-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+}
+
+.mot-modal {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: 16px 16px 0 0;
+  /* En mobile el modal puede crecer más alto que el viewport cuando aparece
+     el teclado iOS — debe poder scrollear sin que el footer quede oculto. */
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mot-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--border-hairline);
+}
+
+.mot-modal-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.mot-modal-close {
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--ink-400);
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.mot-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mot-modal-ot {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vera-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.mot-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.mot-textarea {
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  /* 16px mínimo en mobile evita zoom-in automático de iOS al hacer focus.
+     En desktop bajamos a 13px para coherencia visual. */
+  font-size: 16px;
+  color: var(--text-soft);
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+}
+.mot-textarea:focus { border-color: var(--vera-orange); }
+@media (min-width: 641px) {
+  .mot-textarea { font-size: 13px; }
+}
+
+.mot-modal-texto {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mot-termino-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mot-modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 20px;
+  /* Bottom-sheet pegado al fondo en mobile: respetar home indicator del
+     iPhone para que los botones no queden tapados. */
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  border-top: 0.5px solid var(--border-hairline);
+}
+
+.mot-btn-cancel {
+  flex: 1;
+  padding: 11px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 9px;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mot-btn-guardar {
+  flex: 2;
+  padding: 11px;
+  border: none;
+  border-radius: 9px;
+  background: var(--vera-orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mot-btn-guardar:disabled { opacity: .5; cursor: default; }
+
+.mot-btn-termino {
+  flex: 2;
+  padding: 11px;
+  border: none;
+  border-radius: 9px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mot-btn-termino:disabled { opacity: .5; cursor: default; }
+html[data-theme="dark"] .mot-btn-termino { background: #15803d; }
+
+/* ── Banner QC rechazado ─────────────────────────────────────────────────── */
+.mot-qc-rechazo {
+  margin: 0 14px 12px;
+  padding: 10px 13px;
+  background: var(--sev-critico-bg);
+  border: 0.5px solid var(--sev-critico-border);
+  border-radius: 8px;
+}
+
+.mot-qc-rechazo-titulo {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sev-critico);
+  margin-bottom: 5px;
+}
+
+.mot-qc-rechazo-obs {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Estados vacíos / loading / error ────────────────────────────────────── */
+.mot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.mot-empty-icon  { font-size: 40px; }
+.mot-empty-titulo { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+.mot-empty-sub   { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+.mot-loading {
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-400);
+  font-size: 13px;
+}
+
+.mot-error {
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--sev-critico);
+}
+.mot-error button {
+  margin-left: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+}
+
+/* ── Tablet ───────────────────────────────────────────────────────────────── */
+@media (min-width: 641px) {
+  /* Modal: bottom-sheet en móvil → centrado en tablet */
+  .mot-modal-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+  .mot-modal {
+    border-radius: 14px;
+    max-width: 560px;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+  /* Cards OT: más padding y grid de detalle más espacioso */
+  .mot-card-top    { padding: 14px 18px 10px; }
+  .mot-card-summary { padding: 0 18px 12px; }
+  .mot-card-detalle { padding: 12px 18px; }
+  .mot-acciones     { padding: 10px 18px 14px; }
+  .mot-det-row      { grid-template-columns: 130px 1fr; gap: 8px; }
+  .mot-qc-rechazo   { margin: 0 18px 12px; }
+}

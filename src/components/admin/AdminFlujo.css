@@ -1,0 +1,353 @@
+/* ── Vera.ia · AdminFlujo ─────────────────────────────────────────────────── */
+
+.af-root {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Cabecera ─────────────────────────────────────────────────────────────── */
+.af-page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.af-page-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin: 0 0 4px;
+  letter-spacing: -.01em;
+}
+.af-page-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Sección ──────────────────────────────────────────────────────────────── */
+.af-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.af-section-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.af-section-titulo {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin: 0;
+}
+.af-section-hint {
+  font-size: 11px;
+  color: var(--ink-300);
+  font-style: italic;
+}
+
+/* ── Estado badge ─────────────────────────────────────────────────────────── */
+.af-estado-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 0.5px solid;
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.af-estado-badge--sm {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Grid de estados ─────────────────────────────────────────────────────── */
+.af-estados-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Roles / actores ─────────────────────────────────────────────────────── */
+.af-actor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--actor-color, var(--ink-400));
+  padding: 2px 8px;
+  background: color-mix(in srgb, var(--actor-color, var(--ink-400)) 10%, var(--bg-card));
+  border: 0.5px solid color-mix(in srgb, var(--actor-color, var(--ink-400)) 30%, transparent);
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  flex-shrink: 0;
+}
+
+.af-roles-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.af-rol-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  border-left: 3px solid var(--actor-color, var(--border-200));
+}
+.af-rol-icon { font-size: 16px; }
+.af-rol-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ── Lista de fases ──────────────────────────────────────────────────────── */
+.af-fases-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.af-fase-arrow {
+  text-align: center;
+  font-size: 18px;
+  color: var(--ink-300);
+  line-height: 1;
+  padding: 4px 0;
+  user-select: none;
+}
+
+/* ── Fase ────────────────────────────────────────────────────────────────── */
+.af-fase {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 12px;
+  overflow: hidden;
+  border-top: 3px solid var(--fase-color, var(--border-200));
+}
+
+.af-fase-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+  transition: background .1s;
+}
+.af-fase-header:hover { background: var(--bg-muted); }
+
+.af-fase-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fase-color, var(--ink-400));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.af-fase-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.af-fase-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+.af-fase-icon { font-size: 16px; }
+.af-fase-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.af-fase-chevron {
+  font-size: 9px;
+  color: var(--ink-300);
+  flex-shrink: 0;
+  margin-top: 4px;
+  margin-left: 4px;
+}
+
+/* ── Body de la fase ─────────────────────────────────────────────────────── */
+.af-fase-body {
+  padding: 4px 16px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Conector entre pasos ────────────────────────────────────────────────── */
+.af-paso-connector {
+  width: 1px;
+  height: 14px;
+  background: var(--border-hairline);
+  margin: 0 0 0 18px;
+  flex-shrink: 0;
+}
+
+/* ── Paso ────────────────────────────────────────────────────────────────── */
+.af-paso {
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.af-paso--rechazo {
+  background: color-mix(in srgb, #db2777 5%, var(--bg-muted));
+  border-color: rgba(219,39,119,.25);
+}
+
+.af-paso-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.af-paso-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.af-paso-detalle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Loop banner ─────────────────────────────────────────────────────────── */
+.af-loop-banner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  background: rgba(219,39,119,.08);
+  border: 0.5px dashed rgba(219,39,119,.4);
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #db2777;
+  margin-top: 2px;
+}
+.af-loop-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ── Camino alternativo ──────────────────────────────────────────────────── */
+.af-alt-path {
+  border: 0.5px dashed var(--border-200);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg-card);
+  margin-top: 2px;
+}
+.af-alt-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.af-alt-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ink-300);
+}
+.af-alt-detalle {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Notas ────────────────────────────────────────────────────────────────── */
+.af-section--notas {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.af-notas-list {
+  margin: 0;
+  padding: 0 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.af-notas-list li {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.af-notas-list li strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* ── Dark mode ────────────────────────────────────────────────────────────── */
+html[data-theme="dark"] .af-actor-chip {
+  background: color-mix(in srgb, var(--actor-color, var(--ink-400)) 15%, var(--bg-card));
+}
+html[data-theme="dark"] .af-loop-banner {
+  background: rgba(219,39,119,.12);
+}
+
+/* ── Tablet ───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .af-root { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .af-page-title { font-size: 17px; }
+  .af-fase-header { padding: 12px 12px; }
+  .af-fase-body   { padding: 4px 12px 12px; }
+  .af-fase-nombre { font-size: 13px; }
+  .af-fase-desc   { font-size: 11.5px; }
+}

@@ -1,0 +1,4 @@
+codigo_proyecto,nombre,tipo,direccion,comuna,region,n_viviendas,fecha_entrega_estimada,observaciones
+P-001,Edificio Las Flores,edificio,Av. Apoquindo 1234,Las Condes,Región Metropolitana,48,2026-08-15,Torre única de 12 pisos
+P-002,Condominio Mirador,condominio,Camino del Sol 500,Lo Barnechea,Región Metropolitana,24,2026-09-30,18 casas + 6 departamentos
+P-003,Casa Vista al Mar,casa,Av. del Mar 850,Reñaca,Región de Valparaíso,1,2026-07-01,Casa individual

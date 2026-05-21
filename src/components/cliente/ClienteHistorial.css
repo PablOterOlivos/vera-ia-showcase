@@ -1,0 +1,175 @@
+/* ── Vera.ia · ClienteHistorial (mobile-first) ────────────────────────────── */
+
+.ch-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  max-width: 640px;
+  margin: 0 auto;
+}
+@media (min-width: 641px) and (max-width: 1024px) { .ch-root { max-width: 760px; } }
+@media (min-width: 1025px)                        { .ch-root { max-width: 860px; } }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.ch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border-200);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+}
+.ch-back {
+  background: none;
+  border: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.ch-back:hover { color: var(--text-strong); background: var(--bg-muted); }
+.ch-header-logo    { display: flex; align-items: center; flex-shrink: 0; }
+.ch-header-actions { display: flex; align-items: center; gap: 10px; }
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+.ch-main {
+  flex: 1;
+  padding: 18px 14px 32px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ch-intro { display: flex; flex-direction: column; gap: 4px; }
+.ch-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.ch-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.ch-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Card historial ──────────────────────────────────────────────────────── */
+.ch-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-left: 3px solid var(--sev-ok, #639922);
+  border-radius: 12px;
+  padding: 13px 14px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+.ch-card:hover  { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05); }
+.ch-card:active { transform: scale(0.995); }
+
+.ch-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.ch-card-folio {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vera-orange);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ch-card-estado {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--sev-ok-bg);
+  color: var(--sev-ok);
+  border: 0.5px solid var(--sev-ok-border);
+  white-space: nowrap;
+}
+
+.ch-card-meta { display: flex; flex-direction: column; gap: 3px; }
+.ch-meta-row       { font-size: 12.5px; color: var(--text-soft); }
+.ch-meta-row--soft { font-size: 12px;   color: var(--text-muted); }
+
+.ch-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--border-hairline);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ch-card-firma {
+  color: var(--sev-ok);
+  font-weight: 600;
+}
+
+/* ── Estados ─────────────────────────────────────────────────────────────── */
+.ch-loading {
+  padding: 60px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ch-error {
+  padding: 14px;
+  background: var(--sev-critico-bg, rgba(185, 69, 69, 0.08));
+  color: var(--sev-critico, #b94545);
+  border: 0.5px solid var(--sev-critico-border, rgba(185, 69, 69, 0.3));
+  border-radius: 9px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ch-error button {
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 0.5px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 0.5px dashed var(--border-200);
+  border-radius: 12px;
+}
+.ch-empty-icon { font-size: 36px; }
+.ch-empty-text { font-size: 13px; color: var(--text-muted); }

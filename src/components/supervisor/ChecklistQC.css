@@ -1,0 +1,359 @@
+/* ── Vera.ia · ChecklistQC ───────────────────────────────────────────────── */
+
+.qc-wrap {
+  margin-top: 6px;
+  padding: 14px 16px;
+  background: var(--bg-muted);
+  border: 0.5px solid var(--border-200);
+  border-radius: 10px;
+}
+
+.qc-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ── Progreso ─────────────────────────────────────────────────────────────── */
+.qc-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.qc-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.qc-progress-fill {
+  height: 100%;
+  background: var(--vera-orange);
+  border-radius: 20px;
+  transition: width .3s ease;
+  min-width: 0;
+}
+
+.qc-progress-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── Lista de items ───────────────────────────────────────────────────────── */
+.qc-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.qc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hairline);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  user-select: none;
+}
+.qc-item:hover { border-color: var(--vera-orange); }
+.qc-item--ok   {
+  border-color: rgba(22,163,74,.3);
+  background: color-mix(in srgb, #16a34a 5%, var(--bg-card));
+}
+
+.qc-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-200);
+  background: var(--bg-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, border-color .15s;
+  margin-top: 1px;
+}
+.qc-checkbox.checked {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.qc-check-mark {
+  font-size: 11px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qc-item-label {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.4;
+  flex: 1;
+}
+.qc-item--ok .qc-item-label { color: var(--text-strong); }
+
+/* ── Botones de decisión ──────────────────────────────────────────────────── */
+.qc-decisiones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.qc-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity .15s, transform .1s;
+  text-align: center;
+}
+.qc-btn:active { transform: scale(.98); }
+
+.qc-btn--aprobar {
+  background: #16a34a;
+  color: #fff;
+}
+.qc-btn--aprobar.disabled,
+.qc-btn--aprobar:disabled {
+  background: var(--bg-muted);
+  color: var(--ink-400);
+  border: 0.5px solid var(--border-200);
+  cursor: not-allowed;
+}
+
+.qc-btn--rechazar {
+  background: var(--bg-card);
+  color: #ef4444;
+  border: 0.5px solid rgba(239,68,68,.3);
+}
+.qc-btn--rechazar:hover { background: rgba(239,68,68,.06); }
+
+.qc-btn--cancel {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border: 0.5px solid var(--border-200);
+}
+
+.qc-btn--confirmar-ok {
+  background: #16a34a;
+  color: #fff;
+}
+.qc-btn--confirmar-ok:disabled { opacity: .5; cursor: default; }
+
+.qc-btn--confirmar-ko {
+  background: #ef4444;
+  color: #fff;
+}
+.qc-btn--confirmar-ko:disabled { opacity: .5; cursor: default; }
+
+/* ── Panel de confirmación ────────────────────────────────────────────────── */
+.qc-confirm {
+  padding: 12px;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.qc-confirm--aprobar {
+  background: rgba(22,163,74,.07);
+  border: 0.5px solid rgba(22,163,74,.25);
+}
+.qc-confirm--rechazar {
+  background: rgba(239,68,68,.05);
+  border: 0.5px solid rgba(239,68,68,.2);
+}
+
+.qc-confirm-texto {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.qc-confirm-btns {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
+}
+
+/* ── Textarea rechazo ─────────────────────────────────────────────────────── */
+.qc-obs-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.qc-obs-textarea {
+  padding: 9px 11px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .15s;
+}
+.qc-obs-textarea:focus { border-color: #ef4444; }
+
+/* ── Resultado (QC procesado) ─────────────────────────────────────────────── */
+.qc-resultado {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 9px;
+}
+.qc-resultado--ok {
+  background: rgba(22,163,74,.08);
+  border: 0.5px solid rgba(22,163,74,.3);
+}
+.qc-resultado--ko {
+  background: rgba(239,68,68,.07);
+  border: 0.5px solid rgba(239,68,68,.25);
+}
+
+.qc-resultado-icon { font-size: 18px; flex-shrink: 0; }
+
+.qc-resultado-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.qc-resultado-obs {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+/* ── Banner re-evaluación ─────────────────────────────────────────────────── */
+.qc-reeval-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(217,119,6,.08);
+  border: 0.5px solid rgba(217,119,6,.3);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.qc-reeval-banner--noobs {
+  background: rgba(59,130,246,.07);
+  border-color: rgba(59,130,246,.25);
+}
+
+.qc-reeval-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.qc-reeval-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+
+.qc-reeval-obs {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* ── Error ────────────────────────────────────────────────────────────────── */
+.qc-error {
+  font-size: 11.5px;
+  color: #ef4444;
+  margin: 6px 0 0;
+}
+
+/* ── Eval supervisor → maestro (G9) ─────────────────────────────────── */
+.qc-eval-block {
+  margin: 10px 0 12px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-200);
+  border-radius: 8px;
+}
+.qc-eval-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+}
+.qc-eval-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.qc-eval-star {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--border-200);
+  padding: 2px 4px;
+  transition: color 0.12s;
+}
+.qc-eval-star:hover { color: #f59e0b; }
+.qc-eval-star--on { color: #f59e0b; }
+.qc-eval-stars-label {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botón secundario (Reenviar a ejecución tras QC rechazo) */
+.qc-btn--secondary {
+  background: var(--bg-card);
+  color: var(--text-strong);
+  border: 0.5px solid var(--border-200);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.qc-btn--secondary:hover { background: var(--bg-muted); border-color: var(--vera-orange); }
+.qc-btn--secondary:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Dark mode ────────────────────────────────────────────────────────────── */
+html[data-theme="dark"] .qc-item--ok {
+  background: color-mix(in srgb, #16a34a 8%, var(--bg-card));
+}
+html[data-theme="dark"] .qc-confirm--aprobar {
+  background: color-mix(in srgb, #16a34a 10%, var(--bg-card));
+}
+html[data-theme="dark"] .qc-confirm--rechazar {
+  background: color-mix(in srgb, #ef4444 8%, var(--bg-card));
+}

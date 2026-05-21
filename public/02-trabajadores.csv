@@ -1,0 +1,8 @@
+nombre_completo,email,rol,especialidad,telefono,activo
+María Pérez Soto,maria.perez@constructora.cl,admin,,+56 9 1234 5678,si
+Pedro Ramírez Soto,pedro.ramirez@constructora.cl,supervisor,General,+56 9 2345 6789,si
+Ana Vásquez Rojas,ana.vasquez@constructora.cl,supervisor,Sanitario,+56 9 3456 7890,si
+José López Castro,jose.lopez@constructora.cl,maestro,Eléctrico,+56 9 4567 8901,si
+Luis Soto Martínez,luis.soto@constructora.cl,maestro,Sanitario,+56 9 5678 9012,si
+Carlos Vega Pino,carlos.vega@constructora.cl,maestro,Carpintería,+56 9 6789 0123,si
+Felipe Ossandón Lira,felipe.ossandon@constructora.cl,gerencia,,+56 9 7890 1234,si

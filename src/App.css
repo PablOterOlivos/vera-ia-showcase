@@ -1,0 +1,101 @@
+.app-header {
+  background: var(--bg-card, #fff);
+  border-bottom: 0.5px solid var(--border-200);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-logo { font-size: 14px; font-weight: 500; color: var(--ink-900); letter-spacing: -.02em; }
+.app-logo span { color: var(--ink-400); font-weight: 400; }
+/* Header usuario + logout */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.header-nombre {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-900);
+  line-height: 1;
+}
+.header-inmobiliaria {
+  font-size: 10px;
+  color: var(--ink-400);
+  line-height: 1;
+}
+.btn-logout {
+  padding: 5px 12px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  font-size: 12px;
+  color: var(--ink-400);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-logout:hover {
+  background: var(--surface-50);
+  color: var(--ink-900);
+}
+.btn-admin-link {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--vera-orange);
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .01em;
+  transition: background 0.15s;
+}
+.btn-admin-link:hover { background: var(--vera-orange-600); }
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-right: 6px;
+  border: 0.5px solid var(--border-200);
+  border-radius: 6px;
+  background: var(--bg-card, #fff);
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-theme-toggle:hover {
+  background: var(--surface-50);
+  color: var(--ink-900);
+}
+/* ── Responsive: <=900px ──────────────────────────────────────────────────
+   Header simplificado: logo a la izquierda, info de usuario a la derecha.
+   En móvil el logo se encoge y la info de usuario colapsa a iniciales. */
+@media (max-width: 900px) {
+  .app-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .header-user-info { display: none; }
+  .app-logo { font-size: 13px; }
+  .btn-logout { padding: 4px 10px; font-size: 11px; }
+}
+
+/* <=480px: ultra-compacto */
+@media (max-width: 480px) {
+  .app-header { padding: 8px 10px; }
+}

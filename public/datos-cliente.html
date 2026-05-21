@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Completar datos de tu empresa · Vera.ia</title>
+<link rel="icon" href="/vera.png" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #FF6428;
+    --orange-soft: #FFF0EA;
+    --cream: #F5EDE0;
+    --ink: #1A1814;
+    --ink-soft: #3a3530;
+    --ink-muted: #6B6560;
+    --border: rgba(26,24,20,0.10);
+    --green: #16a34a;
+    --green-soft: rgba(22,163,74,0.10);
+    --yellow: #d97706;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fafaf7; color: var(--ink);
+    line-height: 1.65; min-height: 100vh; padding-bottom: 60px;
+  }
+  .cover {
+    background: var(--orange); color: #fff;
+    padding: 50px 56px 40px; position: relative; overflow: hidden;
+  }
+  .cover-blob {
+    position: absolute; right: -100px; top: -100px;
+    width: 320px; height: 320px;
+    background: rgba(245,237,224,0.12);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  }
+  .cover-content { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+  .cover-tag {
+    display: inline-block; background: rgba(245,237,224,0.18); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .cover h1 { font-size: 28px; font-weight: 800; line-height: 1.18; letter-spacing: -0.4px; margin-bottom: 6px; }
+  .cover-sub { font-size: 14px; color: rgba(255,255,255,0.92); max-width: 600px; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 28px 28px 0; }
+
+  .estado-screen {
+    text-align: center; padding: 70px 32px; color: var(--ink-muted);
+  }
+  .estado-screen h2 { color: var(--ink); margin-bottom: 14px; }
+  .spinner {
+    width: 36px; height: 36px; border: 3px solid var(--border);
+    border-top-color: var(--orange); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .alerta {
+    background: var(--orange-soft); border-left: 3px solid var(--orange);
+    padding: 12px 16px; border-radius: 8px; margin-bottom: 24px;
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.55;
+  }
+  .alerta strong { color: var(--ink); }
+
+  .estado-completo {
+    background: var(--green-soft); border-left: 3px solid var(--green);
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 24px;
+    font-size: 14px; color: var(--ink-soft); line-height: 1.55;
+  }
+  .estado-completo strong { color: var(--green); }
+
+  section.bloque {
+    background: #fff; border-radius: 12px;
+    padding: 22px 26px; margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    border: 0.5px solid var(--border);
+  }
+  section.bloque h3 {
+    font-size: 15px; font-weight: 700; color: var(--ink);
+    margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+  }
+  section.bloque .desc {
+    font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .grid .full { grid-column: 1 / -1; }
+
+  label.field {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  label.field span {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  }
+  label.field input,
+  label.field select,
+  label.field textarea {
+    padding: 9px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+    background: #fff; color: var(--ink);
+    width: 100%;
+  }
+  label.field input:focus,
+  label.field select:focus,
+  label.field textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,100,40,0.15);
+  }
+  label.field .hint {
+    font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;
+  }
+  label.field.requerido span::after {
+    content: ' *'; color: var(--orange);
+  }
+
+  .acciones {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    position: sticky; bottom: 0;
+    background: #fafaf7;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+  }
+  /* Cuando la barra de acciones solo lleva el botón Volver (sin botón
+     primario tipo Guardar), lo alineamos a la izquierda. */
+  .acciones.acciones-solo { justify-content: flex-start; }
+  .btn-primary {
+    background: var(--orange); color: #fff; border: 0;
+    padding: 12px 24px; font-size: 14px; font-weight: 700;
+    border-radius: 8px; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary:hover { background: #e0551f; }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .error-msg {
+    background: #fef2f2; color: #b91c1c; border-left: 3px solid #b91c1c;
+    padding: 10px 14px; border-radius: 6px; margin-top: 12px;
+    font-size: 13px;
+  }
+
+  footer {
+    text-align: center; font-size: 11.5px; color: var(--ink-muted);
+    padding: 20px 28px; margin-top: 30px;
+  }
+  footer a { color: var(--orange); }
+
+  /* ====== Cards de planillas y firma ====== */
+  section.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+  }
+  section.card h3 {
+    font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 6px;
+  }
+  section.card .desc {
+    font-size: 13px; color: var(--ink-muted); margin-bottom: 18px;
+  }
+
+  .upload-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .upload-label {
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--cream);
+    border: 1.5px dashed rgba(26,24,20,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .upload-label:hover {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+  }
+  .upload-label.uploading {
+    opacity: 0.6; pointer-events: none;
+  }
+  .upload-icon { font-size: 20px; }
+  .upload-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .upload-hint { font-size: 11.5px; color: var(--ink-muted); }
+
+  .progress-bar {
+    height: 6px; background: rgba(26,24,20,0.08); border-radius: 3px;
+    overflow: hidden; margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%; background: var(--orange);
+    width: 0%; transition: width 0.2s;
+  }
+  .progress-text {
+    font-size: 12.5px; color: var(--ink-muted); font-weight: 600;
+  }
+
+  .docs-lista {
+    display: flex; flex-direction: column; gap: 8px;
+    margin-top: 10px;
+  }
+  .docs-empty {
+    text-align: center; padding: 24px; color: var(--ink-muted);
+    font-size: 13px; font-style: italic;
+  }
+  .doc-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    background: #fafaf7;
+  }
+  .doc-item .doc-icon { font-size: 18px; }
+  .doc-item .doc-info { flex: 1; min-width: 0; }
+  .doc-item .doc-nombre {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .doc-item .doc-meta {
+    font-size: 11.5px; color: var(--ink-muted); margin-top: 1px;
+  }
+  .doc-item .doc-acciones { display: flex; gap: 6px; }
+  .doc-item .doc-btn {
+    font-size: 11.5px; padding: 5px 10px;
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: 6px; cursor: pointer; font-family: inherit;
+    color: var(--ink); font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .doc-item .doc-btn:hover { background: var(--cream); }
+  .doc-item .doc-btn-verif {
+    background: var(--orange); color: #fff; border-color: var(--orange);
+  }
+  .doc-item .doc-btn-verif:hover { background: #e0551f; }
+  .doc-item .doc-btn-replace {
+    background: #fff; color: var(--ink-soft);
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+  }
+  .doc-item .doc-btn-replace:hover {
+    background: var(--cream); border-color: var(--orange); color: var(--orange);
+  }
+
+  .doc-badge {
+    font-size: 10.5px; padding: 3px 8px; border-radius: 100px;
+    font-weight: 700; letter-spacing: 0.02em;
+  }
+  .doc-badge-pendiente { background: rgba(217,119,6,0.12); color: #92400e; }
+  .doc-badge-verif-vera { background: rgba(59,130,246,0.12); color: #1d4ed8; }
+  .doc-badge-verif-cliente { background: rgba(99,102,241,0.12); color: #4338ca; }
+  .doc-badge-aprobado { background: var(--green-soft); color: var(--green); }
+  .doc-badge-rechazado { background: rgba(239,68,68,0.12); color: #b91c1c; }
+
+  /* Firma */
+  .firma-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .firma-card {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none; color: inherit;
+    transition: all 0.15s;
+  }
+  .firma-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 12px rgba(255,100,40,0.08);
+    transform: translateY(-1px);
+  }
+  /* Card bloqueada cuando el documento ya está firmado/aceptado */
+  .firma-card.firmado {
+    background: rgba(22,163,74,0.04);
+    border-color: rgba(22,163,74,0.30);
+    cursor: default;
+    pointer-events: none; /* el contenedor no clickea; el botón descargar sí */
+  }
+  .firma-card.firmado:hover {
+    border-color: rgba(22,163,74,0.40);
+    box-shadow: none;
+    transform: none;
+  }
+  .firma-card.firmado .firma-icon::after {
+    content: '✓';
+    position: relative;
+    margin-left: 4px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .firma-card-head { display: flex; align-items: center; gap: 12px; }
+  .firma-icon { font-size: 24px; }
+  .firma-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .firma-sub { font-size: 11.5px; color: var(--ink-muted); }
+  .firma-estado {
+    font-size: 11.5px; padding: 4px 10px; border-radius: 100px;
+    background: rgba(217,119,6,0.12); color: #92400e;
+    font-weight: 700; align-self: flex-start;
+  }
+  .firma-estado.firmado {
+    background: var(--green-soft); color: var(--green);
+  }
+  /* Botón descargar PDF dentro de la card firmada */
+  .firma-pdf-btn {
+    display: none; /* JS lo muestra cuando hay storage_path */
+    align-items: center; gap: 6px;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 6px 12px;
+    background: #fff;
+    border: 0.5px solid var(--green);
+    border-radius: 8px;
+    color: var(--green);
+    font-size: 12px; font-weight: 700;
+    text-decoration: none;
+    pointer-events: auto; /* habilita el clic aunque la card padre tenga pointer-events:none */
+    transition: all 0.15s;
+  }
+  .firma-pdf-btn:hover {
+    background: var(--green);
+    color: #fff;
+  }
+  .firma-pdf-btn.disponible { display: inline-flex; }
+  .firma-note {
+    margin-top: 14px; font-size: 12px; color: var(--ink-muted);
+    background: var(--cream); padding: 10px 14px;
+    border-radius: 8px;
+  }
+
+  /* ====== Menú principal (3 secciones) ====== */
+  .menu-intro {
+    font-size: 14px; color: var(--ink-muted);
+    margin-bottom: 22px; line-height: 1.6;
+  }
+  .menu-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .menu-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 22px;
+    cursor: pointer; font-family: inherit;
+    text-align: left;
+    transition: all 0.18s;
+    min-height: 200px;
+  }
+  .menu-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 100, 40, 0.10);
+  }
+  .menu-card-icon { font-size: 32px; margin-bottom: 4px; }
+  .menu-card-title {
+    font-size: 17px; font-weight: 800; color: var(--ink);
+  }
+  .menu-card-desc {
+    font-size: 13px; color: var(--ink-muted);
+    line-height: 1.5; flex: 1;
+  }
+  .menu-card-estado {
+    font-size: 11.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(217, 119, 6, 0.10); color: var(--yellow);
+    align-self: flex-start;
+  }
+  .menu-card-estado.ok {
+    background: var(--green-soft); color: var(--green);
+  }
+
+  /* Volver al menú */
+  .btn-volver-vista {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 700;
+    background: #fff;
+    border: 1.5px solid var(--orange);
+    color: var(--orange);
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: all 0.15s;
+    box-shadow: 0 2px 6px rgba(255, 100, 40, 0.10);
+  }
+  .btn-volver-vista:hover {
+    background: var(--orange); color: #fff;
+    transform: translateX(-2px);
+    box-shadow: 0 4px 12px rgba(255, 100, 40, 0.25);
+  }
+
+  /* ====== Sub-tabs Operativos / Técnicos ====== */
+  .subtabs {
+    display: flex; gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .subtab {
+    background: transparent; border: 0;
+    padding: 10px 16px;
+    font-size: 13.5px; font-weight: 700;
+    color: var(--ink-muted);
+    cursor: pointer; font-family: inherit;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .subtab:hover { color: var(--ink); }
+  .subtab.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  /* ====== Planillas operativas (descargar + subir) ====== */
+  .planilla-grupo {
+    font-size: 12.5px; font-weight: 800; color: var(--ink-soft);
+    margin: 18px 0 8px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .planilla-grupo:first-of-type { margin-top: 6px; }
+  .planilla-row {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .planilla-item {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--cream);
+    border-radius: 10px;
+    border: 0.5px solid var(--border);
+  }
+  .planilla-info {
+    display: flex; align-items: center; gap: 12px;
+    flex: 1; min-width: 0;
+  }
+  .planilla-icon { font-size: 22px; }
+  .planilla-title {
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+  }
+  .planilla-hint {
+    font-size: 11.5px; color: var(--ink-muted);
+  }
+  .planilla-actions {
+    display: flex; gap: 6px;
+  }
+  .btn-desc, .btn-subir {
+    display: inline-flex; align-items: center;
+    font-size: 12.5px; font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer; font-family: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-desc {
+    background: #fff; color: var(--ink);
+    border: 0.5px solid var(--border);
+  }
+  .btn-desc:hover { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+  .btn-subir {
+    background: var(--orange); color: #fff;
+    border: 0;
+  }
+  .btn-subir:hover { background: #e0551f; }
+  .btn-subir.uploading { opacity: 0.6; pointer-events: none; }
+
+  /* ====== Documentos técnicos del proyecto ====== */
+  .tecnico-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .tecnico-item {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 6px;
+    padding: 16px 12px;
+    background: var(--cream);
+    border: 1px dashed rgba(26, 24, 20, 0.20);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tecnico-item:hover {
+    border-color: var(--orange);
+    border-style: solid;
+    background: var(--orange-soft);
+  }
+  .tecnico-item.uploading { opacity: 0.6; pointer-events: none; }
+  .tecnico-icon { font-size: 24px; }
+  .tecnico-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .tecnico-hint { font-size: 10.5px; color: var(--ink-muted); }
+
+  /* ====== Modal vista previa (Sprint 15.22) ====== */
+  .preview-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .preview-card {
+    background: #fff;
+    width: 100%; max-width: 960px;
+    height: calc(100vh - 48px); max-height: 900px;
+    border-radius: 14px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.30);
+  }
+  .preview-header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--cream);
+  }
+  .preview-titulo {
+    font-size: 14px; font-weight: 800; color: var(--ink);
+  }
+  .preview-sub {
+    font-size: 11.5px; color: var(--ink-muted); margin-top: 2px;
+  }
+  .preview-actions { display: flex; gap: 8px; align-items: center; }
+  .preview-btn-desc {
+    font-size: 12.5px; font-weight: 700;
+    color: var(--orange);
+    background: #fff;
+    border: 1px solid var(--orange);
+    padding: 7px 14px; border-radius: 8px;
+    text-decoration: none;
+  }
+  .preview-btn-desc:hover {
+    background: var(--orange); color: #fff;
+  }
+  .preview-btn-cerrar {
+    background: transparent; border: 0;
+    font-size: 18px; cursor: pointer; line-height: 1;
+    color: var(--ink-muted); padding: 4px 8px;
+  }
+  .preview-btn-cerrar:hover { color: var(--ink); }
+
+  .preview-body {
+    flex: 1; overflow: auto;
+    background: #fafaf7;
+    display: flex; flex-direction: column;
+  }
+  .preview-body iframe {
+    width: 100%; height: 100%; flex: 1;
+    border: 0;
+  }
+  .preview-body img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+    margin: auto;
+  }
+  .preview-csv-wrap {
+    padding: 16px 20px;
+  }
+  .preview-csv-info {
+    font-size: 12px; color: var(--ink-muted); margin-bottom: 10px;
+  }
+  .preview-csv-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 12.5px;
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .preview-csv-table th {
+    text-align: left;
+    background: var(--cream);
+    padding: 8px 10px;
+    font-weight: 700; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    border-bottom: 0.5px solid var(--border);
+    white-space: nowrap;
+  }
+  .preview-csv-table td {
+    padding: 8px 10px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .preview-csv-table tbody tr:last-child td { border-bottom: 0; }
+  .preview-csv-table tbody tr:hover { background: var(--cream); }
+  .preview-cargando, .preview-fallback {
+    padding: 60px 30px; text-align: center; color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 40px 24px 32px; }
+    .cover h1 { font-size: 22px; }
+    main { padding: 18px 18px 0; }
+    .grid { grid-template-columns: 1fr; }
+    section.bloque { padding: 18px 20px; }
+    .upload-row { grid-template-columns: 1fr; }
+    .firma-row { grid-template-columns: 1fr; }
+    .menu-cards { grid-template-columns: 1fr; }
+    .planilla-item { flex-direction: column; align-items: stretch; }
+    .planilla-actions { justify-content: flex-end; }
+    .tecnico-grid { grid-template-columns: repeat(2, 1fr); }
+    .preview-overlay { padding: 0; }
+    .preview-card { height: 100vh; max-height: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading" class="estado-screen">
+  <div class="spinner"></div>
+  <h2>Cargando…</h2>
+</div>
+
+<div id="error-screen" class="estado-screen" style="display:none;">
+  <div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+  <h2 id="error-title">Enlace inválido</h2>
+  <p id="error-msg">Pídele al equipo de Vera un nuevo enlace.</p>
+</div>
+
+<div id="contenido" style="display:none;">
+  <header class="cover">
+    <div class="cover-blob"></div>
+    <div class="cover-content">
+      <span class="cover-tag" id="cover-tag">Onboarding</span>
+      <h1 id="cover-h1">Completa los datos de tu empresa</h1>
+      <p class="cover-sub" id="cover-sub">Estos datos se usan para personalizar el DPA, contratos y comunicaciones legales de tu cuenta en Vera.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ VISTA DATOS EMPRESA ============ -->
+    <div id="vista-datos" class="vista" style="display:none;">
+
+    <div id="estado-completo-box" class="estado-completo" style="display:none;">
+      <strong>✓ Datos guardados.</strong>
+      Si necesitas modificar algo, puedes volver a guardar las veces que quieras desde este mismo link. El equipo de Vera lo verá actualizado en su panel.
+    </div>
+
+    <div class="alerta">
+      <strong>Tip:</strong> los datos con asterisco (<span style="color:var(--orange);">*</span>) son obligatorios. El resto los puedes dejar en blanco si todavía no los tienes definidos — los completas después volviendo al mismo link.
+    </div>
+
+    <form id="form">
+      <section class="bloque">
+        <h3>🏢 Datos de la empresa</h3>
+        <p class="desc">Cómo se identifica formalmente tu organización.</p>
+        <div class="grid">
+          <label class="field requerido full">
+            <span>Razón social completa</span>
+            <input name="nombre_empresa" type="text" placeholder="Empresa Constructora XYZ SA" required maxlength="200"/>
+            <span class="hint">El nombre legal exacto que aparece en tu RUT.</span>
+          </label>
+          <label class="field requerido">
+            <span>RUT de la empresa</span>
+            <input name="rut_empresa" type="text" placeholder="76.123.456-7" required maxlength="14"/>
+          </label>
+          <label class="field">
+            <span>Sitio web</span>
+            <input name="sitio_web" type="text" placeholder="https://empresa.cl"/>
+          </label>
+          <label class="field full">
+            <span>Dirección legal</span>
+            <input name="direccion" type="text" placeholder="Av. Apoquindo 1234, Oficina 502"/>
+          </label>
+          <label class="field">
+            <span>Comuna</span>
+            <input name="comuna" type="text" placeholder="Las Condes"/>
+          </label>
+          <label class="field">
+            <span>Ciudad</span>
+            <input name="ciudad" type="text" placeholder="Santiago"/>
+          </label>
+          <label class="field">
+            <span>Región</span>
+            <input name="region" type="text" placeholder="Región Metropolitana"/>
+          </label>
+          <label class="field">
+            <span>Teléfono</span>
+            <input name="telefono" type="tel" placeholder="+56 2 2345 6789"/>
+          </label>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3>🧑‍💼 Representante legal</h3>
+        <p class="desc">Quien firma el DPA y representa a la empresa frente a Vera. Suele ser el Gerente General, Director o socio principal.</p>
+        <div class="grid">
+          <label class="field">
+            <span>Nombre completo</span>
+            <input name="rep_legal_nombre" type="text" placeholder="Juan Pérez González"/>
+          </label>
+          <label class="field">
+            <span>RUT</span>
+            <input name="rep_legal_rut" type="text" placeholder="12.345.678-9" maxlength="14"/>
+          </label>
+          <label class="field">
+            <span>Cargo</span>
+            <input name="rep_legal_cargo" type="text" placeholder="Gerente General"/>
+          </label>
+          <label class="field">
+            <span>Email del representante</span>
+            <input name="rep_legal_email" type="email" placeholder="gerente@empresa.cl"/>
+          </label>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3>🔐 Contacto de privacidad</h3>
+        <p class="desc">A quién Vera contacta para temas legales (GDPR, brechas de seguridad, ejercicio de derechos). Si no tienen DPO formal, suele ser el rep legal o el gerente de administración.</p>
+        <div class="grid">
+          <label class="field full">
+            <span>Email contacto privacidad</span>
+            <input name="contacto_privacidad_email" type="email" placeholder="privacidad@empresa.cl"/>
+            <span class="hint">Si no completas, usamos el email de contacto general.</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="error-form" class="error-msg" style="display:none;"></div>
+
+      <div class="acciones">
+        <a class="btn-volver-vista btn-volver-home" href="#">← Volver al inicio</a>
+        <button type="submit" class="btn-primary" id="btn-submit">💾 Guardar datos</button>
+      </div>
+    </form>
+    </div> <!-- /vista-datos -->
+
+    <!-- ============ VISTA SUBIR DOCUMENTOS ============ -->
+    <div id="vista-subir" class="vista" style="display:none;">
+
+      <div class="subtabs">
+        <button type="button" class="subtab active" data-subtab="operativos">📊 Planillas operativas</button>
+        <button type="button" class="subtab" data-subtab="tecnicos">🏗 Documentos técnicos del proyecto</button>
+      </div>
+
+      <!-- Sub-tab Operativos -->
+      <section class="card subtab-panel" id="subtab-operativos" style="margin-top: 18px;">
+        <h3>📊 Documentos operativos</h3>
+        <p class="desc">
+          Manuales que te enviamos para consulta y plantillas CSV que debes
+          completar con los datos de tu cartera. Aceptamos CSV o Excel hasta 20 MB.
+        </p>
+
+        <h4 class="planilla-grupo">📚 Material de consulta</h4>
+        <div class="planilla-row">
+          <div class="planilla-item">
+            <div class="planilla-info">
+              <span class="planilla-icon">📘</span>
+              <div>
+                <div class="planilla-title">Manuales de uso por rol</div>
+                <div class="planilla-hint">Guía paso a paso para admin, supervisor, maestro, gerencia y propietario.</div>
+              </div>
+            </div>
+            <div class="planilla-actions">
+              <a class="btn-desc" href="/Vera-ia-Manuales-por-rol.pdf" download>📥 Descargar</a>
+            </div>
+          </div>
+
+          <div class="planilla-item">
+            <div class="planilla-info">
+              <span class="planilla-icon">📝</span>
+              <div>
+                <div class="planilla-title">Instrucciones de carga inicial</div>
+                <div class="planilla-hint">Cómo armar tus CSV correctamente antes de subirlos.</div>
+              </div>
+            </div>
+            <div class="planilla-actions">
+              <a class="btn-desc" href="/Vera-ia-Carga-inicial-instrucciones.pdf" download>📥 Descargar</a>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="planilla-grupo">📊 Plantillas para completar y subir</h4>
+        <div class="planilla-row">
+          <div class="planilla-item">
+            <div class="planilla-info">
+              <span class="planilla-icon">🏠</span>
+              <div>
+                <div class="planilla-title">Plantilla CSV: viviendas + propietarios</div>
+                <div class="planilla-hint">Una fila por vivienda con sus propietarios y datos de contacto.</div>
+              </div>
+            </div>
+            <div class="planilla-actions">
+              <a class="btn-desc" href="/plantilla_propietarios.csv" download>📥 Descargar</a>
+              <label class="btn-subir" data-tipo="planilla_propietarios">
+                📤 Subir
+                <input type="file" accept=".csv,.xlsx,.xls" hidden/>
+              </label>
+            </div>
+          </div>
+
+          <div class="planilla-item">
+            <div class="planilla-info">
+              <span class="planilla-icon">👤</span>
+              <div>
+                <div class="planilla-title">Plantilla CSV: equipo de postventa</div>
+                <div class="planilla-hint">Admin, supervisores, maestros y gerencia con su rol y especialidad.</div>
+              </div>
+            </div>
+            <div class="planilla-actions">
+              <a class="btn-desc" href="/plantilla_personal_roles.csv" download>📥 Descargar</a>
+              <label class="btn-subir" data-tipo="planilla_personal_roles">
+                📤 Subir
+                <input type="file" accept=".csv,.xlsx,.xls" hidden/>
+              </label>
+            </div>
+          </div>
+
+          <div class="planilla-item">
+            <div class="planilla-info">
+              <span class="planilla-icon">📎</span>
+              <div>
+                <div class="planilla-title">Otros documentos operativos</div>
+                <div class="planilla-hint">Cualquier otro archivo que necesites adjuntar (PDF, planilla extra, etc.).</div>
+              </div>
+            </div>
+            <div class="planilla-actions">
+              <label class="btn-subir" data-tipo="otro">
+                📤 Subir
+                <input type="file" accept=".csv,.xlsx,.xls,.pdf,.png,.jpg,.jpeg" hidden/>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:28px;font-size:14px;font-weight:700;color:var(--ink);">Planillas subidas</h4>
+        <div id="planillas-lista" class="docs-lista">
+          <div class="docs-empty">Todavía no subiste ninguna planilla.</div>
+        </div>
+      </section>
+
+      <!-- Sub-tab Técnicos -->
+      <section class="card subtab-panel" id="subtab-tecnicos" style="margin-top: 18px; display: none;">
+        <h3>🏗 Documentos técnicos del proyecto</h3>
+        <p class="desc">
+          Planos, especificaciones técnicas y documentos del proyecto que se entregan al propietario.
+          Aceptamos PDF, imagen, CAD o Excel hasta 20 MB por archivo.
+        </p>
+
+        <div class="tecnico-grid">
+          <label class="tecnico-item" data-tipo="tecnico_planos_viviendas">
+            <span class="tecnico-icon">📐</span>
+            <span class="tecnico-title">Planos viviendas</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.dwg" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_planos_condominio">
+            <span class="tecnico-icon">🗺️</span>
+            <span class="tecnico-title">Planos condominio</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.dwg" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_plan_emergencia">
+            <span class="tecnico-icon">🚨</span>
+            <span class="tecnico-title">Plan de emergencia</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_eett">
+            <span class="tecnico-icon">📋</span>
+            <span class="tecnico-title">EETT</span>
+            <span class="tecnico-hint">Especificaciones técnicas</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_red_gas">
+            <span class="tecnico-icon">🔥</span>
+            <span class="tecnico-title">Red de gas</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.dwg" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_sala_bombas">
+            <span class="tecnico-icon">⚙️</span>
+            <span class="tecnico-title">Sala de bombas</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.dwg" hidden/>
+          </label>
+          <label class="tecnico-item" data-tipo="tecnico_otros">
+            <span class="tecnico-icon">📎</span>
+            <span class="tecnico-title">Otros documentos</span>
+            <span class="tecnico-hint">Sube archivo</span>
+            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx,.csv,.dwg" hidden/>
+          </label>
+        </div>
+
+        <h4 style="margin-top:28px;font-size:14px;font-weight:700;color:var(--ink);">Documentos técnicos subidos</h4>
+        <div id="tecnicos-lista" class="docs-lista">
+          <div class="docs-empty">Todavía no subiste documentos técnicos.</div>
+        </div>
+      </section>
+
+      <div id="upload-progress" style="display:none;margin-top:16px;">
+        <div class="progress-text" id="progress-text">Subiendo…</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div id="upload-error" class="error-msg" style="display:none;margin-top:14px;"></div>
+
+      <div class="acciones acciones-solo">
+        <a class="btn-volver-vista btn-volver-home" href="#">← Volver al inicio</a>
+      </div>
+    </div> <!-- /vista-subir -->
+
+    <!-- ============ VISTA FIRMAR (envuelve la card existente) ============ -->
+    <div id="vista-firmar" class="vista" style="display:none;">
+
+    <!-- ============ Firmar documentos ============ -->
+    <section class="card" id="firma-section" style="margin-top: 24px;">
+      <h3>✍️ Firmar acuerdos en línea</h3>
+      <p class="desc">
+        Estos contratos se rellenan automáticamente con los datos que ingresaste arriba.
+        Podés revisarlos y firmarlos electrónicamente (Ley 19.799 sobre Documentos Electrónicos).
+        Quedan disponibles para descarga en este portal y para el equipo de Vera.
+      </p>
+
+      <div class="firma-row">
+        <a class="firma-card" href="#" id="firma-dpa">
+          <div class="firma-card-head">
+            <span class="firma-icon">📜</span>
+            <div>
+              <div class="firma-title">Acuerdo de Tratamiento de Datos (DPA)</div>
+              <div class="firma-sub">Aceptación con casilla (Ley 19.628)</div>
+            </div>
+          </div>
+          <div class="firma-estado" id="firma-dpa-estado">No aceptado</div>
+          <button type="button" class="firma-pdf-btn" id="firma-dpa-pdf">📥 Descargar PDF</button>
+        </a>
+        <a class="firma-card" href="#" id="firma-contrato">
+          <div class="firma-card-head">
+            <span class="firma-icon">📄</span>
+            <div>
+              <div class="firma-title">Contrato de servicio / piloto</div>
+              <div class="firma-sub">Firma electrónica o firma a mano + escaneado</div>
+            </div>
+          </div>
+          <div class="firma-estado" id="firma-contrato-estado">No firmado</div>
+          <button type="button" class="firma-pdf-btn" id="firma-contrato-pdf">📥 Descargar PDF</button>
+        </a>
+        <a class="firma-card" href="#" id="firma-brechas">
+          <div class="firma-card-head">
+            <span class="firma-icon">⚠️</span>
+            <div>
+              <div class="firma-title">Política de notificación de brechas (72h)</div>
+              <div class="firma-sub">Aceptación con casilla — protocolo de incidentes</div>
+            </div>
+          </div>
+          <div class="firma-estado" id="firma-brechas-estado">No aceptado</div>
+          <button type="button" class="firma-pdf-btn" id="firma-brechas-pdf">📥 Descargar PDF</button>
+        </a>
+        <a class="firma-card" href="#" id="firma-privacidad">
+          <div class="firma-card-head">
+            <span class="firma-icon">🔐</span>
+            <div>
+              <div class="firma-title">Política de privacidad pública</div>
+              <div class="firma-sub">Aceptación con casilla — términos generales</div>
+            </div>
+          </div>
+          <div class="firma-estado" id="firma-privacidad-estado">No aceptado</div>
+          <button type="button" class="firma-pdf-btn" id="firma-privacidad-pdf">📥 Descargar PDF</button>
+        </a>
+      </div>
+
+      <p class="firma-note">
+        <strong>¿Necesitas completar tus datos primero?</strong>
+        Guarda los datos de la empresa arriba antes de firmar, así el contrato sale
+        con tu razón social y representante legal completos.
+      </p>
+    </section>
+
+    <div class="acciones acciones-solo">
+      <a class="btn-volver-vista btn-volver-home" href="#">← Volver al inicio</a>
+    </div>
+    </div> <!-- /vista-firmar -->
+  </main>
+</div>
+
+<!-- Modal de vista previa (Sprint 15.22) -->
+<div id="preview-overlay" class="preview-overlay" style="display:none;">
+  <div class="preview-card" id="preview-card">
+    <header class="preview-header">
+      <div>
+        <div class="preview-titulo" id="preview-titulo">Vista previa</div>
+        <div class="preview-sub" id="preview-sub"></div>
+      </div>
+      <div class="preview-actions">
+        <a class="preview-btn-desc" id="preview-btn-desc" href="#" download>📥 Descargar</a>
+        <button type="button" class="preview-btn-cerrar" id="preview-btn-cerrar" aria-label="Cerrar">✕</button>
+      </div>
+    </header>
+    <div class="preview-body" id="preview-body"></div>
+  </div>
+</div>
+
+<footer>
+  Vera.ia · ia-vera.com · ¿Dudas? <a href="mailto:contacto@ia-vera.com">contacto@ia-vera.com</a>
+</footer>
+
+<script type="module">
+const SUPABASE_URL  = 'https://jhexfffdhktpgtaheehp.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpoZXhmZmZkaGt0cGd0YWhlZWhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5NTA3MjIsImV4cCI6MjA5MTUyNjcyMn0.pzsmVl8VIji_hv6SU5LPR3WF2C00UwBY9m7RSkUs8b4';
+
+const params = new URLSearchParams(window.location.search);
+const token = params.get('t') || params.get('token');
+
+if (!token) {
+  mostrarError('Enlace inválido', 'El enlace no incluye un token. Pídele al equipo de Vera que te envíe el enlace correcto.');
+} else {
+  cargar();
+}
+
+async function cargar() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/obtener_materiales_envio`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token }),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      mostrarError(
+        data.razon === 'expirado' ? 'Enlace expirado' : 'Enlace inválido',
+        data.mensaje || 'Pídele al equipo de Vera un nuevo enlace.'
+      );
+      return;
+    }
+    renderizar(data);
+  } catch (e) {
+    mostrarError('Error de conexión', e.message);
+  }
+}
+
+let CLIENTE_EMAIL = '';
+let INM_DATA = {};
+let EMPRESA_NOMBRE = 'tu empresa';
+
+function renderizar(data) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('contenido').style.display = 'block';
+
+  const inm = data.inmobiliaria || {};
+  INM_DATA = inm;
+  CLIENTE_EMAIL = data.destinatario_email || inm.contacto_privacidad_email || inm.email_contacto || '';
+
+  // El header se actualiza dinámicamente en mostrarVista() — guardamos el
+  // nombre de la empresa para personalizar el subtítulo.
+  EMPRESA_NOMBRE = inm.nombre_empresa || 'tu empresa';
+
+  // Pre-rellenar campos con lo que ya hay en BD (si el cliente ya completó antes)
+  const form = document.getElementById('form');
+  const campos = [
+    'nombre_empresa', 'rut_empresa', 'sitio_web', 'direccion', 'comuna', 'ciudad', 'region', 'telefono',
+    'rep_legal_nombre', 'rep_legal_rut', 'rep_legal_cargo', 'rep_legal_email',
+    'contacto_privacidad_email',
+  ];
+  for (const k of campos) {
+    if (inm[k]) form.elements[k].value = inm[k];
+  }
+
+  // Si ya completó antes, mostrar mensaje
+  if (inm.datos_completados_at) {
+    const box = document.getElementById('estado-completo-box');
+    box.innerHTML = `<strong>✓ Datos ya guardados</strong> el ${new Date(inm.datos_completados_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}. Si necesitas cambiar algo, modifica los campos y vuelve a guardar.`;
+    box.style.display = 'block';
+  }
+
+  form.addEventListener('submit', enviar);
+
+  // Activar uploads + listar documentos
+  conectarUploads();
+  conectarNavegacion();
+  cargarDocumentos();
+  cargarFirmas();
+}
+
+// ====================== NAVEGACIÓN ENTRE VISTAS ======================
+function conectarNavegacion() {
+  // Links de "Volver al inicio" — apuntan a /cliente-onboarding con el mismo token
+  const homeUrl = `/cliente-onboarding?t=${encodeURIComponent(token)}`;
+  document.querySelectorAll('.btn-volver-home').forEach(a => {
+    a.setAttribute('href', homeUrl);
+  });
+  // Sub-tabs Operativos / Técnicos
+  document.querySelectorAll('.subtab').forEach(btn => {
+    btn.addEventListener('click', () => mostrarSubtab(btn.dataset.subtab));
+  });
+
+  // Abrir la vista pedida en ?vista=X (datos | subir | firmar). Si falta,
+  // intentamos adivinar: si hay datos_completados_at vamos a subir, sino a datos.
+  const param = (params.get('vista') || '').toLowerCase();
+  const vistaInicial = ['datos','subir','firmar'].includes(param)
+    ? param
+    : (INM_DATA.datos_completados_at ? 'subir' : 'datos');
+  mostrarVista(vistaInicial);
+}
+
+// Encabezados por vista — para que el cover cuadre con el contenido visible.
+const HEADERS_VISTA = {
+  datos: {
+    tag: 'Formulario de datos',
+    h1:  'Completa los datos de tu empresa',
+    sub: (emp) => `Estos datos se usan para personalizar el DPA, contratos y comunicaciones legales de tu cuenta en Vera (${emp}).`,
+  },
+  subir: {
+    tag: 'Subir documentos',
+    h1:  'Manuales, plantillas y documentos del proyecto',
+    sub: (emp) => `Descarga los materiales que te enviamos y sube las planillas operativas y documentos técnicos de ${emp}.`,
+  },
+  firmar: {
+    tag: 'Firmar documentos',
+    h1:  'Acepta y firma los acuerdos en línea',
+    sub: (emp) => `Revisa, acepta o firma el DPA, contrato y políticas de Vera.ia. Cada documento queda con su PDF descargable para ${emp}.`,
+  },
+};
+
+function mostrarVista(name) {
+  ['datos','subir','firmar'].forEach(v => {
+    const el = document.getElementById('vista-' + v);
+    if (el) el.style.display = (v === name) ? '' : 'none';
+  });
+  // Actualizar encabezado del cover para que cuadre con la vista
+  const h = HEADERS_VISTA[name];
+  if (h) {
+    const tagEl = document.getElementById('cover-tag');
+    const h1El  = document.getElementById('cover-h1');
+    const subEl = document.getElementById('cover-sub');
+    if (tagEl) tagEl.textContent = h.tag;
+    if (h1El)  h1El.textContent  = h.h1;
+    if (subEl) subEl.textContent = h.sub(EMPRESA_NOMBRE);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mostrarSubtab(name) {
+  document.querySelectorAll('.subtab').forEach(b => {
+    b.classList.toggle('active', b.dataset.subtab === name);
+  });
+  document.querySelectorAll('.subtab-panel').forEach(p => {
+    p.style.display = p.id === 'subtab-' + name ? '' : 'none';
+  });
+}
+
+// ====================== VALIDACIÓN PRE-UPLOAD ====================
+// Sprint 15.28: detección de mismatch filename vs slot.
+// Si el archivo se llama plantilla_propietarios.csv pero el cliente lo está
+// subiendo en el slot personal-roles (o viceversa), pide confirmación antes
+// de subir. Devuelve null si no hay mismatch, o un string con el mensaje
+// para confirm() si lo hay.
+function detectarSlotMismatch(filename, slotTipo) {
+  const lower = filename.toLowerCase();
+  const slots = [
+    { tipo: 'planilla_proyectos',      patron: /plantilla[_-]?proyect|proyectos\.csv/i,      label: 'proyectos' },
+    { tipo: 'planilla_propietarios',   patron: /plantilla[_-]?propiet|propietarios\.csv/i,   label: 'propietarios' },
+    { tipo: 'planilla_personal_roles', patron: /plantilla[_-]?personal|personal[_-]?roles/i, label: 'personal-roles' },
+  ];
+  const matchFilename = slots.find(s => s.patron.test(lower));
+  if (!matchFilename) return null; // no podemos detectar nada concluyente
+  if (matchFilename.tipo === slotTipo) return null; // OK, matchea
+  const slotEsperado = slots.find(s => s.tipo === slotTipo);
+  if (!slotEsperado) return null; // no es un slot de planilla
+  return `⚠️ El archivo se llama "${filename}" — parece ser una planilla de ${matchFilename.label}.\n\n` +
+    `Lo estás subiendo en el slot de "${slotEsperado.label}". Es probable que el sistema lo rechace al importar porque las columnas no van a coincidir.\n\n` +
+    `¿Subir igualmente? (Si quieres cargar este archivo, cancela y elige el slot correcto.)`;
+}
+
+// Sprint 15.28: validador de RUTs chilenos cliente-side.
+// Lee el CSV, detecta columna `rut_propietario`, valida cada fila con módulo 11.
+// Devuelve {total, errores, ejemplos: [rut1, rut2, ...]} o null si no aplica.
+async function validarRutsCSV(file) {
+  try {
+    const texto = await file.text();
+    const lineas = texto.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim());
+    if (lineas.length < 2) return null;
+
+    // Parser CSV minimal con comillas
+    const parseLinea = (linea) => {
+      const out = [];
+      let actual = '', enQuote = false;
+      for (let i = 0; i < linea.length; i++) {
+        const c = linea[i];
+        if (enQuote) {
+          if (c === '"' && linea[i+1] === '"') { actual += '"'; i++; }
+          else if (c === '"') enQuote = false;
+          else actual += c;
+        } else {
+          if (c === '"') enQuote = true;
+          else if (c === ',') { out.push(actual.trim()); actual = ''; }
+          else actual += c;
+        }
+      }
+      out.push(actual.trim());
+      return out;
+    };
+
+    const headers = parseLinea(lineas[0]).map(h => h.toLowerCase());
+    const idxRut = headers.findIndex(h => /rut/.test(h));
+    if (idxRut < 0) return null; // no hay columna RUT
+
+    const validarRut = (rut) => {
+      const limpio = String(rut || '').replace(/[^0-9kK]/g, '').toUpperCase();
+      if (limpio.length < 2 || limpio.length > 9) return false;
+      const cuerpo = limpio.slice(0, -1);
+      const dv = limpio.slice(-1);
+      if (!/^\d+$/.test(cuerpo)) return false;
+      let suma = 0, mult = 2;
+      for (let i = cuerpo.length - 1; i >= 0; i--) {
+        suma += parseInt(cuerpo[i], 10) * mult;
+        mult = mult === 7 ? 2 : mult + 1;
+      }
+      const dvCalc = 11 - (suma % 11);
+      const dvEsp = dvCalc === 11 ? '0' : dvCalc === 10 ? 'K' : String(dvCalc);
+      return dvEsp === dv;
+    };
+
+    let total = 0, errores = 0;
+    const ejemplos = [];
+    for (let i = 1; i < lineas.length; i++) {
+      const cols = parseLinea(lineas[i]);
+      const rut = cols[idxRut];
+      if (!rut) continue;
+      total++;
+      if (!validarRut(rut)) {
+        errores++;
+        if (ejemplos.length < 5) ejemplos.push(rut);
+      }
+    }
+    return { total, errores, ejemplos };
+  } catch (_) {
+    return null;
+  }
+}
+
+// ====================== UPLOADS ======================
+function conectarUploads() {
+  // Botón "Subir" de las planillas operativas + bloques técnicos
+  document.querySelectorAll('.btn-subir, .tecnico-item').forEach(label => {
+    const input = label.querySelector('input[type=file]');
+    if (!input) return;
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) return;
+      const tipo = label.dataset.tipo;
+
+      // Sprint 15.28: detectar mismatch filename vs slot. Si el nombre del
+      // archivo sugiere otro tipo de planilla, pedir confirmación al cliente
+      // antes de subir. Evita el caso real donde Claudio puso planilla_propietarios
+      // en slot personal_roles 2 veces.
+      const mismatch = detectarSlotMismatch(file.name, tipo);
+      if (mismatch && !confirm(mismatch)) {
+        input.value = '';
+        return;
+      }
+
+      // Sprint 15.28: validación pre-upload de RUTs para planilla_propietarios.
+      // Lee el CSV cliente-side, busca columna `rut_propietario` y valida módulo 11.
+      // Muestra warning con cantidad de errores. Cliente puede cancelar o forzar.
+      if (tipo === 'planilla_propietarios' && file.name.toLowerCase().endsWith('.csv')) {
+        const validacion = await validarRutsCSV(file);
+        if (validacion && validacion.errores > 0) {
+          const msg = `⚠️ Detecté ${validacion.errores} de ${validacion.total} RUTs inválidos en este CSV.\n\n` +
+            `Ejemplos: ${validacion.ejemplos.slice(0, 3).join(', ')}\n\n` +
+            `Un RUT chileno válido tiene 7-8 dígitos antes del DV (ej: 12.345.678-9). ` +
+            `Si subes igual, esos propietarios no se van a importar al sistema.\n\n` +
+            `¿Subir igualmente?`;
+          if (!confirm(msg)) {
+            input.value = '';
+            return;
+          }
+        }
+      }
+
+      label.classList.add('uploading');
+      try {
+        await subirArchivo(file, tipo);
+        input.value = '';
+      } catch (err) {
+        mostrarUploadError(err.message || 'Error al subir archivo');
+      } finally {
+        label.classList.remove('uploading');
+      }
+    });
+  });
+}
+
+async function subirArchivo(file, tipo, silencioso) {
+  const progressBox = document.getElementById('upload-progress');
+  const progressText = document.getElementById('progress-text');
+  const progressFill = document.getElementById('progress-fill');
+  document.getElementById('upload-error').style.display = 'none';
+
+  // Validación tamaño
+  if (file.size > 20 * 1024 * 1024) {
+    throw new Error('El archivo supera los 20 MB. Comprimí o dividí la planilla.');
+  }
+
+  progressBox.style.display = 'block';
+  progressText.textContent = `Subiendo ${file.name}…`;
+  progressFill.style.width = '20%';
+
+  // Nombre del archivo en storage: {token}/{tipo}/{timestamp}-{nombre_sanitizado}
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `${token}/${tipo}/${Date.now()}-${safeName}`;
+
+  // Upload via Storage REST API
+  const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/cliente-documentos/${encodeURI(path)}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_ANON,
+      'Authorization': `Bearer ${SUPABASE_ANON}`,
+      'Content-Type': file.type || 'application/octet-stream',
+      'x-upsert': 'false',
+    },
+    body: file,
+  });
+  progressFill.style.width = '70%';
+
+  if (!uploadRes.ok) {
+    const txt = await uploadRes.text();
+    throw new Error('Error al subir: ' + (txt || uploadRes.status));
+  }
+
+  // Registrar en BD
+  const regRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_documento_cliente`, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      p_token: token,
+      p_tipo: tipo,
+      p_nombre_archivo: file.name,
+      p_storage_path: path,
+      p_tamano_bytes: file.size,
+      p_mime_type: file.type || 'application/octet-stream',
+      p_email: CLIENTE_EMAIL,
+    }),
+  });
+
+  if (!regRes.ok) {
+    const txt = await regRes.text();
+    throw new Error('Error al registrar el archivo: ' + txt);
+  }
+
+  progressFill.style.width = '100%';
+  progressText.textContent = `✓ ${file.name} subido`;
+  setTimeout(() => { progressBox.style.display = 'none'; progressFill.style.width = '0%'; }, 1800);
+
+  // En modo silencioso (reemplazo), el caller hace cargarDocumentos() después
+  // de borrar el archivo viejo, así evitamos dos refrescos seguidos.
+  if (!silencioso) await cargarDocumentos();
+}
+
+function mostrarUploadError(msg) {
+  const box = document.getElementById('upload-error');
+  box.textContent = '⚠ ' + msg;
+  box.style.display = 'block';
+  document.getElementById('upload-progress').style.display = 'none';
+}
+
+// ====================== DOCUMENTOS ======================
+const TIPO_ICONOS = {
+  planilla_proyectos:         '🏗️',
+  planilla_propietarios:      '👥',
+  planilla_personal_roles:    '👤',
+  planilla_viviendas:         '🏠',   // legado
+  planilla_ejecutivos:        '👤',   // legado
+  tecnico_planos_viviendas:   '📐',
+  tecnico_planos_condominio:  '🗺️',
+  tecnico_plan_emergencia:    '🚨',
+  tecnico_eett:               '📋',
+  tecnico_red_gas:            '🔥',
+  tecnico_sala_bombas:        '⚙️',
+  tecnico_otros:              '📎',
+  dpa_firmado:                '📜',
+  contrato_firmado:           '📄',
+  otro:                       '📎',
+};
+const TIPO_NOMBRES = {
+  planilla_proyectos:         'Planilla proyectos',
+  planilla_propietarios:      'Planilla propietarios',
+  planilla_personal_roles:    'Planilla personal-roles',
+  planilla_viviendas:         'Planilla viviendas',
+  planilla_ejecutivos:        'Planilla ejecutivos',
+  tecnico_planos_viviendas:   'Planos viviendas',
+  tecnico_planos_condominio:  'Planos condominio',
+  tecnico_plan_emergencia:    'Plan de emergencia',
+  tecnico_eett:               'EETT',
+  tecnico_red_gas:            'Red de gas',
+  tecnico_sala_bombas:        'Sala de bombas',
+  tecnico_otros:              'Otro técnico',
+  dpa_firmado:                'DPA firmado',
+  contrato_firmado:           'Contrato firmado',
+  otro:                       'Otro documento',
+};
+const ESTADO_LABELS = {
+  pendiente: { label: '⏳ Pendiente', cls: 'doc-badge-pendiente' },
+  verificado_vera: { label: '🔵 Verificado por Vera', cls: 'doc-badge-verif-vera' },
+  verificado_cliente: { label: '🟣 Verificado por ti', cls: 'doc-badge-verif-cliente' },
+  aprobado: { label: '✓ Aprobado', cls: 'doc-badge-aprobado' },
+  rechazado: { label: '✗ Rechazado', cls: 'doc-badge-rechazado' },
+};
+
+const TIPOS_OPERATIVAS = new Set([
+  'planilla_proyectos','planilla_propietarios','planilla_personal_roles',
+  // Legados
+  'planilla_viviendas','planilla_ejecutivos',
+  'otro',
+]);
+const TIPOS_TECNICOS = new Set([
+  'tecnico_planos_viviendas','tecnico_planos_condominio',
+  'tecnico_plan_emergencia','tecnico_eett','tecnico_red_gas',
+  'tecnico_sala_bombas','tecnico_otros',
+]);
+// Nota: los tipos dpa_firmado / contrato_firmado se muestran como cards
+// integradas dentro de la vista "Firmar documentos", no como lista aparte.
+
+async function cargarDocumentos() {
+  const planCont = document.getElementById('planillas-lista');
+  const tecCont  = document.getElementById('tecnicos-lista');
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/listar_documentos_cliente`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token }),
+    });
+    const docs = await res.json();
+    if (!Array.isArray(docs)) {
+      planCont.innerHTML = '<div class="docs-empty">Error al cargar documentos.</div>';
+      return;
+    }
+    // Los documentos firmados (DPA, contratos, políticas) NO se listan aquí
+    // — viven en sus propias cards dentro de la vista "Firmar documentos"
+    // con su botón "Descargar PDF" integrado.
+    const planillas = docs.filter(d => TIPOS_OPERATIVAS.has(d.tipo));
+    const tecnicos  = docs.filter(d => TIPOS_TECNICOS.has(d.tipo));
+
+    planCont.innerHTML = '';
+    if (planillas.length === 0) {
+      planCont.innerHTML = '<div class="docs-empty">Todavía no subiste ninguna planilla.</div>';
+    } else {
+      planillas.forEach(d => planCont.appendChild(renderDoc(d)));
+    }
+
+    if (tecCont) {
+      tecCont.innerHTML = '';
+      if (tecnicos.length === 0) {
+        tecCont.innerHTML = '<div class="docs-empty">Todavía no subiste documentos técnicos.</div>';
+      } else {
+        tecnicos.forEach(d => tecCont.appendChild(renderDoc(d)));
+      }
+    }
+  } catch (e) {
+    planCont.innerHTML = `<div class="docs-empty">Error al cargar: ${e.message}</div>`;
+  }
+}
+
+function renderDoc(d) {
+  const div = document.createElement('div');
+  div.className = 'doc-item';
+  const fecha = new Date(d.subido_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' });
+  const kb = d.tamano_bytes ? (d.tamano_bytes < 1024*1024 ? Math.round(d.tamano_bytes/1024)+' KB' : (d.tamano_bytes/1024/1024).toFixed(1)+' MB') : '';
+  const est = ESTADO_LABELS[d.estado] || ESTADO_LABELS.pendiente;
+
+  // Sprint 15.24: el cliente puede reemplazar archivos que él mismo subió
+  // (planillas operativas, técnicos, otros). No puede reemplazar lo que
+  // cargó Vera, ni los firmados con PDF de constancia.
+  const puedeReemplazar = d.subido_por === 'cliente'
+    && !['dpa_firmado','contrato_firmado','politica_firmada'].includes(d.tipo);
+
+  // accept del file picker según el tipo de planilla
+  const acceptByTipo = {
+    planilla_proyectos:        '.csv,.xlsx,.xls',
+    planilla_propietarios:     '.csv,.xlsx,.xls',
+    planilla_personal_roles:   '.csv,.xlsx,.xls',
+    planilla_viviendas:        '.csv,.xlsx,.xls',
+    planilla_ejecutivos:       '.csv,.xlsx,.xls',
+    otro:                      '.csv,.xlsx,.xls,.pdf,.png,.jpg,.jpeg',
+  };
+  const acceptStr = acceptByTipo[d.tipo] || '.pdf,.png,.jpg,.jpeg,.csv,.xlsx,.xls,.dwg';
+
+  div.innerHTML = `
+    <span class="doc-icon">${TIPO_ICONOS[d.tipo] || '📎'}</span>
+    <div class="doc-info">
+      <div class="doc-nombre">${escapeHtml(d.nombre_archivo)}</div>
+      <div class="doc-meta">${TIPO_NOMBRES[d.tipo] || d.tipo} · ${fecha} · ${kb} · subido por ${d.subido_por === 'vera' ? 'Vera' : 'ti'}</div>
+    </div>
+    <span class="doc-badge ${est.cls}">${est.label}</span>
+    <div class="doc-acciones">
+      <a class="doc-btn" href="#" data-act="ver" data-id="${d.id}" data-path="${d.storage_path}" data-nombre="${escapeHtml(d.nombre_archivo)}">Ver</a>
+      ${puedeReemplazar ? `
+        <label class="doc-btn doc-btn-replace" title="Reemplazar este archivo">
+          🔄 Reemplazar
+          <input type="file" hidden accept="${acceptStr}" data-act="reemplazar" data-id="${d.id}" data-tipo="${d.tipo}"/>
+        </label>
+      ` : ''}
+      ${d.verificado_cliente_at ? '' : `<button type="button" class="doc-btn doc-btn-verif" data-act="verificar" data-id="${d.id}">Verificar</button>`}
+    </div>
+  `;
+
+  div.querySelectorAll('[data-act="ver"]').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    abrirDocumento(a.dataset.path, a.dataset.nombre);
+  }));
+  div.querySelectorAll('[data-act="verificar"]').forEach(b => b.addEventListener('click', () => {
+    verificarDocumento(b.dataset.id);
+  }));
+  div.querySelectorAll('[data-act="reemplazar"]').forEach(inp => inp.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const docId = e.target.dataset.id;
+    const tipo  = e.target.dataset.tipo;
+
+    // Sprint 15.28: si el archivo ya está APROBADO (verificado por Vera + cliente),
+    // probablemente ya fue importado al sistema. Reemplazarlo pierde esa
+    // aprobación y obliga a re-revisar. Pedir confirmación extra-fuerte.
+    if (d.estado === 'aprobado') {
+      const msg = `⚠️ "${d.nombre_archivo}" ya fue revisado y aprobado por ambas partes.\n\n` +
+        `Si lo reemplazas, el archivo nuevo va a quedar como "Pendiente" y vas a perder la aprobación actual. ` +
+        `Si los datos del sistema ya se cargaron desde este archivo, los registros NO se borran (siguen activos), pero el nuevo archivo no se va a importar a menos que coordinemos eso manualmente.\n\n` +
+        `Si solo necesitas corregir o actualizar info, contáctanos directamente — es más rápido que reemplazar el archivo.\n\n` +
+        `¿Reemplazar igualmente?`;
+      if (!confirm(msg)) {
+        e.target.value = '';
+        return;
+      }
+    } else if (!confirm(`Vas a reemplazar "${d.nombre_archivo}" por "${file.name}". El archivo anterior dejará de estar disponible. ¿Continuar?`)) {
+      e.target.value = '';
+      return;
+    }
+    await reemplazarDocumento(docId, file, tipo);
+    e.target.value = '';
+  }));
+  return div;
+}
+
+async function reemplazarDocumento(docViejoId, file, tipo) {
+  try {
+    // 1) Subir el nuevo archivo (mismo flujo que subirArchivo, pero sin
+    // refrescar al final hasta que se complete el borrado del viejo).
+    await subirArchivo(file, tipo, /* silencioso */ true);
+    // 2) Borrar el doc viejo (idempotente; si falla la lista refresca igual).
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/borrar_documento_cliente`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token, p_documento_id: docViejoId }),
+    });
+    if (!r.ok) {
+      const txt = await r.text();
+      console.warn('Borrado del documento anterior falló:', txt);
+      mostrarUploadError('El nuevo archivo se subió, pero no se pudo eliminar el anterior. Avisa al equipo de Vera.');
+    }
+    await cargarDocumentos();
+  } catch (err) {
+    mostrarUploadError('No se pudo reemplazar: ' + (err.message || err));
+  }
+}
+
+async function obtenerSignedUrl(path) {
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/cliente-documentos/${encodeURI(path)}`, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON, 'Authorization': `Bearer ${SUPABASE_ANON}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ expiresIn: 300 }),
+  });
+  const data = await res.json();
+  const signed = data.signedURL || data.signedUrl || data.signed_url;
+  if (!signed) throw new Error(data.message || 'No se pudo firmar URL');
+  return signed.startsWith('http')
+    ? signed
+    : `${SUPABASE_URL}/storage/v1${signed.startsWith('/') ? '' : '/'}${signed}`;
+}
+
+async function abrirDocumento(path, nombreArchivo) {
+  try {
+    const url = await obtenerSignedUrl(path);
+    const ext = (nombreArchivo || path).split('.').pop().toLowerCase();
+    abrirModalPreview(url, nombreArchivo || path.split('/').pop(), ext);
+  } catch (e) {
+    mostrarUploadError('No se pudo abrir el archivo: ' + e.message);
+  }
+}
+
+// ====================== Modal vista previa (Sprint 15.22) ======================
+function abrirModalPreview(url, nombre, ext) {
+  const overlay = document.getElementById('preview-overlay');
+  const titulo  = document.getElementById('preview-titulo');
+  const sub     = document.getElementById('preview-sub');
+  const body    = document.getElementById('preview-body');
+  const btnDesc = document.getElementById('preview-btn-desc');
+
+  titulo.textContent = nombre;
+  sub.textContent = `Vista previa · enlace temporal (5 min)`;
+  btnDesc.href = url;
+  btnDesc.setAttribute('download', nombre);
+  body.innerHTML = '<div class="preview-cargando">Cargando vista previa…</div>';
+  overlay.style.display = 'flex';
+
+  const e = (ext || '').toLowerCase();
+  if (['pdf'].includes(e)) {
+    body.innerHTML = `<iframe src="${url}#toolbar=0&navpanes=0&view=FitH" title="Vista previa de ${escapeHtml(nombre)}"></iframe>`;
+  } else if (['png','jpg','jpeg','gif','webp','svg'].includes(e)) {
+    body.innerHTML = `<img src="${url}" alt="${escapeHtml(nombre)}"/>`;
+  } else if (['csv','tsv','txt'].includes(e)) {
+    renderPreviewCSV(url, nombre, e);
+  } else if (['xlsx','xls'].includes(e)) {
+    body.innerHTML = `
+      <div class="preview-fallback">
+        <p>Vista previa de Excel no disponible en el navegador.</p>
+        <p style="font-size:12.5px;margin-top:8px;">Descarga el archivo para abrirlo en Excel, Google Sheets o Numbers.</p>
+      </div>`;
+  } else {
+    body.innerHTML = `
+      <div class="preview-fallback">
+        <p>No hay vista previa disponible para <strong>.${ext}</strong>.</p>
+        <p style="font-size:12.5px;margin-top:8px;">Usa el botón "📥 Descargar" arriba a la derecha para guardar el archivo.</p>
+      </div>`;
+  }
+}
+
+function cerrarModalPreview() {
+  const overlay = document.getElementById('preview-overlay');
+  if (overlay) overlay.style.display = 'none';
+  const body = document.getElementById('preview-body');
+  if (body) body.innerHTML = ''; // libera iframe/img/CSV
+}
+
+// Cableo de eventos para cerrar (botón ✕, click fuera, ESC).
+// Lo hacemos por addEventListener porque el <script type="module"> aísla el
+// scope global y los onclick="..." inline no encuentran la función.
+function cablearCierrePreview() {
+  const overlay = document.getElementById('preview-overlay');
+  const card    = document.getElementById('preview-card');
+  const btn     = document.getElementById('preview-btn-cerrar');
+  if (overlay) overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) cerrarModalPreview();
+  });
+  if (card) card.addEventListener('click', (e) => e.stopPropagation());
+  if (btn)  btn.addEventListener('click',  cerrarModalPreview);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const o = document.getElementById('preview-overlay');
+      if (o && o.style.display === 'flex') cerrarModalPreview();
+    }
+  });
+}
+// Cableamos en cuanto el DOM esté disponible.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', cablearCierrePreview);
+} else {
+  cablearCierrePreview();
+}
+
+async function renderPreviewCSV(url, nombre, ext) {
+  const body = document.getElementById('preview-body');
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('No se pudo leer el archivo');
+    const text = await r.text();
+    const sep = ext === 'tsv' ? '\t' : ',';
+    // Parser CSV simple (maneja quoted con "" pero no multi-line dentro de celda)
+    const lineas = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l => l.length > 0);
+    function parseRow(linea) {
+      const out = []; let cur = ''; let q = false;
+      for (let i = 0; i < linea.length; i++) {
+        const c = linea[i];
+        if (q) {
+          if (c === '"' && linea[i+1] === '"') { cur += '"'; i++; }
+          else if (c === '"') q = false;
+          else cur += c;
+        } else {
+          if (c === '"') q = true;
+          else if (c === sep) { out.push(cur); cur = ''; }
+          else cur += c;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+    if (lineas.length === 0) {
+      body.innerHTML = `<div class="preview-fallback">El archivo está vacío.</div>`;
+      return;
+    }
+    const headers = parseRow(lineas[0]);
+    const filas   = lineas.slice(1, 51).map(parseRow); // máximo 50 filas
+    const total   = lineas.length - 1;
+
+    let html = `<div class="preview-csv-wrap">`;
+    html += `<div class="preview-csv-info">${total} fila${total === 1 ? '' : 's'} de datos${total > 50 ? ' (mostrando las primeras 50)' : ''}.</div>`;
+    html += `<table class="preview-csv-table"><thead><tr>`;
+    headers.forEach(h => { html += `<th>${escapeHtml(h)}</th>`; });
+    html += `</tr></thead><tbody>`;
+    filas.forEach(f => {
+      html += `<tr>`;
+      for (let i = 0; i < headers.length; i++) html += `<td>${escapeHtml(f[i] || '')}</td>`;
+      html += `</tr>`;
+    });
+    html += `</tbody></table></div>`;
+    body.innerHTML = html;
+  } catch (err) {
+    body.innerHTML = `<div class="preview-fallback">No se pudo leer el archivo: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function verificarDocumento(id) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/rpc/verificar_documento_por_cliente`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token, p_documento_id: id, p_email: CLIENTE_EMAIL }),
+    });
+    await cargarDocumentos();
+  } catch (e) {
+    mostrarUploadError('No se pudo verificar: ' + e.message);
+  }
+}
+
+// ====================== FIRMAS ======================
+// Mapping tipo_documento (BD) → ids de los elementos del DOM
+const FIRMA_CARD_BY_TIPO = {
+  dpa:                 { card: 'firma-dpa',        estado: 'firma-dpa-estado',        pdf: 'firma-dpa-pdf',        verbo: 'Aceptado' },
+  contrato_piloto:     { card: 'firma-contrato',   estado: 'firma-contrato-estado',   pdf: 'firma-contrato-pdf',   verbo: 'Firmado'  },
+  contrato_servicio:   { card: 'firma-contrato',   estado: 'firma-contrato-estado',   pdf: 'firma-contrato-pdf',   verbo: 'Firmado'  },
+  politica_brechas:    { card: 'firma-brechas',    estado: 'firma-brechas-estado',    pdf: 'firma-brechas-pdf',    verbo: 'Aceptada' },
+  politica_privacidad: { card: 'firma-privacidad', estado: 'firma-privacidad-estado', pdf: 'firma-privacidad-pdf', verbo: 'Aceptada' },
+};
+
+async function cargarFirmas() {
+  // Linkear botones a /firmar?t=TOKEN&doc=...
+  const t = encodeURIComponent(token);
+  document.getElementById('firma-dpa').href        = `/firmar?t=${t}&doc=dpa`;
+  document.getElementById('firma-contrato').href   = `/firmar?t=${t}&doc=contrato_piloto`;
+  document.getElementById('firma-brechas').href    = `/firmar?t=${t}&doc=politica_brechas`;
+  document.getElementById('firma-privacidad').href = `/firmar?t=${t}&doc=politica_privacidad`;
+
+  // Consultar si ya firmaron — usamos RPC porque firmas_electronicas
+  // tiene RLS que bloquea SELECT a anon.
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/listar_firmas_cliente`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) return;
+    const firmas = await res.json();
+    if (!Array.isArray(firmas)) return;
+    // Agrupar por tipo_documento — usamos la firma MÁS RECIENTE (ya viene
+    // ordenada por firmado_at DESC desde el RPC) y dentro de un mismo
+    // tipo preferimos la que tenga storage_path (para mostrar botón descargar).
+    const porTipo = {};
+    firmas.forEach(f => {
+      const t = f.tipo_documento;
+      if (!porTipo[t]) { porTipo[t] = f; return; }
+      // Si la actual no tiene storage_path pero esta nueva sí, la reemplazamos.
+      if (!porTipo[t].storage_path && f.storage_path) porTipo[t] = f;
+    });
+
+    Object.values(porTipo).forEach(f => {
+      const mapping = FIRMA_CARD_BY_TIPO[f.tipo_documento];
+      if (!mapping) return;
+      const fecha = new Date(f.firmado_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+      const el = document.getElementById(mapping.estado);
+      if (el) {
+        el.textContent = `✓ ${mapping.verbo} · ${fecha}`;
+        el.classList.add('firmado');
+      }
+      // Sprint 15.18 + hotfix: solo bloqueamos la card si la firma tiene
+      // PDF asociado (storage_path). Si no lo tiene (firma legacy o falla
+      // de upload), dejamos la card clickeable para que el cliente pueda
+      // re-aceptar y obtener el PDF.
+      const card = document.getElementById(mapping.card);
+      const btnPdf = document.getElementById(mapping.pdf);
+      if (card && f.storage_path) {
+        card.classList.add('firmado');
+        card.setAttribute('href', 'javascript:void(0)');
+      }
+      if (btnPdf && f.storage_path) {
+        btnPdf.classList.add('disponible');
+        btnPdf.onclick = (ev) => {
+          ev.preventDefault(); ev.stopPropagation();
+          abrirDocumento(f.storage_path, f.nombre_archivo);
+        };
+        btnPdf.title = `Aceptado el ${fecha} · ${f.nombre_archivo || ''}`;
+      }
+    });
+  } catch {}
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function enviar(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btn-submit');
+  const errorBox = document.getElementById('error-form');
+  errorBox.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Guardando…';
+
+  const fd = new FormData(e.target);
+  const datos = {};
+  fd.forEach((v, k) => { datos[k] = String(v).trim(); });
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/completar_datos_cliente`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: token, p_datos: datos }),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      throw new Error(traducirRazon(data.razon) || 'No se pudo guardar');
+    }
+
+    // Éxito: scroll arriba + banner verde + recargar para reflejar BD
+    const box = document.getElementById('estado-completo-box');
+    box.innerHTML = `<strong>✓ Datos guardados correctamente.</strong> Ya puedes volver al inicio o seguir con los próximos pasos (subir planillas o firmar acuerdos).`;
+    box.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => location.reload(), 1500);
+  } catch (err) {
+    errorBox.textContent = '⚠ ' + err.message;
+    errorBox.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = '💾 Guardar datos';
+  }
+}
+
+function traducirRazon(razon) {
+  switch (razon) {
+    case 'nombre_empresa_invalido': return 'La razón social debe tener al menos 3 caracteres';
+    case 'rut_empresa_invalido':    return 'El RUT de la empresa es inválido';
+    case 'expirado':                return 'Este enlace expiró. Pídele al equipo de Vera un enlace nuevo.';
+    case 'token_invalido':          return 'Enlace inválido';
+    case 'inmobiliaria_no_encontrada': return 'No encontramos tu empresa en nuestros registros';
+    default: return razon;
+  }
+}
+
+function mostrarError(title, msg) {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('error-screen').style.display = 'block';
+  document.getElementById('error-title').textContent = title;
+  document.getElementById('error-msg').innerHTML = msg + ' <br><br><a href="mailto:contacto@ia-vera.com" style="color:var(--orange);font-weight:700;">contacto@ia-vera.com</a>';
+}
+</script>
+
+<script src="/vera-asistente.js" defer></script>
+</body>
+</html>

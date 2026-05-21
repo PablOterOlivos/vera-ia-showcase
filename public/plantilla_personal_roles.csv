@@ -1,0 +1,6 @@
+nombre_completo,rut,rol,especialidad,email,telefono,activo
+María Pérez Soto,16.234.567-8,admin,,maria.perez@constructora.cl,+56 9 1234 5678,si
+Pedro Ramírez Soto,17.345.678-9,supervisor,General,pedro.ramirez@constructora.cl,+56 9 2345 6789,si
+Luis Tapia Vargas,18.456.789-K,maestro,Gasfitería,luis.tapia@constructora.cl,+56 9 3456 7890,si
+Carmen Díaz Cuevas,15.678.234-5,maestro,Electricidad,carmen.diaz@constructora.cl,+56 9 4567 8901,si
+Jorge Soto Mora,14.567.890-1,gerencia,,jorge.soto@constructora.cl,+56 9 5678 9012,si

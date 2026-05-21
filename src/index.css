@@ -1,0 +1,26 @@
+@import './styles/brand.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Mobile: prevenir overflow horizontal y zoom inicial raro en iPhone */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;       /* iOS no auto-ajusta texto al rotar */
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--surface-50);
+  color: var(--ink-900);
+  min-height: 100vh;
+  min-height: 100dvh;                   /* dynamic viewport: respeta UI del browser */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}

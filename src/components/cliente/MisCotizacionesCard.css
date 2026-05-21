@@ -1,0 +1,121 @@
+/* MisCotizacionesCard — sección dentro de ClienteMantenciones para
+   gestionar las solicitudes de cotización del cliente. */
+
+.mc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.mc-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mc-section-titulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-strong, #1a1a18);
+}
+.mc-btn-refresh {
+  background: transparent;
+  border: 0.5px solid var(--border-soft);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mc-btn-refresh:hover { background: var(--bg-muted); color: var(--text-strong); }
+.mc-btn-refresh:disabled { opacity: 0.5; cursor: wait; }
+
+.mc-error {
+  background: var(--sev-critico-bg);
+  border: 0.5px solid var(--sev-critico-border);
+  color: var(--sev-critico-text);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.mc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mc-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mc-card-cat {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--vera-orange-100);
+  color: var(--vera-orange-600);
+}
+.mc-card-fecha {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.mc-card-titulo {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.mc-card-estado {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-soft);
+  background: var(--bg-muted);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.mc-card-estado strong { color: var(--text-strong); display: block; margin-bottom: 2px; }
+.mc-card-sub { font-size: 12px; line-height: 1.45; }
+
+.mc-status-icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.mc-status-icon--ok { color: var(--sev-ok); }
+.mc-status-icon--listo { color: var(--vera-orange); }
+.mc-status-icon--esperando { color: var(--sev-medio); }
+
+.mc-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.mc-btn-primary {
+  background: var(--vera-orange);
+  color: #fff;
+  border: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.mc-btn-primary:hover { opacity: 0.92; }

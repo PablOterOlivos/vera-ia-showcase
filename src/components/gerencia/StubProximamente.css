@@ -1,0 +1,62 @@
+.gst-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 0.5px dashed var(--border-200);
+  border-radius: 12px;
+}
+
+.gst-icon { font-size: 44px; line-height: 1; }
+.gst-titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.gst-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.gst-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  max-width: 460px;
+}
+.gst-list li {
+  font-size: 13px;
+  color: var(--text-soft);
+  padding-left: 18px;
+  position: relative;
+}
+.gst-list li::before {
+  content: '·';
+  position: absolute;
+  left: 6px;
+  color: var(--vera-orange);
+  font-weight: 700;
+}
+
+.gst-badge {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vera-orange);
+  padding: 4px 10px;
+  border: 0.5px solid var(--vera-orange);
+  border-radius: 999px;
+}
